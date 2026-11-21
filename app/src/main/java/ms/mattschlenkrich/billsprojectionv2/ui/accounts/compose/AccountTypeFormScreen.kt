@@ -22,8 +22,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
-import ms.mattschlenkrich.billsprojectionv2.common.components.LabeledCheckbox
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectTextField
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
+import ms.mattschlenkrich.billsprojectionv2.ui.components.LabeledCheckbox
 
 @Composable
 fun AccountTypeFormScreen(

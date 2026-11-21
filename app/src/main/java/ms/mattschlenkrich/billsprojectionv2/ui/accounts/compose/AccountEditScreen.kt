@@ -30,13 +30,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionBottomSheet
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionOption
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectBalanceField
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectTextBox
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountType
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectBalanceField
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 import ms.mattschlenkrich.billsprojectionv2.ui.transactions.compose.TransactionHistoryItem
 
 @OptIn(ExperimentalMaterial3Api::class)

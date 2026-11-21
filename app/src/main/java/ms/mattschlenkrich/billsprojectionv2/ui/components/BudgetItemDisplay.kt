@@ -1,4 +1,4 @@
-package ms.mattschlenkrich.billsprojectionv2.common.components
+package ms.mattschlenkrich.billsprojectionv2.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -32,7 +33,10 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalVisualsFunctions
+import ms.mattschlenkrich.billsprojectionv2.common.settings.ListItemDensityHelper
+import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItemDetailed
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
 
 @Composable
 fun BudgetItemDisplay(
@@ -43,17 +47,17 @@ fun BudgetItemDisplay(
     onLockClick: (() -> Unit)? = null,
     isSelected: Boolean = false,
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val context = LocalContext.current
     val densityPref = remember {
-        ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager(context)
+        SettingsManager(context)
             .getSettings().listDensityPreference
     }
     val verticalPadding =
-        ms.mattschlenkrich.billsprojectionv2.common.settings.ListItemDensityHelper.getVerticalPadding(
+        ListItemDensityHelper.getVerticalPadding(
             densityPref
         )
     val cardSpacing =
-        ms.mattschlenkrich.billsprojectionv2.common.settings.ListItemDensityHelper.getCardVerticalSpacing(
+        ListItemDensityHelper.getCardVerticalSpacing(
             densityPref
         )
 

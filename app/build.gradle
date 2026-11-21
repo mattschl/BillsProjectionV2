@@ -31,6 +31,7 @@ android {
     }
     namespace = 'ms.mattschlenkrich.billsprojectionv2'
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "ms.mattschlenkrich.billsprojectionv2"

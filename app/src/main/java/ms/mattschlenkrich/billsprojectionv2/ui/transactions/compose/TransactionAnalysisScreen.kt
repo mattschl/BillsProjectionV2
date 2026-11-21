@@ -21,11 +21,11 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.common.AnalysisMode
 import ms.mattschlenkrich.billsprojectionv2.common.TimeRange
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.TransactionHistoryItemDefaults
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionBottomSheet
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

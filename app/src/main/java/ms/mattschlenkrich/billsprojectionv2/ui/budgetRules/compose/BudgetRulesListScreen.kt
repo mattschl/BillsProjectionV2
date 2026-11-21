@@ -34,10 +34,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.BudgetRuleItemDefaults
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionBottomSheet
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionOption
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

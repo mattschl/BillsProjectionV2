@@ -1,4 +1,4 @@
-package ms.mattschlenkrich.billsprojectionv2.common.components
+package ms.mattschlenkrich.billsprojectionv2.ui.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column

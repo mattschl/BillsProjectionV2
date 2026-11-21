@@ -1,4 +1,4 @@
-package ms.mattschlenkrich.billsprojectionv2.common.components
+package ms.mattschlenkrich.billsprojectionv2.ui.components
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
@@ -10,12 +10,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 
 @Composable
 fun ProjectBalanceField(
@@ -26,8 +30,8 @@ fun ProjectBalanceField(
     onIconClick: (() -> Unit)? = null,
     isError: Boolean = false,
     isHighlighted: Boolean = false,
-    textColor: androidx.compose.ui.graphics.Color = androidx.compose.ui.graphics.Color.Unspecified,
-    textStyle: androidx.compose.ui.text.TextStyle? = null
+    textColor: Color = Color.Unspecified,
+    textStyle: TextStyle? = null
 ) {
     val baseStyle = textStyle ?: if (isHighlighted) {
         MaterialTheme.typography.titleLarge.copy(
@@ -39,7 +43,7 @@ fun ProjectBalanceField(
             textAlign = TextAlign.Center,
         )
     }
-    val effectiveTextStyle = if (textColor != androidx.compose.ui.graphics.Color.Unspecified) {
+    val effectiveTextStyle = if (textColor != Color.Unspecified) {
         baseStyle.copy(color = textColor)
     } else {
         baseStyle

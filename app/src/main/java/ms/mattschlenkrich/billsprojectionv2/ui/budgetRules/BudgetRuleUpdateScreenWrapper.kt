@@ -42,11 +42,6 @@ import kotlinx.coroutines.withContext
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.ANSWER_OK
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_BUDGET_RULE_UPDATE
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionOption
-import ms.mattschlenkrich.billsprojectionv2.common.components.BudgetItemDisplay
-import ms.mattschlenkrich.billsprojectionv2.common.components.ManagedActionBottomSheet
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectFieldDefaults
-import ms.mattschlenkrich.billsprojectionv2.common.components.rememberActionSheetState
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItem
@@ -55,6 +50,11 @@ import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 import ms.mattschlenkrich.billsprojectionv2.ui.budgetRules.compose.BudgetRuleScreen
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
+import ms.mattschlenkrich.billsprojectionv2.ui.components.BudgetItemDisplay
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ManagedActionBottomSheet
+import ms.mattschlenkrich.billsprojectionv2.ui.components.rememberActionSheetState
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 

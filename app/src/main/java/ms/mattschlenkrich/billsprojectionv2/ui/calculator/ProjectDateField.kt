@@ -1,4 +1,4 @@
-package ms.mattschlenkrich.billsprojectionv2.common.components
+package ms.mattschlenkrich.billsprojectionv2.ui.calculator
 
 import android.app.DatePickerDialog
 import androidx.compose.foundation.layout.size

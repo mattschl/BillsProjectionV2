@@ -22,11 +22,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.BudgetListItemDefaults
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionBottomSheet
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleComplete
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

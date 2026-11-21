@@ -1,7 +1,8 @@
-package ms.mattschlenkrich.billsprojectionv2.common.components
+package ms.mattschlenkrich.billsprojectionv2.ui.calculator
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -18,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
@@ -51,7 +53,7 @@ fun ProjectTextField(
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     shape: Shape = ProjectFieldDefaults.shape(),
     colors: TextFieldColors = ProjectFieldDefaults.colors(),
-    contentPadding: androidx.compose.foundation.layout.PaddingValues = ProjectFieldDefaults.contentPadding(),
+    contentPadding: PaddingValues = ProjectFieldDefaults.contentPadding(),
 ) {
     val isFocused by interactionSource.collectIsFocusedAsState()
     var textFieldValueState by remember {
@@ -90,7 +92,7 @@ fun ProjectTextField(
         enabled = enabled,
         readOnly = readOnly,
         textStyle = textStyle.copy(
-            color = if (textStyle.color != androidx.compose.ui.graphics.Color.Unspecified) textStyle.color else MaterialTheme.colorScheme.onSurface
+            color = if (textStyle.color != Color.Unspecified) textStyle.color else MaterialTheme.colorScheme.onSurface
         ),
         visualTransformation = visualTransformation,
         keyboardOptions = keyboardOptions,
@@ -164,7 +166,7 @@ fun ProjectTextField(
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     shape: Shape = ProjectFieldDefaults.shape(),
     colors: TextFieldColors = ProjectFieldDefaults.colors(),
-    contentPadding: androidx.compose.foundation.layout.PaddingValues = ProjectFieldDefaults.contentPadding(),
+    contentPadding: PaddingValues = ProjectFieldDefaults.contentPadding(),
 ) {
     val isFocused by interactionSource.collectIsFocusedAsState()
 
@@ -186,7 +188,7 @@ fun ProjectTextField(
         enabled = enabled,
         readOnly = readOnly,
         textStyle = textStyle.copy(
-            color = if (textStyle.color != androidx.compose.ui.graphics.Color.Unspecified) textStyle.color else MaterialTheme.colorScheme.onSurface
+            color = if (textStyle.color != Color.Unspecified) textStyle.color else MaterialTheme.colorScheme.onSurface
         ),
         visualTransformation = visualTransformation,
         keyboardOptions = keyboardOptions,

@@ -10,12 +10,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectBalanceField
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectDateField
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectTextBox
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectDateField
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectBalanceField
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 
 @Composable
 fun TransactionRuleDescriptionRow(

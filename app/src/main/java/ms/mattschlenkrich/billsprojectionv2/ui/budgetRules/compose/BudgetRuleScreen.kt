@@ -35,17 +35,17 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.REQUEST_FROM_ACCOUNT
 import ms.mattschlenkrich.billsprojectionv2.common.REQUEST_TO_ACCOUNT
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.BudgetRuleScreenDefaults
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionBottomSheet
-import ms.mattschlenkrich.billsprojectionv2.common.components.ActionOption
-import ms.mattschlenkrich.billsprojectionv2.common.components.ExposedDropdown
-import ms.mattschlenkrich.billsprojectionv2.common.components.LabeledCheckbox
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectBalanceField
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectDateField
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectIntField
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectTextBox
-import ms.mattschlenkrich.billsprojectionv2.common.components.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ExposedDropdown
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectDateField
+import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
+import ms.mattschlenkrich.billsprojectionv2.ui.components.LabeledCheckbox
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectBalanceField
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectIntField
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
