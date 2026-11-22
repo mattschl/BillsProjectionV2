@@ -1,37 +1,6 @@
 package ms.mattschlenkrich.billsprojectionv2.common.settings
 
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-
 object ColumnSettingsHelper {
-
-    fun getThresholdDp(
-        columnPreference: String?,
-        widthFactor: Int = 4,
-        isLandscape: Boolean = false
-    ): Dp {
-        val baseDp = when (columnPreference) {
-            "very_few" -> 600.dp
-            "few" -> 520.dp
-            "many" -> 360.dp
-            "very_many" -> 280.dp
-            else -> 440.dp
-        }
-        val factorMultiplier = when (widthFactor) {
-            1 -> 0.75f
-            2 -> 0.85f
-            3 -> 0.95f
-            4 -> 1.05f
-            5 -> 1.15f
-            else -> 1.25f
-        }
-        val adjustedDp = (baseDp.value * factorMultiplier).dp
-        return if (isLandscape) {
-            (adjustedDp.value * 0.8f).dp
-        } else {
-            adjustedDp
-        }
-    }
 
     /**
      * Calculates the column count for a grid list based on the list item's content width factor,

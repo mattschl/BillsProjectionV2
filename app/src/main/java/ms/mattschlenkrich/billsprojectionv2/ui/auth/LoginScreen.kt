@@ -101,7 +101,7 @@ fun LoginScreen(
                             label = stringResource(id = R.string.label_enter_password),
                             singleLine = true,
                             isError = error != null,
-                            visualTransformation = PasswordVisualTransformation(),
+                            visualTransformation = @Suppress("DEPRECATION") PasswordVisualTransformation(),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
                         )
 

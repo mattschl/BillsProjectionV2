@@ -57,7 +57,7 @@ fun CalculatorScreenWrapper(
         } else {
             val prev = prevNumberList[currentCounter]
             val op = operatorList[currentCounter]
-            val result = CalculatorLogic.calculate(prev, curNumber, op, nf)
+            val result = CalculatorLogic.calculate(prev, curNumber, op)
             resultList[currentCounter] = result
             formulaList[currentCounter] =
                 CalculatorLogic.formatFormula(prev, curNumber, op, result, nf)

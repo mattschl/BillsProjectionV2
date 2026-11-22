@@ -38,7 +38,7 @@ object ProjectFieldDefaults {
     )
 
     @Composable
-    fun contentPadding(): PaddingValues = OutlinedTextFieldDefaults.contentPadding(
+    fun contentPadding(): PaddingValues = OutlinedTextFieldDefaults.contentPaddingWithLabel(
         start = 8.dp,
         top = 4.dp,
         end = 8.dp,
@@ -46,7 +46,7 @@ object ProjectFieldDefaults {
     )
 
     @Composable
-    fun compactContentPadding(): PaddingValues = OutlinedTextFieldDefaults.contentPadding(
+    fun compactContentPadding(): PaddingValues = OutlinedTextFieldDefaults.contentPaddingWithLabel(
         start = 8.dp,
         top = 4.dp,
         end = 2.dp,

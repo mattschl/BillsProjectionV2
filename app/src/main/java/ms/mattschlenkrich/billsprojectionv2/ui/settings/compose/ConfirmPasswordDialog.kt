@@ -45,7 +45,7 @@ fun ConfirmPasswordDialog(
                     },
                     label = stringResource(R.string.label_enter_password),
                     singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
+                    visualTransformation = @Suppress("DEPRECATION") PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
                 )
                 if (error != null) {

@@ -272,7 +272,7 @@ class SyncActivity : ComponentActivity() {
                 val result = credentialManager.getCredential(this@SyncActivity, request)
                 val googleIdTokenCredential =
                     GoogleIdTokenCredential.createFrom(result.credential.data)
-                val email = googleIdTokenCredential.id
+                val email = googleIdTokenCredential.email ?: ""
                 if (email.isNotBlank()) {
                     initializeDriveService(email)
                 } else {

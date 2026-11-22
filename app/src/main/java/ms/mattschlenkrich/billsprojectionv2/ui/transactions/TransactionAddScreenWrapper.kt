@@ -43,16 +43,18 @@ fun TransactionAddScreenWrapper(
                 val awt = accountViewModel.getAccountWithType(it.accountId)
                 state.toAccountWithType = awt
                 if (ruleChanged) {
-                    state.toPending = (awt?.accountType?.allowPending == true) &&
-                            (awt?.accountType?.tallyOwing == true)
+                    awt?.accountType?.let { type ->
+                        state.toPending = type.allowPending && type.tallyOwing
+                    }
                 }
             }
             cached.fromAccount?.let {
                 val awt = accountViewModel.getAccountWithType(it.accountId)
                 state.fromAccountWithType = awt
                 if (ruleChanged) {
-                    state.fromPending = awt?.accountType?.allowPending == true &&
-                            awt?.accountType?.tallyOwing == true
+                    awt?.accountType?.let { type ->
+                        state.fromPending = type.allowPending && type.tallyOwing
+                    }
                 }
             }
 
@@ -62,16 +64,18 @@ fun TransactionAddScreenWrapper(
                 state.toAccount = acc
                 val awt = accountViewModel.getAccountWithType(acc.accountId)
                 state.toAccountWithType = awt
-                state.toPending = awt?.accountType?.allowPending == true &&
-                        awt?.accountType?.tallyOwing == true
+                awt?.accountType?.let { type ->
+                    state.toPending = type.allowPending && type.tallyOwing
+                }
             }
             if (state.fromAccount == null && rule?.budFromAccountId != 0L && rule != null) {
                 val acc = accountViewModel.getAccount(rule.budFromAccountId)
                 state.fromAccount = acc
                 val awt = accountViewModel.getAccountWithType(acc.accountId)
                 state.fromAccountWithType = awt
-                state.fromPending = awt?.accountType?.allowPending == true &&
-                        awt?.accountType?.tallyOwing == true
+                awt?.accountType?.let { type ->
+                    state.fromPending = type.allowPending && type.tallyOwing
+                }
             }
             mainViewModel.setRequestedAccount("")
             mainViewModel.setTransferNum(0.0)

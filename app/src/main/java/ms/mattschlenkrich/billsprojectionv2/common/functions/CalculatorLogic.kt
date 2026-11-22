@@ -29,8 +29,7 @@ object CalculatorLogic {
     fun calculate(
         prevValue: Double,
         currentValue: Double,
-        operator: String,
-        nf: NumberFunctions
+        operator: String
     ): Double {
         return when (operator) {
             "+" -> prevValue + currentValue

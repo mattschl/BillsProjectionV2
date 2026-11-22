@@ -63,7 +63,7 @@ fun NavGraph(
             BudgetRuleScreenWrapper(activity, navController)
         }
         composable(Screen.Help.route) {
-            HelpScreenWrapper(activity)
+            HelpScreenWrapper()
         }
         composable(Screen.Settings.route) {
             SettingsScreenWrapper(activity)

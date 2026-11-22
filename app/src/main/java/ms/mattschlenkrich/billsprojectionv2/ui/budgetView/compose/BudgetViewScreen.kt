@@ -24,8 +24,9 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -37,8 +38,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.ALL_ITEMS
@@ -115,7 +119,7 @@ fun BudgetViewScreen(
     val nf = LocalNumberFunctions.current
     val haptic = LocalHapticFeedback.current
 
-    val sheetState = rememberModalBottomSheetState()
+    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
     val lazyListState = rememberLazyListState()
 
     LaunchedEffect(sheetOptions) {
@@ -209,16 +213,23 @@ fun BudgetViewScreen(
             )
 
             if (pendingList.isNotEmpty()) {
-                val pendingHeaderText = buildString {
+                val pendingHeaderText = buildAnnotatedString {
                     append(stringResource(R.string.title_pending_items))
-                    append(" (")
-                    append(nf.displayDollars(pendingAmount))
-                    append(")")
-                    if (selectedPendingSum != 0.0) {
+                    withStyle(
+                        style = SpanStyle(
+                            fontSize = MaterialTheme.typography.bodySmall.fontSize,
+                            fontWeight = FontWeight.Normal
+                        )
+                    ) {
                         append(" (")
-                        append(stringResource(R.string.label_selected_colon))
-                        append(nf.displayDollars(selectedPendingSum))
+                        append(nf.displayDollars(pendingAmount))
                         append(")")
+                        if (selectedPendingSum != 0.0) {
+                            append(" (")
+                            append(stringResource(R.string.label_selected_colon))
+                            append(nf.displayDollars(selectedPendingSum))
+                            append(")")
+                        }
                     }
                 }
                 Spacer(modifier = Modifier.height(2.dp))
@@ -265,16 +276,23 @@ fun BudgetViewScreen(
 
             if (hasAnyBudgetItems) {
                 val scheduledNet = budgetTotals.credits - budgetTotals.debits
-                val scheduledHeaderText = buildString {
+                val scheduledHeaderText = buildAnnotatedString {
                     append(stringResource(R.string.title_scheduled_expenses))
-                    append(" (")
-                    append(nf.displayDollars(scheduledNet))
-                    append(")")
-                    if (selectedSum != 0.0) {
+                    withStyle(
+                        style = SpanStyle(
+                            fontSize = MaterialTheme.typography.bodyMedium.fontSize,
+                            fontWeight = FontWeight.Normal
+                        )
+                    ) {
                         append(" (")
-                        append(stringResource(R.string.label_selected_colon))
-                        append(nf.displayDollars(abs(selectedSum)))
+                        append(nf.displayDollars(scheduledNet))
                         append(")")
+                        if (selectedSum != 0.0) {
+                            append(" (")
+                            append(stringResource(R.string.label_selected_colon))
+                            append(nf.displayDollars(abs(selectedSum)))
+                            append(")")
+                        }
                     }
                 }
                 Spacer(modifier = Modifier.height(4.dp))

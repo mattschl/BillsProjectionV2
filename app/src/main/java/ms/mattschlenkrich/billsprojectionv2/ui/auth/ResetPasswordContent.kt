@@ -58,7 +58,7 @@ fun ResetPasswordContent(
             },
             label = stringResource(id = R.string.label_enter_new_password),
             singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
+            visualTransformation = @Suppress("DEPRECATION") PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
         )
 
@@ -72,7 +72,7 @@ fun ResetPasswordContent(
             },
             label = stringResource(id = R.string.label_confirm_new_password),
             singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
+            visualTransformation = @Suppress("DEPRECATION") PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
         )
 

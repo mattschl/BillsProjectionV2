@@ -106,12 +106,4 @@ class SettingsManager(context: Context) {
         }
     }
 
-    fun getColumnCountForList(widthFactor: Int, isLandscape: Boolean = false): Int {
-        val preference = getSettings().columnPreference
-        return ColumnSettingsHelper.calculateColumnCount(
-            widthFactor = widthFactor,
-            columnPreference = preference,
-            isLandscape = isLandscape
-        )
-    }
 }

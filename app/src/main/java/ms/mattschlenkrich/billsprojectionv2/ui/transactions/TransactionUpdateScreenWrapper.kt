@@ -155,16 +155,18 @@ fun TransactionUpdateScreenWrapper(
                 val awt = accountViewModel.getAccountWithType(it.accountId)
                 state.toAccountWithType = awt
                 if (ruleChanged) {
-                    state.toPending = awt?.accountType?.allowPending == true &&
-                            awt?.accountType?.tallyOwing == true
+                    awt?.accountType?.let { type ->
+                        state.toPending = type.allowPending && type.tallyOwing
+                    }
                 }
             }
             state.fromAccount?.let {
                 val awt = accountViewModel.getAccountWithType(it.accountId)
                 state.fromAccountWithType = awt
                 if (ruleChanged) {
-                    state.fromPending = awt?.accountType?.allowPending == true &&
-                            awt?.accountType?.tallyOwing == true
+                    awt?.accountType?.let { type ->
+                        state.fromPending = type.allowPending && type.tallyOwing
+                    }
                 }
             }
             mainViewModel.setRequestedAccount("")

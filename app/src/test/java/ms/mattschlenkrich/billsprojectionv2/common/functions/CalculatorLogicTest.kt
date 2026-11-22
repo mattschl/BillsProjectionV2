@@ -49,13 +49,13 @@ class CalculatorLogicTest {
 
     @Test
     fun calculate_addition() {
-        val result = CalculatorLogic.calculate(10.0, 5.0, "+", NumberFunctions())
+        val result = CalculatorLogic.calculate(10.0, 5.0, "+")
         assertEquals(15.0, result, 0.001)
     }
 
     @Test
     fun calculate_divisionByZero() {
-        val result = CalculatorLogic.calculate(10.0, 0.0, "/", NumberFunctions())
+        val result = CalculatorLogic.calculate(10.0, 0.0, "/")
         assertEquals(0.0, result, 0.001)
     }
 

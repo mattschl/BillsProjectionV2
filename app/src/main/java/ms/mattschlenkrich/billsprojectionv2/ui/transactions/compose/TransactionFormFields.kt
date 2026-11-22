@@ -19,13 +19,13 @@ import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 
 @Composable
 fun TransactionRuleDescriptionRow(
+    modifier: Modifier = Modifier,
     budgetRule: BudgetRule?,
     onChooseBudgetRule: () -> Unit,
     description: String,
     onDescriptionChange: (String) -> Unit,
     descriptionError: Boolean = false,
     useTwoColumns: Boolean = false,
-    modifier: Modifier = Modifier
 ) {
     if (useTwoColumns) {
         Row(
