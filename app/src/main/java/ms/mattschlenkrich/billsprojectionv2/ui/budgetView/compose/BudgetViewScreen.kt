@@ -1,6 +1,5 @@
 package ms.mattschlenkrich.billsprojectionv2.ui.budgetView.compose
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -60,7 +59,7 @@ import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.ui.components.BudgetItemDisplay
 import kotlin.math.abs
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetViewScreen(
     assetList: List<String>,

@@ -18,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -51,7 +50,6 @@ import ms.mattschlenkrich.billsprojectionv2.ui.components.LabeledCheckbox
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectBalanceField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetItemScreen(
     date: String,
