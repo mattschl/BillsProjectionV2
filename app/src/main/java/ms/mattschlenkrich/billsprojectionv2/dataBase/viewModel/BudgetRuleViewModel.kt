@@ -64,6 +64,7 @@ class BudgetRuleViewModel(
         rule: BudgetRule,
         transactionViewModel: TransactionViewModel
     ): Double? {
+        if (rule.budStartDate.isBlank() || rule.budStartDate.trim() == "0" || rule.budStartDate.trim() == "0000-00-00") return null
         val today = LocalDate.now()
         val yearAgo = today.minusYears(1)
         val calcStart =

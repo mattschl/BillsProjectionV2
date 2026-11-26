@@ -102,7 +102,7 @@ class DateFunctions {
 
     fun getDisplayDateInComingYear(date: String): String {
         return try {
-            if (date.isBlank()) ""
+            if (date.isBlank() || date.trim() == "0" || date.trim() == "0000-00-00") ""
             else {
                 var mDate = LocalDate.parse(date)
                 while (mDate.toString() < getCurrentDateAsString()) {
@@ -117,7 +117,7 @@ class DateFunctions {
 
     fun getDisplayDateInComingYear(date: String, count: Long): String {
         return try {
-            if (date.isBlank()) ""
+            if (date.isBlank() || date.trim() == "0" || date.trim() == "0000-00-00") ""
             else {
                 val mDate = LocalDate.parse(date)
                 getDisplayDateWithYear(mDate.plusYears(count).toString())
@@ -129,7 +129,7 @@ class DateFunctions {
 
     fun getNextMonthlyDate(startDate: String, interval: Int): String {
         return try {
-            if (startDate.isBlank()) ""
+            if (startDate.isBlank() || startDate.trim() == "0" || startDate.trim() == "0000-00-00") ""
             else {
                 var mDate = LocalDate.parse(startDate)
                 while (mDate.toString() < getCurrentDateAsString()) {
@@ -144,7 +144,7 @@ class DateFunctions {
 
     fun getNextWeeklyDate(startDate: String, interval: Int): String {
         return try {
-            if (startDate.isBlank()) ""
+            if (startDate.isBlank() || startDate.trim() == "0" || startDate.trim() == "0000-00-00") ""
             else {
                 var mDate = LocalDate.parse(startDate)
                 while (mDate.toString() < getCurrentDateAsString()) {

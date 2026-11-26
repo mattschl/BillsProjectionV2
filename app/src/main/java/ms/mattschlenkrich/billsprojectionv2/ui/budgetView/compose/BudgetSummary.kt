@@ -33,21 +33,23 @@ fun BudgetSummary(
 
     for (budget in rules) {
         val budgetRule = budget.budgetRule ?: continue
+        if (budgetRule.budStartDate.isBlank() || budgetRule.budStartDate.trim() == "0" || budgetRule.budStartDate.trim() == "0000-00-00") continue
         val toAccount = budget.toAccount ?: continue
         val fromAccount = budget.fromAccount ?: continue
         val toAccountType = toAccount.accountType
         val fromAccountType = fromAccount.accountType
 
+        val freqCount = budgetRule.budFrequencyCount.coerceAtLeast(1)
         val amt = when (type) {
             "monthly", "occasional" -> {
                 when (budgetRule.budFrequencyTypeId) {
-                    FREQ_WEEKLY -> budgetRule.budgetAmount * 4 / budgetRule.budFrequencyCount
-                    FREQ_MONTHLY -> budgetRule.budgetAmount / budgetRule.budFrequencyCount
+                    FREQ_WEEKLY -> budgetRule.budgetAmount * 4 / freqCount
+                    FREQ_MONTHLY -> budgetRule.budgetAmount / freqCount
                     else -> 0.0
                 }
             }
 
-            "annual" -> budgetRule.budgetAmount / 12 / budgetRule.budFrequencyCount
+            "annual" -> budgetRule.budgetAmount / 12 / freqCount
             else -> 0.0
         }
 

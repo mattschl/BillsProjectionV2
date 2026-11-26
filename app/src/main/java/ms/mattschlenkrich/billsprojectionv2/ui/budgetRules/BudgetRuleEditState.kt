@@ -47,21 +47,26 @@ class BudgetRuleEditState(
     }
 
     fun toBudgetRule(toAccountId: Long, fromAccountId: Long): BudgetRule {
+        val trimmedStart = startDate.trim()
+        val isStartZero =
+            trimmedStart == "0" || trimmedStart == "0000-00-00" || trimmedStart.isBlank()
+        val finalStart = if (isStartZero) "0" else trimmedStart
+        val finalEnd = if (isStartZero) "0" else endDate.trim()
         return BudgetRule(
             ruleId,
             name.trim(),
             toAccountId,
             fromAccountId,
             nf.getDoubleFromDollars(amount),
-            isFixed,
-            isPayDay,
-            isAuto,
-            startDate,
-            endDate,
-            dayOfWeek,
-            frequencyType,
-            frequencyCount.toIntOrNull() ?: 1,
-            leadDays.toIntOrNull() ?: 0,
+            if (isStartZero) false else isFixed,
+            if (isStartZero) false else isPayDay,
+            if (isStartZero) false else isAuto,
+            finalStart,
+            finalEnd,
+            if (isStartZero) 0 else dayOfWeek,
+            if (isStartZero) 0 else frequencyType,
+            (frequencyCount.toIntOrNull() ?: 1).coerceAtLeast(1),
+            (leadDays.toIntOrNull() ?: 0).coerceAtLeast(0),
             false,
             df.getCurrentTimeAsString()
         )

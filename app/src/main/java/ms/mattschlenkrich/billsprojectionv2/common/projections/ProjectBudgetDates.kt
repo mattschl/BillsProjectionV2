@@ -246,8 +246,8 @@ class ProjectBudgetDates(
         leadDays: Long,
     ): ArrayList<LocalDate> {
         val dates = ArrayList<LocalDate>()
-        val startStr = if (isNoDate(startDate)) LocalDate.now().toString() else startDate
-        parseDateSafely(startStr)?.let { dates.add(it) }
+        if (isNoDate(startDate)) return dates
+        parseDateSafely(startDate)?.let { dates.add(it) }
         return fixDates(dates, dayOfWeek, leadDays)
     }
 

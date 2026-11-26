@@ -243,7 +243,7 @@ class UpdateBudgetPredictions(
     ): ArrayList<BudgetRule> {
         val ruleList = ArrayList<BudgetRule>()
         for (rule in budgetRules) {
-            if ((!rule.budIsPayDay) && (rule.budFrequencyTypeId != 3)) {
+            if (!rule.budIsPayDay && rule.budFrequencyTypeId != 3 && !isNoDate(rule.budStartDate)) {
                 ruleList.add(rule)
             }
         }
@@ -255,7 +255,7 @@ class UpdateBudgetPredictions(
     ): ArrayList<BudgetRule> {
         val ruleList = ArrayList<BudgetRule>()
         for (rule in budgetRules) {
-            if (rule.budFrequencyTypeId == 3) {
+            if (rule.budFrequencyTypeId == 3 && !isNoDate(rule.budStartDate)) {
                 ruleList.add(rule)
             }
         }
@@ -266,7 +266,7 @@ class UpdateBudgetPredictions(
         budgetRules: List<BudgetRule>
     ): List<BudgetRule> {
         return budgetRules.filter { budgetRule ->
-            budgetRule.budIsPayDay
+            budgetRule.budIsPayDay && !isNoDate(budgetRule.budStartDate)
         }
     }
 

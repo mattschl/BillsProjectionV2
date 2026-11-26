@@ -218,6 +218,9 @@ interface BudgetRuleDao {
                 "(SELECT $ACCOUNT_TYPE_ID FROM $TABLE_ACCOUNTS " +
                 "WHERE $TABLE_ACCOUNTS.$ACCOUNT_ID = $TABLE_BUDGET_RULES.$BUDGET_RULE_FROM_ACCOUNT_ID) " +
                 "WHERE $TABLE_BUDGET_RULES.budIsDeleted = 0 " +
+                "AND $TABLE_BUDGET_RULES.budStartDate != '0' " +
+                "AND $TABLE_BUDGET_RULES.budStartDate != '' " +
+                "AND $TABLE_BUDGET_RULES.budStartDate != '0000-00-00' " +
                 "AND (" +
                 "($TABLE_BUDGET_RULES.budFrequencyTypeId == $FREQ_WEEKLY AND " +
                 "$TABLE_BUDGET_RULES.budFrequencyCount <= 4) " +
@@ -259,6 +262,9 @@ interface BudgetRuleDao {
                 "(SELECT $ACCOUNT_TYPE_ID FROM $TABLE_ACCOUNTS " +
                 "WHERE $TABLE_ACCOUNTS.$ACCOUNT_ID = $TABLE_BUDGET_RULES.$BUDGET_RULE_FROM_ACCOUNT_ID) " +
                 "WHERE $TABLE_BUDGET_RULES.budIsDeleted = 0 " +
+                "AND $TABLE_BUDGET_RULES.budStartDate != '0' " +
+                "AND $TABLE_BUDGET_RULES.budStartDate != '' " +
+                "AND $TABLE_BUDGET_RULES.budStartDate != '0000-00-00' " +
                 "AND (" +
                 "($TABLE_BUDGET_RULES.budFrequencyTypeId == $FREQ_WEEKLY AND " +
                 "$TABLE_BUDGET_RULES.budFrequencyCount > 4) " +
@@ -300,6 +306,9 @@ interface BudgetRuleDao {
                 "(SELECT $ACCOUNT_TYPE_ID FROM $TABLE_ACCOUNTS " +
                 "WHERE $TABLE_ACCOUNTS.$ACCOUNT_ID = $TABLE_BUDGET_RULES.$BUDGET_RULE_FROM_ACCOUNT_ID) " +
                 "WHERE $TABLE_BUDGET_RULES.budIsDeleted = 0 " +
+                "AND $TABLE_BUDGET_RULES.budStartDate != '0' " +
+                "AND $TABLE_BUDGET_RULES.budStartDate != '' " +
+                "AND $TABLE_BUDGET_RULES.budStartDate != '0000-00-00' " +
                 "AND $TABLE_BUDGET_RULES.budFrequencyTypeId == $FREQ_YEARLY " +
                 "AND $TABLE_BUDGET_RULES.budEndDate >= :today " +
                 "ORDER BY $TABLE_BUDGET_RULES.$BUDGET_RULE_IS_PAY_DAY DESC, " +
