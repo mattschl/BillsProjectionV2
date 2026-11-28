@@ -52,8 +52,9 @@ class BudgetRuleEditState(
             trimmedStart == "0" || trimmedStart == "0000-00-00" || trimmedStart.isBlank()
         val finalStart = if (isStartZero) "0" else trimmedStart
         val finalEnd = if (isStartZero) "0" else endDate.trim()
+        val finalRuleId = if (ruleId == 0L) nf.generateId() else ruleId
         return BudgetRule(
-            ruleId,
+            finalRuleId,
             name.trim(),
             toAccountId,
             fromAccountId,
