@@ -1,13 +1,17 @@
 package ms.mattschlenkrich.billsprojectionv2.common.settings
 
 import android.content.Context
+import android.util.Log
 import com.google.gson.Gson
 import ms.mattschlenkrich.billsprojectionv2.common.functions.NumberFunctions
 import java.io.File
 
+private const val TAG = "SettingsManager"
+
 class SettingsManager(context: Context) {
     private val appContext = context.applicationContext ?: context
     private val fileName = "settings.json"
+    private val backupFileName = "settings.json.bak"
     private val gson = Gson()
 
     companion object {
@@ -26,53 +30,16 @@ class SettingsManager(context: Context) {
                 return previewSettings
             }
 
-            val file = File(appContext.filesDir, fileName)
-            if (!file.exists()) {
-                val newSettings = AppSettings(deviceId = NumberFunctions().generateId())
-                saveSettingsInternal(newSettings, file)
-                cachedSettings = newSettings
-                return newSettings
+            val settingsFromFile = readSettingsFromDisk()
+            if (settingsFromFile != null) {
+                cachedSettings = settingsFromFile
+                return settingsFromFile
             }
 
-            return try {
-                val jsonText = file.readText()
-                val settings = gson.fromJson(jsonText, AppSettings::class.java)
-                if (settings != null) {
-                    var updated = settings
-                    var needsSave = false
-                    if (!jsonText.contains("syncWarningDays")) {
-                        updated = updated.copy(syncWarningDays = 3)
-                        needsSave = true
-                    }
-                    if (!jsonText.contains("budgetUpdateWarningWeeks")) {
-                        updated = updated.copy(budgetUpdateWarningWeeks = 3)
-                        needsSave = true
-                    }
-                    if (!jsonText.contains("columnPreference")) {
-                        updated = updated.copy(columnPreference = "medium")
-                        needsSave = true
-                    }
-                    if (!jsonText.contains("listDensityPreference")) {
-                        updated = updated.copy(listDensityPreference = "medium")
-                        needsSave = true
-                    }
-                    if (needsSave) {
-                        saveSettingsInternal(updated, file)
-                    }
-                    cachedSettings = updated
-                    updated
-                } else {
-                    val newSettings = AppSettings(deviceId = NumberFunctions().generateId())
-                    saveSettingsInternal(newSettings, file)
-                    cachedSettings = newSettings
-                    newSettings
-                }
-            } catch (_: Exception) {
-                val newSettings = AppSettings(deviceId = NumberFunctions().generateId())
-                saveSettingsInternal(newSettings, file)
-                cachedSettings = newSettings
-                newSettings
-            }
+            val newSettings = AppSettings(deviceId = NumberFunctions().generateId())
+            saveSettingsInternal(newSettings)
+            cachedSettings = newSettings
+            return newSettings
         }
     }
 
@@ -82,28 +49,103 @@ class SettingsManager(context: Context) {
             if (appContext.javaClass.name.contains("BridgeContext")) {
                 return
             }
-            val file = File(appContext.filesDir, fileName)
-            saveSettingsInternal(settings, file)
+            saveSettingsInternal(settings)
         }
     }
 
-    private fun saveSettingsInternal(settings: AppSettings, targetFile: File) {
+    private fun readSettingsFromDisk(): AppSettings? {
+        val targetFile = File(appContext.filesDir, fileName)
+        val backupFile = File(appContext.filesDir, backupFileName)
+
+        var settings = tryReadFromFile(targetFile)
+
+        if (settings == null && backupFile.exists()) {
+            Log.w(
+                TAG,
+                "Main settings.json failed or missing, attempting restore from settings.json.bak"
+            )
+            settings = tryReadFromFile(backupFile)
+            if (settings != null) {
+                try {
+                    backupFile.copyTo(targetFile, overwrite = true)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to restore targetFile from backupFile", e)
+                }
+            }
+        }
+
+        if (settings != null) {
+            var updated = settings
+            var needsSave = false
+
+            if (updated.fontSize == null) {
+                updated = updated.copy(fontSize = "medium")
+                needsSave = true
+            }
+            if (updated.themeMode == null) {
+                updated = updated.copy(themeMode = "system")
+                needsSave = true
+            }
+            if (updated.columnPreference == null) {
+                updated = updated.copy(columnPreference = "medium")
+                needsSave = true
+            }
+            if (updated.listDensityPreference == null) {
+                updated = updated.copy(listDensityPreference = "medium")
+                needsSave = true
+            }
+
+            if (needsSave) {
+                saveSettingsInternal(updated)
+            }
+            return updated
+        }
+        return null
+    }
+
+    private fun tryReadFromFile(file: File): AppSettings? {
+        if (!file.exists() || file.length() == 0L) return null
+        return try {
+            val jsonText = file.readText(Charsets.UTF_8)
+            gson.fromJson(jsonText, AppSettings::class.java)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to parse settings from ${file.name}", e)
+            null
+        }
+    }
+
+    private fun saveSettingsInternal(settings: AppSettings) {
+        val json = gson.toJson(settings)
+        val targetFile = File(appContext.filesDir, fileName)
+        val backupFile = File(appContext.filesDir, backupFileName)
+        val tempFile = File(appContext.filesDir, "$fileName.tmp")
+
         try {
-            val json = gson.toJson(settings)
-            val tempFile = File(appContext.filesDir, "$fileName.tmp")
-            tempFile.writeText(json)
-            if (tempFile.exists()) {
+            if (targetFile.exists() && targetFile.length() > 0) {
+                try {
+                    targetFile.copyTo(backupFile, overwrite = true)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to copy settings to backup file", e)
+                }
+            }
+
+            tempFile.writeText(json, Charsets.UTF_8)
+
+            if (tempFile.exists() && tempFile.length() > 0) {
                 if (targetFile.exists()) {
                     targetFile.delete()
                 }
-                tempFile.renameTo(targetFile)
+                if (!tempFile.renameTo(targetFile)) {
+                    tempFile.copyTo(targetFile, overwrite = true)
+                    tempFile.delete()
+                }
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to save settings", e)
             try {
-                targetFile.writeText(gson.toJson(settings))
+                targetFile.writeText(json, Charsets.UTF_8)
             } catch (_: Exception) {
             }
         }
     }
-
 }
