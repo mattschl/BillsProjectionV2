@@ -31,6 +31,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.AccountEditScreenDefaults
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountType
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
@@ -69,6 +70,7 @@ fun AccountEditScreen(
     sheetOptions: List<ActionOption> = emptyList(),
     onSheetDismiss: () -> Unit = {},
     widthFactor: Int = AccountEditScreenDefaults.WIDTH_FACTOR,
+    historyWidthFactor: Int = AccountEditScreenDefaults.HISTORY_WIDTH_FACTOR,
 ) {
     val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
 
@@ -96,6 +98,14 @@ fun AccountEditScreen(
             isLandscape = isLandscape
         )
     val useTwoColumns = columnCount > 1
+
+    val historyColumnCount =
+        ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper.calculateColumnCount(
+            widthFactor = historyWidthFactor,
+            columnPreference = columnPreference,
+            isLandscape = isLandscape
+        )
+    val useTwoColumnsForHistory = historyColumnCount > 1
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -271,7 +281,7 @@ fun AccountEditScreen(
                     )
                 }
 
-                if (useTwoColumns) {
+                if (useTwoColumnsForHistory) {
                     val pairs = history.chunked(2)
                     items(
                         pairs,
@@ -315,8 +325,4 @@ fun AccountEditScreen(
             }
         }
     }
-}
-
-object AccountEditScreenDefaults {
-    const val WIDTH_FACTOR = 3
 }

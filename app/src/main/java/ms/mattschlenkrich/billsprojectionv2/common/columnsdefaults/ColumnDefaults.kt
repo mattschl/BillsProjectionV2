@@ -4,6 +4,11 @@ object AccountChooseItemDefaults {
     const val WIDTH_FACTOR = 3
 }
 
+object AccountEditScreenDefaults {
+    const val WIDTH_FACTOR = 3
+    const val HISTORY_WIDTH_FACTOR = 6
+}
+
 object AccountListItemDefaults {
     const val WIDTH_FACTOR = 4
 }
@@ -34,7 +39,7 @@ object PendingItemDefaults {
 }
 
 object TransactionEntryDefaults {
-    const val WIDTH_FACTOR = 3
+    const val WIDTH_FACTOR = 4
 }
 
 object TransactionHistoryItemDefaults {
