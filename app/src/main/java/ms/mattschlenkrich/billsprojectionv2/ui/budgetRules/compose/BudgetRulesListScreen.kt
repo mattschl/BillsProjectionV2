@@ -62,7 +62,7 @@ fun BudgetRulesListScreen(
     }
     val columnCount =
         ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper.calculateColumnCount(
-            widthFactor = BudgetRuleItemDefaults.WIDTH_FACTOR,
+            contentSize = BudgetRuleItemDefaults.CONTENT_SIZE,
             columnPreference = columnPreference,
             isLandscape = isLandscape
         )

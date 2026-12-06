@@ -1,47 +1,56 @@
 package ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults
 
+import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
+
 object AccountChooseItemDefaults {
-    const val WIDTH_FACTOR = 3
+    val CONTENT_SIZE = ContentSize.COMPACT
 }
 
 object AccountEditScreenDefaults {
-    const val WIDTH_FACTOR = 3
-    const val HISTORY_WIDTH_FACTOR = 6
+    val FORM_SIZE = ContentSize.FORM
+    val HISTORY_SIZE = ContentSize.DETAILED
 }
 
 object AccountListItemDefaults {
-    const val WIDTH_FACTOR = 4
+    val CONTENT_SIZE = ContentSize.STANDARD
 }
 
 object AccountTypeItemDefaults {
-    const val WIDTH_FACTOR = 4
+    val CONTENT_SIZE = ContentSize.STANDARD
+}
+
+object BudgetItemScreenDefaults {
+    val CONTENT_SIZE = ContentSize.FORM
 }
 
 object BudgetListItemDefaults {
-    const val WIDTH_FACTOR = 6
-    const val FULL_DETAILS_WIDTH_FACTOR = 6
+    val CONTENT_SIZE = ContentSize.DETAILED
 }
 
 object BudgetRuleChooseItemDefaults {
-    const val WIDTH_FACTOR = 2
+    val CONTENT_SIZE = ContentSize.COMPACT
 }
 
 object BudgetRuleItemDefaults {
-    const val WIDTH_FACTOR = 4
+    val CONTENT_SIZE = ContentSize.STANDARD
 }
 
 object BudgetRuleScreenDefaults {
-    const val WIDTH_FACTOR = 4
+    val CONTENT_SIZE = ContentSize.FORM
+}
+
+object CriteriaCardDefaults {
+    val CONTENT_SIZE = ContentSize.FORM
 }
 
 object PendingItemDefaults {
-    const val WIDTH_FACTOR = 6
+    val CONTENT_SIZE = ContentSize.DETAILED
 }
 
 object TransactionEntryDefaults {
-    const val WIDTH_FACTOR = 4
+    val CONTENT_SIZE = ContentSize.FORM
 }
 
 object TransactionHistoryItemDefaults {
-    const val WIDTH_FACTOR = 6
+    val CONTENT_SIZE = ContentSize.DETAILED
 }

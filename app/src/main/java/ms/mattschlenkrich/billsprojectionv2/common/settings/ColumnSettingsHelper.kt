@@ -2,15 +2,21 @@ package ms.mattschlenkrich.billsprojectionv2.common.settings
 
 object ColumnSettingsHelper {
 
+    fun calculateColumnCount(
+        contentSize: ContentSize,
+        columnPreference: String? = "medium",
+        isLandscape: Boolean = false
+    ): Int {
+        return calculateColumnCount(
+            widthFactor = contentSize.toWidthFactor(),
+            columnPreference = columnPreference,
+            isLandscape = isLandscape
+        )
+    }
+
     /**
      * Calculates the column count for a grid list based on the list item's content width factor,
      * the user's column preference setting in SettingsManager, and screen orientation.
-     *
-     * The width factor determines how wide an item card must be to display its content
-     * (considering number of internal columns and concatenated text strings).
-     * Items with high width factors (4, 5, 6+) containing lots of detailed information
-     * require wider cards (1 column in portrait, 2 in landscape), while simple items
-     * with low width factors (1, 2) fit in narrower cards (2-3 columns in portrait, 4-5 in landscape).
      */
     fun calculateColumnCount(
         widthFactor: Int = 3,

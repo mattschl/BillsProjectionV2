@@ -32,7 +32,7 @@ fun TransactionViewList(
         configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
     val columnPreference = remember { SettingsManager(context).getSettings().columnPreference }
     val columnCount = ColumnSettingsHelper.calculateColumnCount(
-        widthFactor = TransactionHistoryItemDefaults.WIDTH_FACTOR,
+        contentSize = TransactionHistoryItemDefaults.CONTENT_SIZE,
         columnPreference = columnPreference,
         isLandscape = isLandscape
     )

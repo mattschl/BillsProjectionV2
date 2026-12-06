@@ -36,6 +36,7 @@ import ms.mattschlenkrich.billsprojectionv2.common.REQUEST_FROM_ACCOUNT
 import ms.mattschlenkrich.billsprojectionv2.common.REQUEST_TO_ACCOUNT
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.BudgetRuleScreenDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
+import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ExposedDropdown
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectDateField
@@ -82,7 +83,7 @@ fun BudgetRuleScreen(
     sheetTitle: String = "",
     sheetOptions: List<ActionOption> = emptyList(),
     onSheetDismiss: () -> Unit = {},
-    widthFactor: Int = BudgetRuleScreenDefaults.WIDTH_FACTOR,
+    contentSize: ContentSize = BudgetRuleScreenDefaults.CONTENT_SIZE,
 ) {
     val frequencyTypes = stringArrayResource(R.array.frequency_types)
     val daysOfWeek = stringArrayResource(R.array.days_of_week)
@@ -107,7 +108,7 @@ fun BudgetRuleScreen(
     }
     val columnCount =
         ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper.calculateColumnCount(
-            widthFactor = widthFactor,
+            contentSize = contentSize,
             columnPreference = columnPreference,
             isLandscape = isLandscape
         )

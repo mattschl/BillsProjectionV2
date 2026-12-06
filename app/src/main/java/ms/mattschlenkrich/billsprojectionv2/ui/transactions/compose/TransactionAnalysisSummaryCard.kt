@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
+import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 
 @Composable
@@ -33,10 +34,26 @@ fun TransactionAnalysisSummaryCard(
     minVal: Double?,
     effectiveEndDate: String,
     selectedSum: Double = 0.0,
-    showSelectedSum: Boolean = false
+    showSelectedSum: Boolean = false,
+    contentSize: ContentSize = ContentSize.DETAILED,
 ) {
     val nf = LocalNumberFunctions.current
     val df = LocalDateFunctions.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val isLandscape =
+        configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    val columnPreference = remember {
+        ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager(context)
+            .getSettings().columnPreference
+    }
+    val columnCount =
+        ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper.calculateColumnCount(
+            contentSize = contentSize,
+            columnPreference = columnPreference,
+            isLandscape = isLandscape
+        )
+    val useTwoColumns = columnCount > 1
 
     val monthsCount = remember(transactionList, effectiveEndDate) {
         if (transactionList.isNotEmpty()) {
@@ -116,37 +133,73 @@ fun TransactionAnalysisSummaryCard(
             }
 
             if (sumToAccount != null || sumFromAccount != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    if (sumToAccount != null) {
-                        Text(
-                            text = "${stringResource(R.string.label_to_colon)} ${
-                                nf.displayDollars(
-                                    sumToAccount
-                                )
-                            } (${stringResource(R.string.label_credit_average)} ${
-                                nf.displayDollars(
-                                    toMonthlyAvg
-                                )
-                            })",
-                            style = MaterialTheme.typography.bodySmall
-                        )
+                if (useTwoColumns || (sumToAccount != null && sumFromAccount != null)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        if (sumToAccount != null) {
+                            Text(
+                                text = "${stringResource(R.string.label_to_colon)} ${
+                                    nf.displayDollars(
+                                        sumToAccount
+                                    )
+                                } (${stringResource(R.string.label_credit_average)} ${
+                                    nf.displayDollars(
+                                        toMonthlyAvg
+                                    )
+                                })",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                        if (sumFromAccount != null) {
+                            Text(
+                                text = "${stringResource(R.string.label_from_colon)} ${
+                                    nf.displayDollars(
+                                        sumFromAccount
+                                    )
+                                } (${stringResource(R.string.label_debit_average)} ${
+                                    nf.displayDollars(
+                                        fromMonthlyAvg
+                                    )
+                                })",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
                     }
-                    if (sumFromAccount != null) {
-                        Text(
-                            text = "${stringResource(R.string.label_from_colon)} ${
-                                nf.displayDollars(
-                                    sumFromAccount
-                                )
-                            } (${stringResource(R.string.label_debit_average)} ${
-                                nf.displayDollars(
-                                    fromMonthlyAvg
-                                )
-                            })",
-                            style = MaterialTheme.typography.bodySmall
-                        )
+                } else {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        if (sumToAccount != null) {
+                            Text(
+                                text = "${stringResource(R.string.label_to_colon)} ${
+                                    nf.displayDollars(
+                                        sumToAccount
+                                    )
+                                } (${stringResource(R.string.label_credit_average)} ${
+                                    nf.displayDollars(
+                                        toMonthlyAvg
+                                    )
+                                })",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                        if (sumFromAccount != null) {
+                            Text(
+                                text = "${stringResource(R.string.label_from_colon)} ${
+                                    nf.displayDollars(
+                                        sumFromAccount
+                                    )
+                                } (${stringResource(R.string.label_debit_average)} ${
+                                    nf.displayDollars(
+                                        fromMonthlyAvg
+                                    )
+                                })",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
                     }
                 }
             }

@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.AccountEditScreenDefaults
+import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountType
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
@@ -69,8 +70,10 @@ fun AccountEditScreen(
     sheetTitle: String = "",
     sheetOptions: List<ActionOption> = emptyList(),
     onSheetDismiss: () -> Unit = {},
-    widthFactor: Int = AccountEditScreenDefaults.WIDTH_FACTOR,
-    historyWidthFactor: Int = AccountEditScreenDefaults.HISTORY_WIDTH_FACTOR,
+    formContentSize: ContentSize = AccountEditScreenDefaults.FORM_SIZE,
+    historyContentSize: ContentSize = AccountEditScreenDefaults.HISTORY_SIZE,
+    widthFactor: Int = formContentSize.toWidthFactor(),
+    historyWidthFactor: Int = historyContentSize.toWidthFactor(),
 ) {
     val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
 

@@ -41,6 +41,8 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.REQUEST_FROM_ACCOUNT
 import ms.mattschlenkrich.billsprojectionv2.common.REQUEST_TO_ACCOUNT
+import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.BudgetItemScreenDefaults
+import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItemDetailed
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectDateField
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
@@ -73,7 +75,7 @@ fun BudgetItemScreen(
     onChooseBudgetRule: () -> Unit,
     onChooseAccount: (String) -> Unit,
     onGotoCalculator: () -> Unit,
-    widthFactor: Int = BudgetItemScreenDefaults.WIDTH_FACTOR,
+    contentSize: ContentSize = BudgetItemScreenDefaults.CONTENT_SIZE,
 ) {
     val toAccount = budgetItemDetailed?.toAccount
     val fromAccount = budgetItemDetailed?.fromAccount
@@ -89,7 +91,7 @@ fun BudgetItemScreen(
     }
     val columnCount =
         ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper.calculateColumnCount(
-            widthFactor = widthFactor,
+            contentSize = contentSize,
             columnPreference = columnPreference,
             isLandscape = isLandscape
         )
@@ -306,8 +308,4 @@ fun BudgetItemScreen(
             }
         }
     }
-}
-
-object BudgetItemScreenDefaults {
-    const val WIDTH_FACTOR = 4
 }

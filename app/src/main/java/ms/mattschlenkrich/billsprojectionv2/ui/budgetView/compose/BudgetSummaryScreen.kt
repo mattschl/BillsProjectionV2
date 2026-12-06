@@ -47,17 +47,17 @@ fun BudgetSummaryScreen(
     val columnPreference = remember { SettingsManager(context).getSettings().columnPreference }
 
     val monthlyColumnCount = ColumnSettingsHelper.calculateColumnCount(
-        widthFactor = BudgetListItemDefaults.WIDTH_FACTOR,
+        contentSize = BudgetListItemDefaults.CONTENT_SIZE,
         columnPreference = columnPreference,
         isLandscape = isLandscape
     )
     val occasionalColumnCount = ColumnSettingsHelper.calculateColumnCount(
-        widthFactor = BudgetListItemDefaults.WIDTH_FACTOR,
+        contentSize = BudgetListItemDefaults.CONTENT_SIZE,
         columnPreference = columnPreference,
         isLandscape = isLandscape
     )
     val annualColumnCount = ColumnSettingsHelper.calculateColumnCount(
-        widthFactor = BudgetListItemDefaults.FULL_DETAILS_WIDTH_FACTOR,
+        contentSize = BudgetListItemDefaults.CONTENT_SIZE,
         columnPreference = columnPreference,
         isLandscape = isLandscape
     )

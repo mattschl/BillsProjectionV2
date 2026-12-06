@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.TransactionEntryDefaults
+import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
 
@@ -62,7 +63,7 @@ fun TransactionEditScreen(
     amountError: Boolean = false,
     toAccountError: Boolean = false,
     fromAccountError: Boolean = false,
-    widthFactor: Int = TransactionEntryDefaults.WIDTH_FACTOR,
+    contentSize: ContentSize = TransactionEntryDefaults.CONTENT_SIZE,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
@@ -74,7 +75,7 @@ fun TransactionEditScreen(
     }
     val columnCount =
         ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper.calculateColumnCount(
-            widthFactor = widthFactor,
+            contentSize = contentSize,
             columnPreference = columnPreference,
             isLandscape = isLandscape
         )

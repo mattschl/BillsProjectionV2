@@ -67,7 +67,7 @@ fun AccountsListScreen(
     }
     val columnCount =
         ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper.calculateColumnCount(
-            widthFactor = AccountListItemDefaults.WIDTH_FACTOR,
+            contentSize = AccountListItemDefaults.CONTENT_SIZE,
             columnPreference = columnPreference,
             isLandscape = isLandscape
         )

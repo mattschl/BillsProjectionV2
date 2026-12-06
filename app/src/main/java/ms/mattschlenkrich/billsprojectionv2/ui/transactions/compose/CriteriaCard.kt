@@ -25,6 +25,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.TimeRange
+import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.CriteriaCardDefaults
+import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectDateField
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
@@ -47,7 +49,7 @@ fun CriteriaCard(
     onDateRangeGo: () -> Unit,
     onBudgetRuleClick: () -> Unit,
     onAccountClick: () -> Unit,
-    widthFactor: Int = CriteriaCardDefaults.WIDTH_FACTOR,
+    contentSize: ContentSize = CriteriaCardDefaults.CONTENT_SIZE,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
@@ -59,7 +61,7 @@ fun CriteriaCard(
     }
     val columnCount =
         ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper.calculateColumnCount(
-            widthFactor = widthFactor,
+            contentSize = contentSize,
             columnPreference = columnPreference,
             isLandscape = isLandscape
         )
@@ -232,8 +234,4 @@ fun CriteriaCard(
             }
         }
     }
-}
-
-object CriteriaCardDefaults {
-    const val WIDTH_FACTOR = 4
 }

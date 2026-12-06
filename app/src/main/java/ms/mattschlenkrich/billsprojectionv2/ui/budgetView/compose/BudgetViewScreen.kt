@@ -100,12 +100,12 @@ fun BudgetViewScreen(
         configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
     val columnPreference = remember { SettingsManager(context).getSettings().columnPreference }
     val pendingColumnCount = ColumnSettingsHelper.calculateColumnCount(
-        widthFactor = PendingItemDefaults.WIDTH_FACTOR,
+        contentSize = PendingItemDefaults.CONTENT_SIZE,
         columnPreference = columnPreference,
         isLandscape = isLandscape
     )
     val budgetColumnCount = ColumnSettingsHelper.calculateColumnCount(
-        widthFactor = BudgetListItemDefaults.WIDTH_FACTOR,
+        contentSize = BudgetListItemDefaults.CONTENT_SIZE,
         columnPreference = columnPreference,
         isLandscape = isLandscape
     )

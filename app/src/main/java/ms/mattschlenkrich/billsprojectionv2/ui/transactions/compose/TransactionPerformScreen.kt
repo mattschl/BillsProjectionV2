@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.TransactionEntryDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
+import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectBalanceField
@@ -73,7 +74,7 @@ fun TransactionPerformScreen(
     amountError: Boolean = false,
     toAccountError: Boolean = false,
     fromAccountError: Boolean = false,
-    widthFactor: Int = TransactionEntryDefaults.WIDTH_FACTOR,
+    contentSize: ContentSize = TransactionEntryDefaults.CONTENT_SIZE,
 ) {
     val nf = LocalNumberFunctions.current
     val remainder by remember(amount, budgetedAmount) {
@@ -92,7 +93,7 @@ fun TransactionPerformScreen(
     }
     val columnCount =
         ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper.calculateColumnCount(
-            widthFactor = widthFactor,
+            contentSize = contentSize,
             columnPreference = columnPreference,
             isLandscape = isLandscape
         )
