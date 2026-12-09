@@ -4,6 +4,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import ms.mattschlenkrich.billsprojectionv2.common.ALL_ITEMS
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.NumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
@@ -239,5 +240,67 @@ class SummaryCardTest {
 
         // Verify "Selected: " is NOT shown
         composeTestRule.onNodeWithText("Selected: ", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun summaryCard_allItems_calculatesTotalAssetsAndNetWorthCorrectly() {
+        val bankType = AccountType(
+            1L, "Bank Account (in Budget)",
+            keepTotals = true, isAsset = true, tallyOwing = false,
+            keepMileage = false, displayAsAsset = true, allowPending = true,
+            acctIsDeleted = false, acctUpdateTime = ""
+        )
+        val creditCardType = AccountType(
+            2L, "Credit Card (in Budget)",
+            keepTotals = false, isAsset = false, tallyOwing = true,
+            keepMileage = false, displayAsAsset = true, allowPending = true,
+            acctIsDeleted = false, acctUpdateTime = ""
+        )
+        val incomeExpenseType = AccountType(
+            3L, "Income/Expense",
+            keepTotals = true, isAsset = false, tallyOwing = false,
+            keepMileage = false, displayAsAsset = false, allowPending = false,
+            acctIsDeleted = false, acctUpdateTime = ""
+        )
+
+        val accounts = listOf(
+            AccountWithType(
+                Account(1L, "Checking", "", 1L, 0.0, 2000.0, 0.0, 0.0, false, ""),
+                bankType
+            ),
+            AccountWithType(
+                Account(2L, "Visa", "", 2L, 0.0, 500.0, 300.0, 5000.0, false, ""),
+                creditCardType
+            ),
+            AccountWithType(
+                Account(3L, "CRA", "", 3L, 0.0, -1500.0, 0.0, 0.0, false, ""),
+                incomeExpenseType
+            ),
+        )
+
+        composeTestRule.setContent {
+            CompositionLocalProvider(LocalNumberFunctions provides nf) {
+                SummaryCard(
+                    assetList = listOf(ALL_ITEMS, "Checking", "Visa"),
+                    selectedAsset = ALL_ITEMS,
+                    onAssetSelected = {},
+                    payDayList = emptyList(),
+                    selectedPayDay = "",
+                    onPayDaySelected = {},
+                    curAsset = null,
+                    budgetTotals = BudgetTotals(0.0, 0.0, 0.0, 0.0),
+                    pendingAmount = 0.0,
+                    onAccountClick = {},
+                    allAccounts = accounts,
+                )
+            }
+        }
+
+        // Total Assets = 2000 (Visa's stale balance 500 and CRA's non-asset balance -1500 are excluded)
+        composeTestRule.onNodeWithText(nf.displayDollars(2000.0)).assertIsDisplayed()
+        // Total Owing = -300
+        composeTestRule.onNodeWithText(nf.displayDollars(-300.0)).assertIsDisplayed()
+        // Net Worth = 1700
+        composeTestRule.onNodeWithText(nf.displayDollars(1700.0)).assertIsDisplayed()
     }
 }

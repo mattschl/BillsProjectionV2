@@ -1,10 +1,40 @@
 package ms.mattschlenkrich.billsprojectionv2.ui.budgetView
 
 import ms.mattschlenkrich.billsprojectionv2.common.ALL_ITEMS
+import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItemDetailed
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 
+data class NetWorthTotals(
+    val totalAssets: Double,
+    val totalOwing: Double,
+    val netWorth: Double,
+)
+
 object BudgetViewCalculations {
+
+    fun calculateNetWorth(allAccounts: List<AccountWithType>): NetWorthTotals {
+        var assets = 0.0
+        var owing = 0.0
+        allAccounts.forEach { (acc, type, _) ->
+            if (acc.accIsDeleted) return@forEach
+            val isAssetAccount = (type?.isAsset == true) && !type.tallyOwing
+            val isOwingAccount = (type?.tallyOwing == true) ||
+                    (!isAssetAccount && (acc.accountOwing != 0.0))
+
+            if (isAssetAccount) {
+                assets += acc.accountBalance
+            }
+            if (isOwingAccount) {
+                owing += acc.accountOwing
+            }
+        }
+        return NetWorthTotals(
+            totalAssets = assets,
+            totalOwing = owing,
+            netWorth = assets - owing,
+        )
+    }
 
     fun calculatePendingAmount(
         pendingList: List<TransactionDetailed>,

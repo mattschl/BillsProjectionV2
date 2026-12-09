@@ -22,6 +22,7 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.ALL_ITEMS
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
+import ms.mattschlenkrich.billsprojectionv2.ui.budgetView.BudgetViewCalculations
 import ms.mattschlenkrich.billsprojectionv2.ui.components.DropdownSelector
 import kotlin.math.abs
 
@@ -69,26 +70,9 @@ fun SummaryCard(
             }
 
             if (selectedAsset == ALL_ITEMS && allAccounts.isNotEmpty()) {
-                val (totalAssets, totalOwing) = remember(allAccounts) {
-                    var assets = 0.0
-                    var owing = 0.0
-                    allAccounts.forEach { awt ->
-                        val type = awt.accountType
-                        val acc = awt.account
-                        val isAssetAccount =
-                            type?.isAsset == true || type?.keepTotals == true || type?.displayAsAsset == true
-                        val isOwingAccount = type?.tallyOwing == true
-
-                        if (isAssetAccount) {
-                            assets += acc.accountBalance
-                        }
-                        if (isOwingAccount || (!isAssetAccount && acc.accountOwing != 0.0)) {
-                            owing += acc.accountOwing
-                        }
-                    }
-                    Pair(assets, owing)
+                val (totalAssets, totalOwing, netWorth) = remember(allAccounts) {
+                    BudgetViewCalculations.calculateNetWorth(allAccounts)
                 }
-                val netWorth = totalAssets - totalOwing
 
                 Row(
                     modifier = Modifier

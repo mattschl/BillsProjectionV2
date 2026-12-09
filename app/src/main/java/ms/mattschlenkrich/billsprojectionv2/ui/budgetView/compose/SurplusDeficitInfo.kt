@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -12,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
+import ms.mattschlenkrich.billsprojectionv2.ui.budgetView.BudgetViewCalculations
 
 @Composable
 fun SurplusDeficitInfo(
@@ -32,16 +34,8 @@ fun SurplusDeficitInfo(
                 surplus -= asset.account.accountOwing
             }
         } else if (allAccounts.isNotEmpty()) {
-            val netWorth = allAccounts.sumOf { awt ->
-                val type = awt.accountType
-                val acc = awt.account
-                val isAssetAccount =
-                    type?.isAsset == true || type?.keepTotals == true || type?.displayAsAsset == true
-                val isOwingAccount = type?.tallyOwing == true
-                var net = 0.0
-                if (isAssetAccount) net += acc.accountBalance
-                if (isOwingAccount || (!isAssetAccount && acc.accountOwing != 0.0)) net -= acc.accountOwing
-                net
+            val netWorth = remember(allAccounts) {
+                BudgetViewCalculations.calculateNetWorth(allAccounts).netWorth
             }
             surplus += netWorth
         }
