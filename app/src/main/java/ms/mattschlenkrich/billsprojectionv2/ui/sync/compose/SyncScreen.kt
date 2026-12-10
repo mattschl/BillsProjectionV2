@@ -1,5 +1,6 @@
 package ms.mattschlenkrich.billsprojectionv2.ui.sync.compose
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,6 +63,12 @@ fun SyncScreen(
     onDeleteOtherBackups: (List<String>) -> Unit,
     onDownloadBackups: (List<String>) -> Unit,
 ) {
+    val isSyncing = viewModel.isSyncing || viewModel.progressMessage != null
+
+    BackHandler(enabled = isSyncing) {
+        // Prevent back navigation while sync is running
+    }
+
     var showRestoreConfirm by remember { mutableStateOf<String?>(null) }
     var showRestoreLocalConfirm by remember { mutableStateOf<File?>(null) }
     var showRepairConfirm by remember { mutableStateOf(value = false) }
@@ -105,11 +112,15 @@ fun SyncScreen(
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(
+                        onClick = onBack,
+                        enabled = !isSyncing,
+                    ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.action_go_back),
                             modifier = Modifier.size(ProjectFieldDefaults.iconSize()),
+                            tint = if (!isSyncing) Color.Black else Color.Gray,
                         )
                     }
                 },
@@ -142,9 +153,11 @@ fun SyncScreen(
                 ProjectTextField(
                     value = textFieldValue,
                     onValueChange = {
-                        textFieldValue = it
-                        if (viewModel.docContent != it.text) {
-                            viewModel.docContent = it.text
+                        if (!isSyncing) {
+                            textFieldValue = it
+                            if (viewModel.docContent != it.text) {
+                                viewModel.docContent = it.text
+                            }
                         }
                     },
                     label = stringResource(R.string.label_document_content),
@@ -162,19 +175,23 @@ fun SyncScreen(
                         if (viewModel.driveServiceHelper == null) {
                             Button(
                                 onClick = onConnect,
+                                enabled = !isSyncing,
                                 modifier = Modifier.weight(1f)
                             ) { Text(stringResource(R.string.action_connect_to_drive)) }
                             Button(
                                 onClick = onConnectLegacy,
+                                enabled = !isSyncing,
                                 modifier = Modifier.weight(1f)
                             ) { Text(stringResource(R.string.action_connect_to_drive_legacy)) }
                         } else {
                             Button(
                                 onClick = onSync,
+                                enabled = !isSyncing,
                                 modifier = Modifier.weight(1f)
                             ) { Text(stringResource(R.string.title_sync)) }
                             Button(
                                 onClick = { showAdvancedOptions = true },
+                                enabled = !isSyncing,
                                 modifier = Modifier.weight(1f)
                             ) { Text("Advanced") }
                         }
@@ -187,11 +204,13 @@ fun SyncScreen(
                         if (viewModel.driveServiceHelper != null) {
                             Button(
                                 onClick = onDisconnect,
+                                enabled = !isSyncing,
                                 modifier = Modifier.weight(1f)
                             ) { Text(stringResource(R.string.action_disconnect)) }
                         }
                         Button(
                             onClick = onBack,
+                            enabled = !isSyncing,
                             modifier = Modifier.weight(1f)
                         ) { Text(stringResource(R.string.action_done)) }
                     }

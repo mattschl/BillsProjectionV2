@@ -253,5 +253,11 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         Log.d(TAG, "onResume called")
+        if (ms.mattschlenkrich.billsprojectionv2.ui.sync.SyncStateHolder.isSyncing.value) {
+            val intent = Intent(this, SyncActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            }
+            startActivity(intent)
+        }
     }
 }

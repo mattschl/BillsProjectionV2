@@ -69,12 +69,18 @@ class SyncService : Service() {
 
         serviceScope.launch {
             SyncStateHolder.progressMessage.collectLatest { msg ->
-                if (msg != null && SyncStateHolder.isSyncing.value) {
-                    val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                if ((msg != null) && SyncStateHolder.isSyncing.value) {
+                    val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
                     nm.notify(NOTIFICATION_ID, buildNotification(msg))
                 }
             }
         }
+    }
+
+    private fun cancelOngoingNotification() {
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        nm.cancel(NOTIFICATION_ID)
     }
 
     private fun performSync() {
@@ -94,7 +100,7 @@ class SyncService : Service() {
                 SyncStateHolder.setSyncing(false)
                 SyncStateHolder.emitResult(SyncResult.Error(errMsg))
                 showCompletionNotification("Sync Failed", errMsg)
-                stopForeground(STOP_FOREGROUND_DETACH)
+                cancelOngoingNotification()
                 stopSelf()
                 return@launch
             }
@@ -132,7 +138,7 @@ class SyncService : Service() {
             } finally {
                 SyncStateHolder.updateProgress(null)
                 SyncStateHolder.setSyncing(false)
-                stopForeground(STOP_FOREGROUND_DETACH)
+                cancelOngoingNotification()
                 stopSelf()
             }
         }
@@ -147,6 +153,7 @@ class SyncService : Service() {
             if (helper == null) {
                 SyncStateHolder.setSyncing(false)
                 SyncStateHolder.updateProgress(null)
+                cancelOngoingNotification()
                 stopSelf()
                 return@launch
             }
@@ -182,7 +189,7 @@ class SyncService : Service() {
             } finally {
                 SyncStateHolder.updateProgress(null)
                 SyncStateHolder.setSyncing(false)
-                stopForeground(STOP_FOREGROUND_DETACH)
+                cancelOngoingNotification()
                 stopSelf()
             }
         }
@@ -197,6 +204,7 @@ class SyncService : Service() {
             if (helper == null) {
                 SyncStateHolder.setSyncing(false)
                 SyncStateHolder.updateProgress(null)
+                cancelOngoingNotification()
                 stopSelf()
                 return@launch
             }
@@ -229,7 +237,7 @@ class SyncService : Service() {
             } finally {
                 SyncStateHolder.updateProgress(null)
                 SyncStateHolder.setSyncing(false)
-                stopForeground(STOP_FOREGROUND_DETACH)
+                cancelOngoingNotification()
                 stopSelf()
             }
         }
@@ -244,7 +252,7 @@ class SyncService : Service() {
             ).apply {
                 description = "Shows status while synchronizing data with Google Drive"
             }
-            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
             nm.createNotificationChannel(channel)
         }
     }
@@ -280,12 +288,13 @@ class SyncService : Service() {
             .setContentTitle(title)
             .setContentText(text)
             .setSmallIcon(R.mipmap.ic_bills_projection_round)
+            .setOngoing(false)
             .setAutoCancel(true)
             .setContentIntent(pendingIntent)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
 
-        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         nm.notify(NOTIFICATION_ID + 1, notification)
     }
 

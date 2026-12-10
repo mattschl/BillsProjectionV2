@@ -39,12 +39,18 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
 
     private var applyToAllChoice: ConflictChoice? = null
 
+    var isSyncing by mutableStateOf(false)
     var showConflictDialog by mutableStateOf<ConflictInfo?>(null)
     var showTransactionWarning by mutableStateOf(value = false)
     var syncErrors by mutableStateOf<List<String>>(emptyList())
     private var conflictDeferred: CompletableDeferred<ConflictChoice>? = null
 
     init {
+        viewModelScope.launch {
+            SyncStateHolder.isSyncing.collect { syncing ->
+                isSyncing = syncing
+            }
+        }
         viewModelScope.launch {
             SyncStateHolder.progressMessage.collect { msg ->
                 progressMessage = msg

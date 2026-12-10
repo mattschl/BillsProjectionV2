@@ -117,8 +117,10 @@ class SyncActivity : ComponentActivity() {
                         SyncScreen(
                             viewModel = viewModel,
                             onBack = {
-                                setResult(RESULT_OK)
-                                finish()
+                                if (!viewModel.isSyncing && viewModel.progressMessage == null && !SyncStateHolder.isSyncing.value) {
+                                    setResult(RESULT_OK)
+                                    finish()
+                                }
                             },
                             onConnect = { signInWithCredentialManager() },
                             onConnectLegacy = { signInWithAccountPicker() },

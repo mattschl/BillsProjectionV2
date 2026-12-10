@@ -32,7 +32,8 @@
         <activity
             android:name=".ui.sync.SyncActivity"
             android:exported="false"
-            android:label="@string/title_sync" />
+            android:label="@string/title_sync"
+            android:launchMode="singleTop" />
 
         <service
             android:name=".ui.sync.SyncService"
