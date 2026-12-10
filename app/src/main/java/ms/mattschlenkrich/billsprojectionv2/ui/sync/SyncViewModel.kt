@@ -44,6 +44,40 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
     var syncErrors by mutableStateOf<List<String>>(emptyList())
     private var conflictDeferred: CompletableDeferred<ConflictChoice>? = null
 
+    init {
+        viewModelScope.launch {
+            SyncStateHolder.progressMessage.collect { msg ->
+                progressMessage = msg
+            }
+        }
+        viewModelScope.launch {
+            SyncStateHolder.docContent.collect { content ->
+                if (content != null) {
+                    docContent = content
+                }
+            }
+        }
+        viewModelScope.launch {
+            SyncStateHolder.syncErrors.collect { errors ->
+                if (errors.isNotEmpty()) {
+                    syncErrors = errors
+                }
+            }
+        }
+        viewModelScope.launch {
+            SyncStateHolder.showConflictDialog.collect { info ->
+                showConflictDialog = info
+            }
+        }
+        viewModelScope.launch {
+            SyncStateHolder.showTransactionWarning.collect { warning ->
+                if (warning) {
+                    showTransactionWarning = true
+                }
+            }
+        }
+    }
+
     fun loadInitialDocContent() {
         viewModelScope.launch(Dispatchers.IO) {
             val lastSyncUtc = try {
@@ -92,6 +126,7 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
             applyToAllChoice = choice
         }
         conflictDeferred?.complete(choice)
+        SyncStateHolder.onConflictChoice(choice, applyToAll)
         showConflictDialog = null
     }
 
@@ -198,39 +233,65 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
 
     fun sync(onSuccess: () -> Unit, onError: (String, Exception, (() -> Unit)) -> Unit) {
         progressMessage = "Synchronizing..."
-        val helper = driveServiceHelper ?: return
         applyToAllChoice = null
         syncErrors = emptyList()
 
-        val manager = SyncManager(
-            application = getApplication(),
-            deviceId = deviceId,
-            driveServiceHelper = helper,
-            df = df,
-            nf = NumberFunctions(),
-            onProgressUpdate = { progressMessage = it },
-            onConflict = { info -> showConflictDialogWrapper(info) },
-            onTransactionWarning = { showTransactionWarning = true },
-            onSyncError = { error -> syncErrors += error },
-        )
-
         viewModelScope.launch {
-            try {
-                val result = manager.performSync()
-                docContent = result.second
-                if (result.first == "Success") {
-                    onSuccess()
-                } else if (result.first == "Busy") {
-                    Toast.makeText(
-                        getApplication(),
-                        R.string.msg_sync_in_progress,
-                        Toast.LENGTH_LONG,
-                    ).show()
+            val resultJob = launch {
+                SyncStateHolder.syncResultEvent.collect { result ->
+                    when (result) {
+                        is SyncResult.Success -> onSuccess()
+                        is SyncResult.Error -> onError(
+                            result.message,
+                            result.exception ?: Exception(result.message)
+                        ) { sync(onSuccess, onError) }
+                    }
                 }
+            }
+
+            val startedService = try {
+                SyncService.startSync(getApplication())
+                true
             } catch (e: Exception) {
-                onError("Sync failed", e) { sync(onSuccess, onError) }
-            } finally {
-                progressMessage = null
+                Log.w(
+                    TAG,
+                    "Could not start SyncService, falling back to in-process sync: ${e.message}"
+                )
+                false
+            }
+
+            if (!startedService) {
+                val helper = driveServiceHelper ?: return@launch
+                val manager = SyncManager(
+                    application = getApplication(),
+                    deviceId = deviceId,
+                    driveServiceHelper = helper,
+                    df = df,
+                    nf = NumberFunctions(),
+                    onProgressUpdate = { progressMessage = it; SyncStateHolder.updateProgress(it) },
+                    onConflict = { info -> showConflictDialogWrapper(info) },
+                    onTransactionWarning = { showTransactionWarning = true },
+                    onSyncError = { error -> syncErrors += error },
+                )
+
+                try {
+                    val result = manager.performSync()
+                    docContent = result.second
+                    if (result.first == "Success") {
+                        onSuccess()
+                    } else if (result.first == "Busy") {
+                        Toast.makeText(
+                            getApplication(),
+                            R.string.msg_sync_in_progress,
+                            Toast.LENGTH_LONG,
+                        ).show()
+                    }
+                } catch (e: Exception) {
+                    onError("Sync failed", e) { sync(onSuccess, onError) }
+                } finally {
+                    progressMessage = null
+                    resultJob.cancel()
+                }
             }
         }
     }
@@ -379,31 +440,53 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
 
     fun restore(fileName: String, onSuccess: () -> Unit, onError: (String, Exception) -> Unit) {
         progressMessage = "Restoring from Drive..."
-        val helper = driveServiceHelper ?: return
-
-        val manager = SyncManager(
-            application = getApplication(),
-            deviceId = deviceId,
-            driveServiceHelper = helper,
-            df = df,
-            nf = NumberFunctions(),
-            onProgressUpdate = { progressMessage = it },
-            onConflict = { ConflictChoice.KEEP_DRIVE }, // Not used in restore
-            onTransactionWarning = { },
-            onSyncError = { }
-        )
-
         viewModelScope.launch {
-            try {
-                val result = manager.restoreSpecific(fileName)
-                docContent = result
-                if (result.startsWith("Successfully")) {
-                    onSuccess()
+            val resultJob = launch {
+                SyncStateHolder.syncResultEvent.collect { result ->
+                    when (result) {
+                        is SyncResult.Success -> onSuccess()
+                        is SyncResult.Error -> onError(
+                            result.message,
+                            result.exception ?: Exception(result.message)
+                        )
+                    }
                 }
+            }
+
+            val startedService = try {
+                SyncService.startRestore(getApplication(), fileName)
+                true
             } catch (e: Exception) {
-                onError("Restore failed", e)
-            } finally {
-                progressMessage = null
+                Log.w(TAG, "Could not start SyncService for restore, falling back: ${e.message}")
+                false
+            }
+
+            if (!startedService) {
+                val helper = driveServiceHelper ?: return@launch
+                val manager = SyncManager(
+                    application = getApplication(),
+                    deviceId = deviceId,
+                    driveServiceHelper = helper,
+                    df = df,
+                    nf = NumberFunctions(),
+                    onProgressUpdate = { progressMessage = it },
+                    onConflict = { ConflictChoice.KEEP_DRIVE },
+                    onTransactionWarning = { },
+                    onSyncError = { }
+                )
+
+                try {
+                    val result = manager.restoreSpecific(fileName)
+                    docContent = result
+                    if (result.startsWith("Successfully")) {
+                        onSuccess()
+                    }
+                } catch (e: Exception) {
+                    onError("Restore failed", e)
+                } finally {
+                    progressMessage = null
+                    resultJob.cancel()
+                }
             }
         }
     }
@@ -443,10 +526,30 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun uploadNow(onSuccess: (String) -> Unit, onError: (String, Exception) -> Unit) {
-        val helper = driveServiceHelper ?: return
         progressMessage = "Uploading current database..."
         viewModelScope.launch {
-            try {
+            val resultJob = launch {
+                SyncStateHolder.syncResultEvent.collect { result ->
+                    when (result) {
+                        is SyncResult.Success -> onSuccess(result.message)
+                        is SyncResult.Error -> onError(
+                            result.message,
+                            result.exception ?: Exception(result.message)
+                        )
+                    }
+                }
+            }
+
+            val startedService = try {
+                SyncService.startUpload(getApplication())
+                true
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not start SyncService for upload, falling back: ${e.message}")
+                false
+            }
+
+            if (!startedService) {
+                val helper = driveServiceHelper ?: return@launch
                 val manager = SyncManager(
                     application = getApplication(),
                     deviceId = deviceId,
@@ -458,13 +561,17 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
                     onTransactionWarning = { },
                     onSyncError = { }
                 )
-                val result = manager.manualUpload()
-                docContent = result
-                onSuccess(result)
-            } catch (e: Exception) {
-                onError("Upload failed", e)
-            } finally {
-                progressMessage = null
+
+                try {
+                    val result = manager.manualUpload()
+                    docContent = result
+                    onSuccess(result)
+                } catch (e: Exception) {
+                    onError("Upload failed", e)
+                } finally {
+                    progressMessage = null
+                    resultJob.cancel()
+                }
             }
         }
     }

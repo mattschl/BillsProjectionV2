@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.util.Log
 import com.google.api.services.drive.model.FileList
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import ms.mattschlenkrich.billsprojectionv2.common.DB_IDENTITY_HASH
 import ms.mattschlenkrich.billsprojectionv2.common.functions.DateFunctions
@@ -163,16 +164,22 @@ class SyncManager(
             syncReport.append("\nError: ${e.message}")
             throw e
         } finally {
-            val finalSyncTime = if ((status == "Success") && (uploadTimestamp != null)) {
-                val date = df.parseFileTimestamp(uploadTimestamp)
-                if (date != null) df.getDateTimeStringFromDate(date) else startTime
-            } else startTime
-            logSyncHistory(finalSyncTime, status, syncReport.toString())
+            withContext(NonCancellable + Dispatchers.IO) {
+                val finalSyncTime = if ((status == "Success") && (uploadTimestamp != null)) {
+                    val date = df.parseFileTimestamp(uploadTimestamp)
+                    if (date != null) df.getDateTimeStringFromDate(date) else startTime
+                } else startTime
+                logSyncHistory(finalSyncTime, status, syncReport.toString())
 
-            // Release lock
-            if (status != "Busy") {
-                driveServiceHelper.queryFiles().files?.filter { it.name == "sync.lock" }
-                    ?.forEach { driveServiceHelper.deleteFile(it.id) }
+                // Release lock
+                if (status != "Busy") {
+                    try {
+                        driveServiceHelper.queryFiles().files?.filter { it.name == "sync.lock" }
+                            ?.forEach { driveServiceHelper.deleteFile(it.id) }
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Failed to remove lock file", e)
+                    }
+                }
             }
         }
         return status to syncReport.toString()
