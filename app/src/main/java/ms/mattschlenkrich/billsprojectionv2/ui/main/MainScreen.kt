@@ -317,18 +317,31 @@ fun MainScreen(
                         }
                     },
                     dismissButton = {
-                        TextButton(
-                            onClick = {
-                                showSyncWarningDialog = false
-                                hasDismissedSyncWarning = true
+                        androidx.compose.foundation.layout.Row {
+                            TextButton(
+                                onClick = {
+                                    showSyncWarningDialog = false
+                                    hasDismissedSyncWarning = true
+                                    val sm = SettingsManager(activity)
+                                    val s = sm.getSettings()
+                                    sm.saveSettings(s.copy(syncWarningDays = 0))
+                                }
+                            ) {
+                                Text(stringResource(R.string.action_never_remind))
                             }
-                        ) {
-                            val labelRes = if (daysSinceLastSync < 0) {
-                                R.string.action_start_fresh
-                            } else {
-                                R.string.action_remind_later
+                            TextButton(
+                                onClick = {
+                                    showSyncWarningDialog = false
+                                    hasDismissedSyncWarning = true
+                                }
+                            ) {
+                                val labelRes = if (daysSinceLastSync < 0) {
+                                    R.string.action_start_fresh
+                                } else {
+                                    R.string.action_remind_later
+                                }
+                                Text(stringResource(labelRes))
                             }
-                            Text(stringResource(labelRes))
                         }
                     }
                 )
@@ -365,13 +378,26 @@ fun MainScreen(
                         }
                     },
                     dismissButton = {
-                        TextButton(
-                            onClick = {
-                                showBudgetUpdateWarningDialog = false
-                                hasDismissedBudgetUpdateWarning = true
+                        androidx.compose.foundation.layout.Row {
+                            TextButton(
+                                onClick = {
+                                    showBudgetUpdateWarningDialog = false
+                                    hasDismissedBudgetUpdateWarning = true
+                                    val sm = SettingsManager(activity)
+                                    val s = sm.getSettings()
+                                    sm.saveSettings(s.copy(budgetUpdateWarningWeeks = 0))
+                                }
+                            ) {
+                                Text(stringResource(R.string.action_never_remind))
                             }
-                        ) {
-                            Text(stringResource(R.string.action_remind_later))
+                            TextButton(
+                                onClick = {
+                                    showBudgetUpdateWarningDialog = false
+                                    hasDismissedBudgetUpdateWarning = true
+                                }
+                            ) {
+                                Text(stringResource(R.string.action_remind_later))
+                            }
                         }
                     }
                 )

@@ -36,6 +36,7 @@
     <string name="action_open_transaction_to_edit">Open the transaction to edit it</string>
     <string name="action_perform">Perform</string>
     <string name="action_remind_later">Remind Me Later</string>
+    <string name="action_never_remind">Never Remind Me</string>
     <string name="action_remove_password">Remove Password</string>
     <string name="action_retry">Retry</string>
     <string name="action_save">Save</string>

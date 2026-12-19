@@ -197,7 +197,7 @@ fun SettingsScreenWrapper(
             )
 
             val syncOptionsMap = mapOf(
-                "Disabled" to 0,
+                "Never" to 0,
                 "1 Day" to 1,
                 "2 Days" to 2,
                 "3 Days (Default)" to 3,
@@ -209,7 +209,7 @@ fun SettingsScreenWrapper(
             val syncOptions = syncOptionsMap.keys.toList()
             val currentSyncSelectedOption =
                 syncOptionsMap.entries.find { it.value == state.syncWarningDays }?.key
-                    ?: "3 Days (Default)"
+                    ?: if (state.syncWarningDays <= 0) "Never" else "3 Days (Default)"
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -226,7 +226,7 @@ fun SettingsScreenWrapper(
             )
 
             val budgetUpdateOptionsMap = mapOf(
-                "Disabled" to 0,
+                "Never" to 0,
                 "1 Week" to 1,
                 "2 Weeks" to 2,
                 "3 Weeks (Default)" to 3,
@@ -237,7 +237,7 @@ fun SettingsScreenWrapper(
             val budgetUpdateOptions = budgetUpdateOptionsMap.keys.toList()
             val currentBudgetUpdateSelectedOption =
                 budgetUpdateOptionsMap.entries.find { it.value == state.budgetUpdateWarningWeeks }?.key
-                    ?: "3 Weeks (Default)"
+                    ?: if (state.budgetUpdateWarningWeeks <= 0) "Never" else "3 Weeks (Default)"
 
             Spacer(modifier = Modifier.height(16.dp))
 
