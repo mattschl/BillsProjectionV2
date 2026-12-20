@@ -38,10 +38,10 @@ android {
         minSdk = 28
         targetSdk = 37
         //noinspection EditedTargetSdkVersion
-        versionCode = 35
+        versionCode = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'false'
-        versionNameSuffix = '- sync persists'
+        versionNameSuffix = '- reminder tweak'
         signingConfig = signingConfigs.debug
         buildConfigField "String", "FAILSAFE_PASSWORD", "\"${localProperties.getProperty('FAILSAFE_PASSWORD')}\""
         versionName = 'BP-v2'
