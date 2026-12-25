@@ -58,7 +58,7 @@ object SyncStateHolder {
     }
 
     fun addSyncError(error: String) {
-        _syncErrors.value = _syncErrors.value + error
+        _syncErrors.value += error
     }
 
     fun setTransactionWarning(show: Boolean) {

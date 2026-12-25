@@ -31,11 +31,11 @@ fun BudgetSummary(
     var totalDebits = 0.0
     var totalFixed = 0.0
 
-    for (budget in rules) {
-        val budgetRule = budget.budgetRule ?: continue
+    for ((budgetRule1, toAccount1, fromAccount1) in rules) {
+        val budgetRule = budgetRule1 ?: continue
         if (budgetRule.budStartDate.isBlank() || budgetRule.budStartDate.trim() == "0" || budgetRule.budStartDate.trim() == "0000-00-00") continue
-        val toAccount = budget.toAccount ?: continue
-        val fromAccount = budget.fromAccount ?: continue
+        val toAccount = toAccount1 ?: continue
+        val fromAccount = fromAccount1 ?: continue
         val toAccountType = toAccount.accountType
         val fromAccountType = fromAccount.accountType
 

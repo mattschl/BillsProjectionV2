@@ -132,7 +132,6 @@
     <string name="label_month">Month</string>
     <string name="label_monthly">Monthly</string>
     <string name="label_more_options">More Options</string>
-    <string name="label_most_recent">Most Recent</string>
     <string name="label_na">NA</string>
     <string name="label_next_scheduled">Next Scheduled</string>
     <string name="label_not_scheduled">Not Scheduled</string>
@@ -166,7 +165,6 @@
     <string name="label_to_colon">"To: "</string>
     <string name="label_to_this_account">To this account</string>
     <string name="label_total_credits">Total Credits</string>
-    <string name="label_total_debits">Total Debits</string>
     <string name="label_total_assets">Total Assets</string>
     <string name="label_total_owing">Total Owing</string>
     <string name="label_net_worth">Net Worth</string>

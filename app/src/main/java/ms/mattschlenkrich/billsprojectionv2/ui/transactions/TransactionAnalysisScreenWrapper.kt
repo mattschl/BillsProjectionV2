@@ -218,6 +218,7 @@ fun TransactionAnalysisScreenWrapper(
             ?: mainActivity.getString(R.string.msg_no_budget_rule_selected),
         accountName = accountWithType?.account?.accountName
             ?: mainActivity.getString(R.string.msg_no_account_selected),
+        accountId = accountId,
         mode = mode,
         transactionList = transactionList,
         sumToAccount = sumToAccount,

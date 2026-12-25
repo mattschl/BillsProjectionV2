@@ -48,6 +48,7 @@ fun TransactionAnalysisScreen(
     // Data
     budgetRuleName: String,
     accountName: String,
+    accountId: Long = -1L,
     mode: AnalysisMode,
     transactionList: List<TransactionDetailed>,
     sumToAccount: Double?,
@@ -131,6 +132,16 @@ fun TransactionAnalysisScreen(
                     selectedSum = selectedSum,
                     showSelectedSum = selectedItems.isNotEmpty()
                 )
+            }
+
+            if (mode != AnalysisMode.NONE && transactionList.isNotEmpty()) {
+                item {
+                    SpendingGraphCard(
+                        transactionList = transactionList,
+                        mode = mode,
+                        accountId = accountId
+                    )
+                }
             }
 
             if (mode == AnalysisMode.NONE || transactionList.isEmpty()) {
