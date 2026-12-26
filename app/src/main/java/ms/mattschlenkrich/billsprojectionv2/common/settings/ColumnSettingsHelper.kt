@@ -23,7 +23,7 @@ object ColumnSettingsHelper {
         columnPreference: String? = "medium",
         isLandscape: Boolean = false
     ): Int {
-        val (baseColumns, maxColumnsAllowed) = if (isLandscape) {
+        val [baseColumns, maxColumnsAllowed] = if (isLandscape) {
             when (widthFactor) {
                 1 -> Pair(5, 6)
                 2 -> Pair(4, 5)

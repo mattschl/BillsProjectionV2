@@ -77,8 +77,16 @@ class TransactionDaoTest : BaseDaoTest() {
 
         budgetRuleDao.insertBudgetRule(
             BudgetRule(
-                1L, "Rent", 10L, 20L, 1000.0, true, false, true,
-                "2023-01-01", "2099-12-31", 1, FREQ_MONTHLY, 1, 0, false, ""
+                1L, "Rent", 10L, 20L, 1000.0, budFixedAmount = true, budIsPayDay = false,
+                budIsAutoPay = true,
+                budStartDate = "2023-01-01",
+                budEndDate = "2099-12-31",
+                budDayOfWeekId = 1,
+                budFrequencyTypeId = FREQ_MONTHLY,
+                budFrequencyCount = 1,
+                budLeadDays = 0,
+                budIsDeleted = false,
+                budUpdateTime = ""
             )
         )
     }

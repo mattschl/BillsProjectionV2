@@ -123,9 +123,7 @@ fun BudgetViewScreenWrapper(
         } else {
             allBudgetList.filter {
                 val item = it.budgetItem
-                if (item != null) {
-                    !item.biIsCancelled && !item.biIsCompleted && !item.biIsDeleted
-                } else false
+                item != null && !item.biIsCancelled && !item.biIsCompleted && !item.biIsDeleted
             }
         }
     }

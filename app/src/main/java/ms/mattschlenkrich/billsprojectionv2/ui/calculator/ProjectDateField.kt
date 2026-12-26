@@ -25,7 +25,7 @@ fun ProjectDateField(
     val context = LocalContext.current
     val df = remember { DateFunctions() }
 
-    val showDatePicker = {
+    fun showDatePicker() {
         val curDate = if (value.contains("-") && value.split("-").size == 3) {
             value
         } else {

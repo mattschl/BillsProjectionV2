@@ -216,7 +216,17 @@ class SummaryCardTest {
                 accIsDeleted = false,
                 ""
             ),
-            accountType = AccountType(1L, "Asset", true, true, false, false, true, true, false, "")
+            accountType = AccountType(
+                1L, "Asset",
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = true,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
+            )
         )
 
         composeTestRule.setContent {

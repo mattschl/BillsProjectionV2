@@ -20,7 +20,15 @@ class AccountTypeDaoTest : BaseDaoTest() {
     @Test
     fun insertAndGetAccountType() = runBlocking {
         val accountType = AccountType(
-            1L, "Credit Card", true, false, true, false, false, true, false, "2023-01-01"
+            1L, "Credit Card",
+            keepTotals = true,
+            isAsset = false,
+            tallyOwing = true,
+            keepMileage = false,
+            displayAsAsset = false,
+            allowPending = true,
+            acctIsDeleted = false,
+            acctUpdateTime = "2023-01-01"
         )
         accountTypeDao.insertAccountType(accountType)
 
@@ -32,7 +40,12 @@ class AccountTypeDaoTest : BaseDaoTest() {
     @Test
     fun updateAccountType() = runBlocking {
         val accountType = AccountType(
-            1L, "Savings", true, true, false, false, true, false, false, "2023-01-01"
+            1L, "Savings", keepTotals = true, isAsset = true, tallyOwing = false,
+            keepMileage = false,
+            displayAsAsset = true,
+            allowPending = false,
+            acctIsDeleted = false,
+            acctUpdateTime = "2023-01-01"
         )
         accountTypeDao.insertAccountType(accountType)
 
@@ -49,42 +62,42 @@ class AccountTypeDaoTest : BaseDaoTest() {
             AccountType(
                 1L,
                 "Checking",
-                true,
-                true,
-                false,
-                false,
-                true,
-                false,
-                false,
-                ""
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = false,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
             )
         )
         accountTypeDao.insertAccountType(
             AccountType(
                 2L,
                 "Savings",
-                true,
-                true,
-                false,
-                false,
-                true,
-                false,
-                false,
-                ""
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = false,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
             )
         )
         accountTypeDao.insertAccountType(
             AccountType(
                 3L,
                 "Investment",
-                true,
-                true,
-                false,
-                false,
-                true,
-                false,
-                false,
-                ""
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = false,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
             )
         )
 
@@ -100,28 +113,28 @@ class AccountTypeDaoTest : BaseDaoTest() {
             AccountType(
                 1L,
                 "A",
-                true,
-                true,
-                false,
-                false,
-                true,
-                false,
-                false,
-                ""
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = false,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
             )
         )
         accountTypeDao.insertAccountType(
             AccountType(
                 2L,
                 "B",
-                true,
-                true,
-                false,
-                false,
-                true,
-                false,
-                false,
-                ""
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = false,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
             )
         )
 

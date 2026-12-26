@@ -57,7 +57,14 @@ class AccountDaoTest : BaseDaoTest() {
     @Test
     fun updateAccount() = runBlocking {
         val accountType = AccountType(
-            1L, "Bank", true, true, false, false, true, false, false, "2023-01-01"
+            1L, "Bank", keepTotals = true,
+            isAsset = true,
+            tallyOwing = false,
+            keepMileage = false,
+            displayAsAsset = true,
+            allowPending = false,
+            acctIsDeleted = false,
+            acctUpdateTime = "2023-01-01"
         )
         accountTypeDao.insertAccountType(accountType)
 
@@ -77,7 +84,14 @@ class AccountDaoTest : BaseDaoTest() {
     @Test
     fun deleteAccount() = runBlocking {
         val accountType = AccountType(
-            1L, "Bank", true, true, false, false, true, false, false, "2023-01-01"
+            1L, "Bank", keepTotals = true,
+            isAsset = true,
+            tallyOwing = false,
+            keepMileage = false,
+            displayAsAsset = true,
+            allowPending = false,
+            acctIsDeleted = false,
+            acctUpdateTime = "2023-01-01"
         )
         accountTypeDao.insertAccountType(accountType)
 
@@ -99,7 +113,14 @@ class AccountDaoTest : BaseDaoTest() {
     @Test
     fun findAccountByName() = runBlocking {
         val accountType = AccountType(
-            1L, "Bank", true, true, false, false, true, false, false, "2023-01-01"
+            1L, "Bank", keepTotals = true,
+            isAsset = true,
+            tallyOwing = false,
+            keepMileage = false,
+            displayAsAsset = true,
+            allowPending = false,
+            acctIsDeleted = false,
+            acctUpdateTime = "2023-01-01"
         )
         accountTypeDao.insertAccountType(accountType)
 
@@ -116,7 +137,14 @@ class AccountDaoTest : BaseDaoTest() {
     @Test
     fun searchAccounts() = runBlocking {
         val accountType = AccountType(
-            1L, "Bank", true, true, false, false, true, false, false, "2023-01-01"
+            1L, "Bank", keepTotals = true,
+            isAsset = true,
+            tallyOwing = false,
+            keepMileage = false,
+            displayAsAsset = true,
+            allowPending = false,
+            acctIsDeleted = false,
+            acctUpdateTime = "2023-01-01"
         )
         accountTypeDao.insertAccountType(accountType)
 

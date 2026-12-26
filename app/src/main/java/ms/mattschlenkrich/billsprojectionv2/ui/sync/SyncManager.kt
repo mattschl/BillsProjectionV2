@@ -89,7 +89,7 @@ class SyncManager(
                 syncReport.append("No new backups found on Drive.\n")
             } else {
                 syncReport.append("Found ${driveFiles.size} backups to evaluate.\n")
-                for ((file, _) in driveFiles) {
+                for ([file, _] in driveFiles) {
                     onProgressUpdate("Syncing ${file.name}...")
                     try {
                         val result = processBackupFile(file, allFiles)
@@ -503,7 +503,7 @@ class SyncManager(
                 filesToUpload.add(shmPath to "$driveBaseName-shm")
             }
 
-            for ((localFile, driveName) in filesToUpload) {
+            for ([localFile, driveName] in filesToUpload) {
                 val uploadFile = File(backupDir, "upload_$driveName")
                 localFile.inputStream().use { input ->
                     uploadFile.outputStream().use { output -> input.copyTo(output) }

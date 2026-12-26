@@ -40,8 +40,7 @@ object BudgetRuleActionHelper {
         currentRule: BudgetRule,
         cachedRule: BudgetRule?,
     ): Boolean {
-        if (cachedRule == null) return false
-        return (currentRule.budgetRuleName == cachedRule.budgetRuleName) &&
+        return cachedRule != null && (currentRule.budgetRuleName == cachedRule.budgetRuleName) &&
                 (currentRule.budToAccountId == cachedRule.budToAccountId) &&
                 (currentRule.budFromAccountId == cachedRule.budFromAccountId) &&
                 (currentRule.budgetAmount == cachedRule.budgetAmount) &&

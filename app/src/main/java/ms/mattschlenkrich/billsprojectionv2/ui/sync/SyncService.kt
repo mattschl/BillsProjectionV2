@@ -38,7 +38,7 @@ class SyncService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val action = intent?.action ?: ACTION_SYNC
-        startForegroundServiceNotification("Initializing sync...")
+        startForegroundServiceNotification()
 
         when (action) {
             ACTION_SYNC -> performSync()
@@ -55,8 +55,8 @@ class SyncService : Service() {
         return START_NOT_STICKY
     }
 
-    private fun startForegroundServiceNotification(initialText: String) {
-        val notification = buildNotification(initialText)
+    private fun startForegroundServiceNotification() {
+        val notification = buildNotification("Initializing sync...")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(
                 NOTIFICATION_ID,
@@ -244,17 +244,15 @@ class SyncService : Service() {
     }
 
     private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                "Data Sync",
-                NotificationManager.IMPORTANCE_LOW
-            ).apply {
-                description = "Shows status while synchronizing data with Google Drive"
-            }
-            val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-            nm.createNotificationChannel(channel)
+        val channel = NotificationChannel(
+            CHANNEL_ID,
+            "Data Sync",
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = "Shows status while synchronizing data with Google Drive"
         }
+        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        nm.createNotificationChannel(channel)
     }
 
     private fun buildNotification(text: String): Notification {
@@ -334,11 +332,7 @@ class SyncService : Service() {
         }
 
         private fun startServiceIntent(context: Context, intent: Intent) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                context.startForegroundService(intent)
-            } else {
-                context.startService(intent)
-            }
+            context.startForegroundService(intent)
         }
     }
 }

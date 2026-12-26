@@ -77,8 +77,16 @@ class BudgetRuleDaoTest : BaseDaoTest() {
     @Test
     fun insertAndGetBudgetRule() = runBlocking {
         val rule = BudgetRule(
-            1L, "Rent", 10L, 20L, 1000.0, true, false, true,
-            "2023-01-01", "2099-12-31", 1, FREQ_MONTHLY, 1, 0, false, "2023-01-01"
+            1L, "Rent", 10L, 20L, 1000.0, budFixedAmount = true, budIsPayDay = false,
+            budIsAutoPay = true,
+            budStartDate = "2023-01-01",
+            budEndDate = "2099-12-31",
+            budDayOfWeekId = 1,
+            budFrequencyTypeId = FREQ_MONTHLY,
+            budFrequencyCount = 1,
+            budLeadDays = 0,
+            budIsDeleted = false,
+            budUpdateTime = "2023-01-01"
         )
         budgetRuleDao.insertBudgetRule(rule)
 
@@ -90,8 +98,16 @@ class BudgetRuleDaoTest : BaseDaoTest() {
     @Test
     fun findBudgetRuleByName() = runBlocking {
         val rule = BudgetRule(
-            1L, "Electricity", 10L, 20L, 50.0, false, false, true,
-            "2023-01-01", "2099-12-31", 1, FREQ_MONTHLY, 1, 0, false, "2023-01-01"
+            1L, "Electricity", 10L, 20L, 50.0, budFixedAmount = false, budIsPayDay = false,
+            budIsAutoPay = true,
+            budStartDate = "2023-01-01",
+            budEndDate = "2099-12-31",
+            budDayOfWeekId = 1,
+            budFrequencyTypeId = FREQ_MONTHLY,
+            budFrequencyCount = 1,
+            budLeadDays = 0,
+            budIsDeleted = false,
+            budUpdateTime = "2023-01-01"
         )
         budgetRuleDao.insertBudgetRule(rule)
 
@@ -103,8 +119,16 @@ class BudgetRuleDaoTest : BaseDaoTest() {
     @Test
     fun renameBudgetRule() = runBlocking {
         val rule = BudgetRule(
-            1L, "Old Name", 10L, 20L, 10.0, false, false, false,
-            "2023-01-01", null, 1, FREQ_WEEKLY, 1, 0, false, ""
+            1L, "Old Name", 10L, 20L, 10.0, budFixedAmount = false, budIsPayDay = false,
+            budIsAutoPay = false,
+            budStartDate = "2023-01-01",
+            budEndDate = null,
+            budDayOfWeekId = 1,
+            budFrequencyTypeId = FREQ_WEEKLY,
+            budFrequencyCount = 1,
+            budLeadDays = 0,
+            budIsDeleted = false,
+            budUpdateTime = ""
         )
         budgetRuleDao.insertBudgetRule(rule)
 
@@ -117,8 +141,16 @@ class BudgetRuleDaoTest : BaseDaoTest() {
     @Test
     fun deleteBudgetRule() = runBlocking {
         val rule = BudgetRule(
-            1L, "To Delete", 10L, 20L, 10.0, false, false, false,
-            "2023-01-01", null, 1, FREQ_WEEKLY, 1, 0, false, ""
+            1L, "To Delete", 10L, 20L, 10.0, budFixedAmount = false, budIsPayDay = false,
+            budIsAutoPay = false,
+            budStartDate = "2023-01-01",
+            budEndDate = null,
+            budDayOfWeekId = 1,
+            budFrequencyTypeId = FREQ_WEEKLY,
+            budFrequencyCount = 1,
+            budLeadDays = 0,
+            budIsDeleted = false,
+            budUpdateTime = ""
         )
         budgetRuleDao.insertBudgetRule(rule)
 
@@ -134,8 +166,16 @@ class BudgetRuleDaoTest : BaseDaoTest() {
     @Test
     fun getActiveBudgetRulesDetailed() = runBlocking {
         val rule = BudgetRule(
-            1L, "Active Rule", 10L, 20L, 100.0, false, false, false,
-            "2023-01-01", "2099-12-31", 1, FREQ_MONTHLY, 1, 0, false, ""
+            1L, "Active Rule", 10L, 20L, 100.0, budFixedAmount = false, budIsPayDay = false,
+            budIsAutoPay = false,
+            budStartDate = "2023-01-01",
+            budEndDate = "2099-12-31",
+            budDayOfWeekId = 1,
+            budFrequencyTypeId = FREQ_MONTHLY,
+            budFrequencyCount = 1,
+            budLeadDays = 0,
+            budIsDeleted = false,
+            budUpdateTime = ""
         )
         budgetRuleDao.insertBudgetRule(rule)
 
@@ -154,40 +194,80 @@ class BudgetRuleDaoTest : BaseDaoTest() {
         // Rule 1: Weekly, count 1 (Should be included)
         budgetRuleDao.insertBudgetRule(
             BudgetRule(
-                1L, "Weekly 1", 10L, 20L, 10.0, false, false, false,
-                "2023-01-01", "2023-12-31", 1, FREQ_WEEKLY, 1, 0, false, ""
+                1L, "Weekly 1", 10L, 20L, 10.0, budFixedAmount = false, budIsPayDay = false,
+                budIsAutoPay = false,
+                budStartDate = "2023-01-01",
+                budEndDate = "2023-12-31",
+                budDayOfWeekId = 1,
+                budFrequencyTypeId = FREQ_WEEKLY,
+                budFrequencyCount = 1,
+                budLeadDays = 0,
+                budIsDeleted = false,
+                budUpdateTime = ""
             )
         )
 
         // Rule 2: Weekly, count 5 (Should be excluded - Occasional)
         budgetRuleDao.insertBudgetRule(
             BudgetRule(
-                2L, "Weekly 5", 10L, 20L, 10.0, false, false, false,
-                "2023-01-01", "2023-12-31", 1, FREQ_WEEKLY, 5, 0, false, ""
+                2L, "Weekly 5", 10L, 20L, 10.0, budFixedAmount = false, budIsPayDay = false,
+                budIsAutoPay = false,
+                budStartDate = "2023-01-01",
+                budEndDate = "2023-12-31",
+                budDayOfWeekId = 1,
+                budFrequencyTypeId = FREQ_WEEKLY,
+                budFrequencyCount = 5,
+                budLeadDays = 0,
+                budIsDeleted = false,
+                budUpdateTime = ""
             )
         )
 
         // Rule 3: Monthly, count 1 (Should be included)
         budgetRuleDao.insertBudgetRule(
             BudgetRule(
-                3L, "Monthly 1", 10L, 20L, 10.0, false, false, false,
-                "2023-01-01", "2023-12-31", 1, FREQ_MONTHLY, 1, 0, false, ""
+                3L, "Monthly 1", 10L, 20L, 10.0, budFixedAmount = false, budIsPayDay = false,
+                budIsAutoPay = false,
+                budStartDate = "2023-01-01",
+                budEndDate = "2023-12-31",
+                budDayOfWeekId = 1,
+                budFrequencyTypeId = FREQ_MONTHLY,
+                budFrequencyCount = 1,
+                budLeadDays = 0,
+                budIsDeleted = false,
+                budUpdateTime = ""
             )
         )
 
         // Rule 4: Monthly, count 2 (Should be excluded - Occasional)
         budgetRuleDao.insertBudgetRule(
             BudgetRule(
-                4L, "Monthly 2", 10L, 20L, 10.0, false, false, false,
-                "2023-01-01", "2023-12-31", 1, FREQ_MONTHLY, 2, 0, false, ""
+                4L, "Monthly 2", 10L, 20L, 10.0, budFixedAmount = false, budIsPayDay = false,
+                budIsAutoPay = false,
+                budStartDate = "2023-01-01",
+                budEndDate = "2023-12-31",
+                budDayOfWeekId = 1,
+                budFrequencyTypeId = FREQ_MONTHLY,
+                budFrequencyCount = 2,
+                budLeadDays = 0,
+                budIsDeleted = false,
+                budUpdateTime = ""
             )
         )
 
         // Rule 5: Expired (Should be excluded)
         budgetRuleDao.insertBudgetRule(
             BudgetRule(
-                5L, "Expired", 10L, 20L, 10.0, false, false, false,
-                "2022-01-01", "2022-12-31", 1, FREQ_MONTHLY, 1, 0, false, ""
+                5L, "Expired", 10L, 20L, 10.0, budFixedAmount = false, budIsPayDay = false,
+                budIsAutoPay = false,
+                budStartDate = "2022-01-01",
+                budEndDate = "2022-12-31",
+                budDayOfWeekId = 1,
+                budFrequencyTypeId = FREQ_MONTHLY,
+                budFrequencyCount = 1,
+                budLeadDays = 0,
+                budIsDeleted = false,
+                budUpdateTime = ""
             )
         )
 

@@ -29,7 +29,7 @@ fun MainBottomBar(
     )
 
     NavigationBar {
-        items.forEachIndexed { index, (labelRes, iconRes, route) ->
+        items.forEachIndexed { index, [labelRes, iconRes, route] ->
             NavigationBarItem(
                 icon = {
                     Icon(

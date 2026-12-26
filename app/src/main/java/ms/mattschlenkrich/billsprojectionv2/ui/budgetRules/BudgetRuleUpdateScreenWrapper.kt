@@ -275,7 +275,7 @@ fun BudgetRuleUpdateScreenWrapper(
     fun chooseOptions() {
         val detailed = mainViewModel.getBudgetRuleDetailed() ?: return
         val rule = detailed.budgetRule ?: return
-        val (title, options) = BudgetRuleActionHelper.getRuleOptions(
+        val [title, options] = BudgetRuleActionHelper.getRuleOptions(
             mainActivity,
             rule.budgetRuleName,
             onAddTransaction = { addNewTransaction() },

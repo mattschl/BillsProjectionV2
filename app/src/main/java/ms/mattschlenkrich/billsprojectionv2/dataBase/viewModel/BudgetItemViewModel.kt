@@ -15,14 +15,8 @@ class BudgetItemViewModel(
     suspend fun insertBudgetItemSync(budgetItem: BudgetItem) =
         budgetItemRepository.insertBudgetItem(budgetItem)
 
-    suspend fun insertOrReplaceBudgetItemSync(budgetItem: BudgetItem) =
-        budgetItemRepository.insertOrReplaceBudgetItem(budgetItem)
-
     suspend fun insertPredictionUpdateHistory(history: ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.PredictionUpdateHistory) =
         budgetItemRepository.insertPredictionUpdateHistory(history)
-
-    suspend fun deletePredictionUpdateHistory(id: Long) =
-        budgetItemRepository.deletePredictionUpdateHistory(id)
 
     suspend fun getLatestPredictionUpdateHistory() =
         budgetItemRepository.getLatestPredictionUpdateHistory()
@@ -41,20 +35,7 @@ class BudgetItemViewModel(
         budgetItemRepository.updateBudgetItem(budgetItem.copy(biLocked = true))
     }
 
-    fun killFutureBudgetItems(currentDate: String, updateTime: String) =
-        viewModelScope.launch {
-            budgetItemRepository.killFutureBudgetItems(
-                currentDate, updateTime
-            )
-        }
-
     fun getPayDaysActive() = budgetItemRepository.getPayDaysActive()
-
-    fun deleteFutureItems(currentDate: String, updateTime: String) = viewModelScope.launch {
-        budgetItemRepository.deleteFutureItems(
-            currentDate, updateTime
-        )
-    }
 
     fun purgeOldBudgetItems(cutoffDate: String) = viewModelScope.launch {
         budgetItemRepository.purgeOldBudgetItems(
@@ -65,9 +46,6 @@ class BudgetItemViewModel(
     fun getAssetsForBudget() = budgetItemRepository.getAssetsForBudget()
 
     fun getPayDays(asset: String) = budgetItemRepository.getPayDays(asset)
-
-    fun getBudgetItems(asset: String, payDay: String) =
-        budgetItemRepository.getBudgetItems(asset, payDay)
 
     fun getBudgetItemsAll(asset: String, payDay: String) =
         budgetItemRepository.getBudgetItemsAll(asset, payDay)

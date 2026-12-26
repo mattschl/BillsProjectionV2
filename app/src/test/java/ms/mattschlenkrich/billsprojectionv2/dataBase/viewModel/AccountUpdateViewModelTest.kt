@@ -93,9 +93,29 @@ class AccountUpdateViewModelTest {
                 ""
             )
         val toAccountType =
-            AccountType(1L, "Type1", true, true, false, false, true, true, false, "")
+            AccountType(
+                1L, "Type1",
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = true,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
+            )
         val fromAccountType =
-            AccountType(2L, "Type2", true, true, false, false, true, true, false, "")
+            AccountType(
+                2L, "Type2",
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = true,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
+            )
 
         coEvery { accountViewModel.getAccountAndType(toAccountId) } returns AccountAndType(
             toAccount,
@@ -156,9 +176,29 @@ class AccountUpdateViewModelTest {
         val toAccount = Account(toAccountId, "To", "123", 1L, 0.0, 600.0, 0.0, 0.0, false, "")
         val fromAccount = Account(fromAccountId, "From", "456", 2L, 0.0, 900.0, 0.0, 0.0, false, "")
         val toAccountType =
-            AccountType(1L, "Type1", true, true, false, false, true, true, false, "")
+            AccountType(
+                1L, "Type1",
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = true,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
+            )
         val fromAccountType =
-            AccountType(2L, "Type2", true, true, false, false, true, true, false, "")
+            AccountType(
+                2L, "Type2",
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = true,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
+            )
 
         coEvery { accountViewModel.getAccountAndType(toAccountId) } returns AccountAndType(
             toAccount,
@@ -220,9 +260,29 @@ class AccountUpdateViewModelTest {
         val fromAccount =
             Account(fromAccountId, "From", "456", 2L, 0.0, 1000.0, 0.0, 0.0, false, "")
         val toAccountType =
-            AccountType(1L, "Type1", false, false, true, false, true, true, false, "")
+            AccountType(
+                1L, "Type1",
+                keepTotals = false,
+                isAsset = false,
+                tallyOwing = true,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = true,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
+            )
         val fromAccountType =
-            AccountType(2L, "Type2", true, true, false, false, true, true, false, "")
+            AccountType(
+                2L, "Type2",
+                keepTotals = true,
+                isAsset = true,
+                tallyOwing = false,
+                keepMileage = false,
+                displayAsAsset = true,
+                allowPending = true,
+                acctIsDeleted = false,
+                acctUpdateTime = ""
+            )
 
         coEvery { accountViewModel.getAccountAndType(toAccountId) } returns AccountAndType(
             toAccount,
@@ -302,7 +362,16 @@ class AccountUpdateViewModelTest {
         val newToAcc = Account(newToId, "NewTo", "", 3, 0.0, 200.0, 0.0, 0.0, false, "")
         val newFromAcc = Account(newFromId, "NewFrom", "", 4, 0.0, 800.0, 0.0, 0.0, false, "")
 
-        val accType = AccountType(1, "", true, true, false, false, true, true, false, "")
+        val accType = AccountType(
+            1, "", keepTotals = true,
+            isAsset = true,
+            tallyOwing = false,
+            keepMileage = false,
+            displayAsAsset = true,
+            allowPending = true,
+            acctIsDeleted = false,
+            acctUpdateTime = ""
+        )
 
         coEvery { accountViewModel.getAccountAndType(any()) } returns AccountAndType(
             oldToAcc,

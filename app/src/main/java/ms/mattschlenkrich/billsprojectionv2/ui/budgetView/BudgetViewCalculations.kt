@@ -16,17 +16,17 @@ object BudgetViewCalculations {
     fun calculateNetWorth(allAccounts: List<AccountWithType>): NetWorthTotals {
         var assets = 0.0
         var owing = 0.0
-        allAccounts.forEach { (acc, type, _) ->
-            if (acc.accIsDeleted) return@forEach
-            val isAssetAccount = (type?.isAsset == true) && !type.tallyOwing
-            val isOwingAccount = (type?.tallyOwing == true) ||
-                    (!isAssetAccount && (acc.accountOwing != 0.0))
+        allAccounts.forEach { (account, accountType, usedInBudget) ->
+            if (account.accIsDeleted) return@forEach
+            val isAssetAccount = (accountType?.isAsset == true) && !accountType.tallyOwing
+            val isOwingAccount = (accountType?.tallyOwing == true) ||
+                    (!isAssetAccount && (account.accountOwing != 0.0))
 
             if (isAssetAccount) {
-                assets += acc.accountBalance
+                assets += account.accountBalance
             }
             if (isOwingAccount) {
-                owing += acc.accountOwing
+                owing += account.accountOwing
             }
         }
         return NetWorthTotals(

@@ -96,7 +96,7 @@ fun SpendingGraphCard(
                 grouped.entries
                     .filter { it.key != "Unknown" }
                     .sortedBy { it.key }
-                    .map { (key, items) ->
+                    .map { [key, items] ->
                         val label = try {
                             val parsed = LocalDate.parse("$key-01")
                             parsed.format(DateTimeFormatter.ofPattern("MMM ''yy"))
@@ -140,7 +140,7 @@ fun SpendingGraphCard(
                 grouped.entries
                     .filter { it.key != "Unknown" }
                     .sortedBy { it.key }
-                    .map { (key, items) ->
+                    .map { [key, items] ->
                         val firstItemDate =
                             items.minOfOrNull { it.transaction?.transDate ?: "" } ?: ""
                         val label = try {

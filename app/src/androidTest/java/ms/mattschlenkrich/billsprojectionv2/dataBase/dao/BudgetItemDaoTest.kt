@@ -77,14 +77,30 @@ class BudgetItemDaoTest : BaseDaoTest() {
 
         budgetRuleDao.insertBudgetRule(
             BudgetRule(
-                1L, "Rent", 10L, 20L, 1000.0, true, false, true,
-                "2023-01-01", "2099-12-31", 1, FREQ_MONTHLY, 1, 0, false, ""
+                1L, "Rent", 10L, 20L, 1000.0, budFixedAmount = true, budIsPayDay = false,
+                budIsAutoPay = true,
+                budStartDate = "2023-01-01",
+                budEndDate = "2099-12-31",
+                budDayOfWeekId = 1,
+                budFrequencyTypeId = FREQ_MONTHLY,
+                budFrequencyCount = 1,
+                budLeadDays = 0,
+                budIsDeleted = false,
+                budUpdateTime = ""
             )
         )
         budgetRuleDao.insertBudgetRule(
             BudgetRule(
-                2L, "Pay Day", 10L, 20L, 2000.0, false, true, false,
-                "2023-01-01", "2099-12-31", 1, FREQ_MONTHLY, 1, 0, false, ""
+                2L, "Pay Day", 10L, 20L, 2000.0, budFixedAmount = false, budIsPayDay = true,
+                budIsAutoPay = false,
+                budStartDate = "2023-01-01",
+                budEndDate = "2099-12-31",
+                budDayOfWeekId = 1,
+                budFrequencyTypeId = FREQ_MONTHLY,
+                budFrequencyCount = 1,
+                budLeadDays = 0,
+                budIsDeleted = false,
+                budUpdateTime = ""
             )
         )
     }
@@ -93,8 +109,15 @@ class BudgetItemDaoTest : BaseDaoTest() {
     fun insertAndGetBudgetItem() = runBlocking {
         val item = BudgetItem(
             1L, "2023-06-01", "2023-06-01", "2023-06-01", "Rent June",
-            false, 10L, 20L, 1000.0, false, true, true, false,
-            false, false, false, "2023-01-01", false
+            false, 10L, 20L, 1000.0, biIsPending = false,
+            biIsFixed = true,
+            biIsAutomatic = true,
+            biManuallyEntered = false,
+            biIsCompleted = false,
+            biIsCancelled = false,
+            biIsDeleted = false,
+            biUpdateTime = "2023-01-01",
+            biLocked = false
         )
         budgetItemDao.insertBudgetItem(item)
 
@@ -107,8 +130,15 @@ class BudgetItemDaoTest : BaseDaoTest() {
     fun deleteBudgetItem() = runBlocking {
         val item = BudgetItem(
             1L, "2023-06-01", "2023-06-01", "2023-06-01", "Rent June",
-            false, 10L, 20L, 1000.0, false, true, true, false,
-            false, false, false, "2023-01-01", false
+            false, 10L, 20L, 1000.0, biIsPending = false,
+            biIsFixed = true,
+            biIsAutomatic = true,
+            biManuallyEntered = false,
+            biIsCompleted = false,
+            biIsCancelled = false,
+            biIsDeleted = false,
+            biUpdateTime = "2023-01-01",
+            biLocked = false
         )
         budgetItemDao.insertBudgetItem(item)
 
@@ -124,16 +154,28 @@ class BudgetItemDaoTest : BaseDaoTest() {
         budgetItemDao.insertBudgetItem(
             BudgetItem(
                 2L, "2023-06-01", "2023-06-01", "2023-06-01", "Pay",
-                true, 10L, 20L, 2000.0, false, false, false, false,
-                false, false, false, "", false
+                true, 10L, 20L, 2000.0, biIsPending = false, biIsFixed = false,
+                biIsAutomatic = false,
+                biManuallyEntered = false,
+                biIsCompleted = false,
+                biIsCancelled = false,
+                biIsDeleted = false,
+                biUpdateTime = "",
+                biLocked = false
             )
         )
         // Item 2: Pay day item, cancelled (should be excluded)
         budgetItemDao.insertBudgetItem(
             BudgetItem(
                 2L, "2023-06-15", "2023-06-15", "2023-06-15", "Pay Cancelled",
-                true, 10L, 20L, 2000.0, false, false, false, false,
-                false, true, false, "", false
+                true, 10L, 20L, 2000.0, biIsPending = false, biIsFixed = false,
+                biIsAutomatic = false,
+                biManuallyEntered = false,
+                biIsCompleted = false,
+                biIsCancelled = true,
+                biIsDeleted = false,
+                biUpdateTime = "",
+                biLocked = false
             )
         )
 
@@ -148,24 +190,42 @@ class BudgetItemDaoTest : BaseDaoTest() {
         budgetItemDao.insertBudgetItem(
             BudgetItem(
                 1L, "2023-06-01", "2023-06-01", "2023-06-01", "Today",
-                false, 10L, 20L, 100.0, false, false, false, false,
-                false, false, false, "", false
+                false, 10L, 20L, 100.0, biIsPending = false, biIsFixed = false,
+                biIsAutomatic = false,
+                biManuallyEntered = false,
+                biIsCompleted = false,
+                biIsCancelled = false,
+                biIsDeleted = false,
+                biUpdateTime = "",
+                biLocked = false
             )
         )
         // Item 2: Future (2023-07-01), will be deleted
         budgetItemDao.insertBudgetItem(
             BudgetItem(
                 1L, "2023-07-01", "2023-07-01", "2023-07-01", "Future",
-                false, 10L, 20L, 100.0, false, false, false, false,
-                false, false, false, "", false
+                false, 10L, 20L, 100.0, biIsPending = false, biIsFixed = false,
+                biIsAutomatic = false,
+                biManuallyEntered = false,
+                biIsCompleted = false,
+                biIsCancelled = false,
+                biIsDeleted = false,
+                biUpdateTime = "",
+                biLocked = false
             )
         )
         // Item 3: Future (2023-08-01), locked (should NOT be deleted)
         budgetItemDao.insertBudgetItem(
             BudgetItem(
                 1L, "2023-08-01", "2023-08-01", "2023-08-01", "Locked",
-                false, 10L, 20L, 100.0, false, false, false, false,
-                false, false, false, "", true
+                false, 10L, 20L, 100.0, biIsPending = false, biIsFixed = false,
+                biIsAutomatic = false,
+                biManuallyEntered = false,
+                biIsCompleted = false,
+                biIsCancelled = false,
+                biIsDeleted = false,
+                biUpdateTime = "",
+                biLocked = true
             )
         )
 
@@ -187,15 +247,27 @@ class BudgetItemDaoTest : BaseDaoTest() {
         budgetItemDao.insertBudgetItem(
             BudgetItem(
                 1L, "2023-06-01", "2023-06-01", payDay, "Rent",
-                false, 10L, 20L, 1000.0, false, false, false, false,
-                false, false, false, "", false
+                false, 10L, 20L, 1000.0, biIsPending = false, biIsFixed = false,
+                biIsAutomatic = false,
+                biManuallyEntered = false,
+                biIsCompleted = false,
+                biIsCancelled = false,
+                biIsDeleted = false,
+                biUpdateTime = "",
+                biLocked = false
             )
         )
         budgetItemDao.insertBudgetItem(
             BudgetItem(
                 1L, "2023-07-01", "2023-07-01", "2023-07-01", "Other Month",
-                false, 10L, 20L, 100.0, false, false, false, false,
-                false, false, false, "", false
+                false, 10L, 20L, 100.0, biIsPending = false, biIsFixed = false,
+                biIsAutomatic = false,
+                biManuallyEntered = false,
+                biIsCompleted = false,
+                biIsCancelled = false,
+                biIsDeleted = false,
+                biUpdateTime = "",
+                biLocked = false
             )
         )
 
