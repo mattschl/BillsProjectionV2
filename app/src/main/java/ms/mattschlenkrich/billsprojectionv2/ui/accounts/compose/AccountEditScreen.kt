@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.AccountEditScreenDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountType
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
@@ -128,19 +129,20 @@ fun AccountEditScreen(
             }
         }
     ) { paddingValues ->
+        val spacing = LocalDensitySpacing.current
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(horizontal = spacing.extraLarge, vertical = spacing.medium),
+            verticalArrangement = Arrangement.spacedBy(spacing.medium)
         ) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing.medium)) {
                     if (useTwoColumns) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                         ) {
                             ProjectTextField(
                                 value = name,
@@ -200,7 +202,7 @@ fun AccountEditScreen(
                     if (useTwoColumns) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                         ) {
                             ProjectBalanceField(
                                 label = stringResource(R.string.label_balance),
@@ -237,7 +239,7 @@ fun AccountEditScreen(
                     if (useTwoColumns) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                         ) {
                             ProjectBalanceField(
                                 label = stringResource(R.string.label_budgeted),
@@ -294,7 +296,7 @@ fun AccountEditScreen(
                     ) { pair ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                         ) {
                             Box(modifier = Modifier.weight(1f)) {
                                 TransactionHistoryItem(

@@ -294,16 +294,21 @@ class DateFunctions {
         }
     }
 
-    fun getFirstOfPreviousMonth(date: String): String {
+    fun getFirstOfMonthsAgo(date: String, months: Int): String {
         return try {
             if (date.isBlank()) ""
             else {
+                val safeMonths = months.coerceAtLeast(1).toLong()
                 val mDate = LocalDate.parse(date)
-                getFirstOfMonth(mDate.minusMonths(1).toString())
+                getFirstOfMonth(mDate.minusMonths(safeMonths).toString())
             }
         } catch (e: Exception) {
             ""
         }
+    }
+
+    fun getFirstOfPreviousMonth(date: String): String {
+        return getFirstOfMonthsAgo(date, 1)
     }
 
     fun getLastOfPreviousMonth(date: String): String {
@@ -318,12 +323,19 @@ class DateFunctions {
         }
     }
 
-    fun getOneYearAgo(date: String): String {
+    fun getYearsAgo(date: String, years: Int): String {
         return try {
             if (date.isBlank()) ""
-            else LocalDate.parse(date).minusYears(1).toString()
+            else {
+                val safeYears = years.coerceAtLeast(1).toLong()
+                LocalDate.parse(date).minusYears(safeYears).toString()
+            }
         } catch (e: Exception) {
             ""
         }
+    }
+
+    fun getOneYearAgo(date: String): String {
+        return getYearsAgo(date, 1)
     }
 }

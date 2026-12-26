@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.sync.DriveFileMeta
 import java.io.File
 
@@ -66,7 +67,7 @@ fun SyncBackupListDialog(
                             )
                         }
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(LocalDensitySpacing.current.medium))
                     Text(
                         "Cloud Backups:",
                         style = MaterialTheme.typography.labelLarge,

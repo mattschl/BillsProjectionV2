@@ -14,18 +14,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.common.theme.BillsProjectionTheme
 
 @Composable
 fun NoBudgetItemsCard() {
+    val spacing = LocalDensitySpacing.current
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 16.dp)
+            .padding(top = spacing.extraLarge)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(spacing.extraLarge)) {
             Text(
                 text = stringResource(R.string.msg_no_budget_items),
                 modifier = Modifier.fillMaxWidth(),
@@ -33,7 +34,7 @@ fun NoBudgetItemsCard() {
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.titleLarge
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(spacing.medium))
             Text(
                 text = stringResource(R.string.instructions_budget_view),
                 style = MaterialTheme.typography.bodyMedium

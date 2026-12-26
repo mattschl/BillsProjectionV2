@@ -109,7 +109,7 @@
     <string name="label_columns_medium">Default / Medium</string>
     <string name="label_columns_many">Many</string>
     <string name="label_columns_very_many">Very Many</string>
-    <string name="label_list_item_density">List Item Spacing &amp; Padding</string>
+    <string name="label_list_item_density">Spacing &amp; Padding</string>
     <string name="label_density_very_tight">Very Tight</string>
     <string name="label_density_tight">Tight</string>
     <string name="label_density_medium">Medium / Default</string>
@@ -129,7 +129,8 @@
     <string name="label_highest">Highest</string>
     <string name="label_lead_days">Lead Days</string>
     <string name="label_lowest">Lowest</string>
-    <string name="label_month">Month</string>
+    <string name="label_months">Months</string>
+    <string name="label_months_back">Months back</string>
     <string name="label_monthly">Monthly</string>
     <string name="label_more_options">More Options</string>
     <string name="label_na">NA</string>
@@ -168,9 +169,10 @@
     <string name="label_total_assets">Total Assets</string>
     <string name="label_total_owing">Total Owing</string>
     <string name="label_net_worth">Net Worth</string>
-    <string name="label_use_search_criteria">Use Search Criteria</string>
+    <string name="label_search_criteria">Search Criteria</string>
     <string name="label_weekly_x">" weekly x "</string>
     <string name="label_year">Year</string>
+    <string name="label_years_back">Years back</string>
     <string name="msg_account_no_balance">This account does not keep a balance/owing amount\n</string>
     <string name="msg_balance_owing_calc">Balance owing will be calculated\n</string>
     <string name="msg_balance_updated">Balance will be updated</string>

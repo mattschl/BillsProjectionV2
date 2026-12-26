@@ -35,6 +35,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.BudgetRuleItemDefaults
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
@@ -94,11 +95,12 @@ fun BudgetRulesListScreen(
             }
         }
     ) { paddingValues ->
+        val spacing = LocalDensitySpacing.current
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(8.dp)
+                .padding(spacing.medium)
         ) {
             ProjectTextField(
                 value = searchQuery,
@@ -109,7 +111,7 @@ fun BudgetRulesListScreen(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(spacing.medium))
 
             Box(
                 modifier = Modifier.weight(1f)
@@ -118,7 +120,7 @@ fun BudgetRulesListScreen(
                     Card(
                         modifier = Modifier
                             .align(Alignment.Center)
-                            .padding(32.dp),
+                            .padding(spacing.section),
                         colors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.surfaceVariant,
                             contentColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -127,7 +129,7 @@ fun BudgetRulesListScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.msg_no_budget_rules),
-                            modifier = Modifier.padding(32.dp),
+                            modifier = Modifier.padding(spacing.section),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
@@ -136,9 +138,9 @@ fun BudgetRulesListScreen(
                     LazyVerticalStaggeredGrid(
                         columns = StaggeredGridCells.Fixed(columnCount),
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = 16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalItemSpacing = 8.dp
+                        contentPadding = PaddingValues(bottom = spacing.extraLarge),
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium),
+                        verticalItemSpacing = spacing.cardVerticalSpacing
                     ) {
                         items(budgetRulesDetailed) { budgetRuleDetailed ->
                             BudgetRuleItem(

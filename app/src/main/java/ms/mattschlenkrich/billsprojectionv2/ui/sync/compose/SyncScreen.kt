@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.ui.sync.DriveFileMeta
@@ -132,15 +133,16 @@ fun SyncScreen(
             )
         }
     ) { innerPadding ->
+        val spacing = LocalDensitySpacing.current
         Box(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
-                .padding(16.dp)
+                .padding(spacing.extraLarge)
         ) {
             Column(
                 modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(spacing.medium)
             ) {
                 var textFieldValue by remember {
                     mutableStateOf(TextFieldValue(viewModel.docContent))
@@ -166,11 +168,11 @@ fun SyncScreen(
 
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(spacing.medium)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         if (viewModel.driveServiceHelper == null) {
                             Button(
@@ -199,7 +201,7 @@ fun SyncScreen(
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         if (viewModel.driveServiceHelper != null) {
                             Button(
@@ -413,7 +415,7 @@ fun SyncScreen(
                     text = {
                         Column {
                             Text("The following errors occurred but the sync attempted to continue:")
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(spacing.medium))
                             viewModel.syncErrors.forEach { error ->
                                 Text("• $error", style = MaterialTheme.typography.bodySmall)
                             }

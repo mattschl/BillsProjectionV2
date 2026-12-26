@@ -13,9 +13,9 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.TransactionHistoryItemDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 
@@ -37,13 +37,14 @@ fun TransactionViewList(
         isLandscape = isLandscape
     )
     val haptic = LocalHapticFeedback.current
+    val spacing = LocalDensitySpacing.current
 
     LazyVerticalStaggeredGrid(
         columns = StaggeredGridCells.Fixed(columnCount),
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalItemSpacing = 2.dp
+        contentPadding = PaddingValues(bottom = spacing.extraLarge),
+        horizontalArrangement = Arrangement.spacedBy(spacing.small),
+        verticalItemSpacing = spacing.cardVerticalSpacing
     ) {
         items(
             transactions,

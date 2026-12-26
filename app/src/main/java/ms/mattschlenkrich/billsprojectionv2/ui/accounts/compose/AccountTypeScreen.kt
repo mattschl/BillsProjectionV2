@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.AccountTypeItemDefaults
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountType
 
 @Composable
@@ -66,6 +67,7 @@ fun AccountTypeListScreen(
             }
         }
     ) { paddingValues ->
+        val spacing = LocalDensitySpacing.current
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -75,7 +77,7 @@ fun AccountTypeListScreen(
                 Card(
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .padding(32.dp),
+                        .padding(spacing.section),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant,
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -84,7 +86,7 @@ fun AccountTypeListScreen(
                 ) {
                     Text(
                         text = stringResource(R.string.msg_no_account_types),
-                        modifier = Modifier.padding(32.dp),
+                        modifier = Modifier.padding(spacing.section),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -93,9 +95,9 @@ fun AccountTypeListScreen(
                 LazyVerticalStaggeredGrid(
                     columns = StaggeredGridCells.Fixed(columnCount),
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalItemSpacing = 8.dp
+                    contentPadding = PaddingValues(spacing.medium),
+                    horizontalArrangement = Arrangement.spacedBy(spacing.medium),
+                    verticalItemSpacing = spacing.cardVerticalSpacing
                 ) {
                     items(accountTypes) { type ->
                         AccountTypeItem(

@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 
 @Composable
 fun AnalysisRow(
@@ -22,11 +22,12 @@ fun AnalysisRow(
     value1Color: Color = MaterialTheme.colorScheme.onSurface,
     value2Color: Color = MaterialTheme.colorScheme.onSurface
 ) {
+    val spacing = LocalDensitySpacing.current
     Row(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(end = 4.dp)
+                .padding(end = spacing.small)
         ) {
             Text(
                 text = label1,
@@ -46,7 +47,7 @@ fun AnalysisRow(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(start = 4.dp)
+                .padding(start = spacing.small)
         ) {
             Text(
                 text = label2,
@@ -64,5 +65,5 @@ fun AnalysisRow(
             )
         }
     }
-    Spacer(modifier = Modifier.height(4.dp))
+    Spacer(modifier = Modifier.height(spacing.small))
 }

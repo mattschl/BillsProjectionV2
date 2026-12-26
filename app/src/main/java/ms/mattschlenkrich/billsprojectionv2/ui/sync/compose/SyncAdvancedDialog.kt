@@ -12,8 +12,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 
 @Composable
 fun SyncAdvancedDialog(
@@ -27,9 +27,10 @@ fun SyncAdvancedDialog(
         onDismissRequest = onDismiss,
         title = { Text("Advanced Options") },
         text = {
+            val spacing = LocalDensitySpacing.current
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing.medium),
             ) {
                 Button(
                     onClick = onRestore,

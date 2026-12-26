@@ -2,6 +2,7 @@ package ms.mattschlenkrich.billsprojectionv2.ui.transactions.compose
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,8 +28,10 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.TimeRange
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.CriteriaCardDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectDateField
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
+import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectIntField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 
 @Composable
@@ -42,6 +45,10 @@ fun CriteriaCard(
     onSearchGo: () -> Unit,
     timeRange: TimeRange,
     onTimeRangeChange: (TimeRange) -> Unit,
+    monthsBack: String = "1",
+    onMonthsBackChange: (String) -> Unit = {},
+    yearsBack: String = "1",
+    onYearsBackChange: (String) -> Unit = {},
     startDate: String,
     onStartDateChange: (String) -> Unit,
     endDate: String,
@@ -66,19 +73,20 @@ fun CriteriaCard(
             isLandscape = isLandscape
         )
     val useTwoColumns = columnCount > 1
+    val spacing = LocalDensitySpacing.current
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(vertical = spacing.cardVerticalSpacing),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = RoundedCornerShape(10.dp),
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        Column(modifier = Modifier.padding(spacing.large)) {
             if (useTwoColumns) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                 ) {
                     ProjectTextBox(
                         label = stringResource(R.string.label_rules),
@@ -99,14 +107,14 @@ fun CriteriaCard(
                     value = budgetRuleName,
                     onClick = onBudgetRuleClick
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(spacing.medium))
                 ProjectTextBox(
                     label = stringResource(R.string.label_account_name),
                     value = accountName,
                     onClick = onAccountClick
                 )
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(spacing.medium))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -117,7 +125,7 @@ fun CriteriaCard(
                 ) {
                     Checkbox(checked = isSearchEnabled, onCheckedChange = onSearchToggle)
                     Text(
-                        text = stringResource(R.string.label_use_search_criteria),
+                        text = stringResource(R.string.label_search_criteria),
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -153,34 +161,61 @@ fun CriteriaCard(
                 }
             }
 
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(spacing.extraSmall)
             ) {
                 TimeRangeOption(
                     text = stringResource(R.string.label_all),
                     selected = timeRange == TimeRange.SHOW_ALL,
-                    onSelect = { onTimeRangeChange(TimeRange.SHOW_ALL) },
-                    modifier = Modifier.weight(1f)
+                    onSelect = { onTimeRangeChange(TimeRange.SHOW_ALL) }
                 )
                 TimeRangeOption(
-                    text = stringResource(R.string.label_month),
+                    text = stringResource(R.string.label_months),
                     selected = timeRange == TimeRange.LAST_MONTH,
-                    onSelect = { onTimeRangeChange(TimeRange.LAST_MONTH) },
-                    modifier = Modifier.weight(1f)
+                    onSelect = { onTimeRangeChange(TimeRange.LAST_MONTH) }
                 )
                 TimeRangeOption(
                     text = stringResource(R.string.label_year),
                     selected = timeRange == TimeRange.LAST_YEAR,
-                    onSelect = { onTimeRangeChange(TimeRange.LAST_YEAR) },
-                    modifier = Modifier.weight(1f)
+                    onSelect = { onTimeRangeChange(TimeRange.LAST_YEAR) }
                 )
                 TimeRangeOption(
                     text = stringResource(R.string.label_custom),
                     selected = timeRange == TimeRange.DATE_RANGE,
-                    onSelect = { onTimeRangeChange(TimeRange.DATE_RANGE) },
-                    modifier = Modifier.weight(1f)
+                    onSelect = { onTimeRangeChange(TimeRange.DATE_RANGE) }
                 )
+            }
+
+            if ((timeRange == TimeRange.LAST_MONTH) || (timeRange == TimeRange.LAST_YEAR)) {
+                val isMonth = timeRange == TimeRange.LAST_MONTH
+                Spacer(modifier = Modifier.height(spacing.medium))
+                val label = stringResource(
+                    if (isMonth) R.string.label_months_back else R.string.label_years_back
+                )
+                if (useTwoColumns) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
+                    ) {
+                        ProjectIntField(
+                            value = if (isMonth) monthsBack else yearsBack,
+                            onValueChange = if (isMonth) onMonthsBackChange else onYearsBackChange,
+                            label = label,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
+                } else {
+                    ProjectIntField(
+                        value = if (isMonth) monthsBack else yearsBack,
+                        onValueChange = if (isMonth) onMonthsBackChange else onYearsBackChange,
+                        label = label,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
 
             if (timeRange == TimeRange.DATE_RANGE) {
@@ -188,7 +223,7 @@ fun CriteriaCard(
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         ProjectDateField(
                             value = startDate,
@@ -209,7 +244,7 @@ fun CriteriaCard(
                 } else {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         ProjectDateField(
                             value = startDate,

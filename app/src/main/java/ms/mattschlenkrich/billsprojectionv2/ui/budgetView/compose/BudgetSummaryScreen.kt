@@ -20,10 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.BudgetListItemDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleComplete
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
@@ -77,10 +77,11 @@ fun BudgetSummaryScreen(
     var occasionalExpanded by remember { mutableStateOf(false) }
     var annualExpanded by remember { mutableStateOf(false) }
 
+    val spacing = LocalDensitySpacing.current
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(8.dp)
+            .padding(spacing.medium)
     ) {
         item {
             BudgetSectionHeader(
@@ -97,7 +98,7 @@ fun BudgetSummaryScreen(
                 items(monthlyRules.chunked(monthlyColumnCount)) { chunk ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         for (i in 0 until monthlyColumnCount) {
                             if (i < chunk.size) {
@@ -135,7 +136,7 @@ fun BudgetSummaryScreen(
                 items(occasionalRules.chunked(occasionalColumnCount)) { chunk ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         for (i in 0 until occasionalColumnCount) {
                             if (i < chunk.size) {
@@ -173,7 +174,7 @@ fun BudgetSummaryScreen(
                 items(annualRules.chunked(annualColumnCount)) { chunk ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         for (i in 0 until annualColumnCount) {
                             if (i < chunk.size) {

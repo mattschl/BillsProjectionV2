@@ -37,6 +37,7 @@ import ms.mattschlenkrich.billsprojectionv2.common.REQUEST_TO_ACCOUNT
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.BudgetRuleScreenDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ExposedDropdown
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectDateField
@@ -126,19 +127,20 @@ fun BudgetRuleScreen(
         modifier = Modifier.imePadding(),
         floatingActionButton = floatingActionButton
     ) { paddingValues ->
+        val spacing = LocalDensitySpacing.current
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .padding(horizontal = spacing.extraLarge, vertical = spacing.medium)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing.large)
         ) {
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(spacing.small))
             if (useTwoColumnsForDateAndAmount) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                 ) {
                     ProjectTextField(
                         value = name,
@@ -207,7 +209,7 @@ fun BudgetRuleScreen(
             if (useTwoColumns) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                 ) {
                     ProjectTextBox(
                         label = stringResource(R.string.label_from_this_account),
@@ -253,7 +255,7 @@ fun BudgetRuleScreen(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                 ) {
                     ProjectDateField(
                         value = startDate,
@@ -290,7 +292,7 @@ fun BudgetRuleScreen(
                 if (useTwoColumns) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         ExposedDropdown(
                             label = stringResource(R.string.title_budget_rules),
@@ -328,7 +330,7 @@ fun BudgetRuleScreen(
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         ExposedDropdown(
                             label = stringResource(R.string.label_on_day),
@@ -365,7 +367,7 @@ fun BudgetRuleScreen(
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    verticalArrangement = Arrangement.spacedBy(spacing.small)
                 ) {
                     LabeledCheckbox(
                         label = stringResource(R.string.label_fixed),

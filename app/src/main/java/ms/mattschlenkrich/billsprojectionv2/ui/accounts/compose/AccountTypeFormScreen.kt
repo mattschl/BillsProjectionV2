@@ -25,10 +25,10 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.LabeledCheckbox
@@ -78,15 +78,16 @@ fun AccountTypeFormScreen(
             }
         }
     ) { paddingValues ->
+        val spacing = LocalDensitySpacing.current
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .padding(horizontal = spacing.extraLarge, vertical = spacing.medium)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing.medium)
         ) {
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(spacing.small))
             ProjectTextField(
                 value = name,
                 onValueChange = onNameChange,
@@ -98,11 +99,11 @@ fun AccountTypeFormScreen(
             if (useTwoColumns) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                 ) {
                     Column(
                         modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         LabeledCheckbox(
                             label = stringResource(R.string.msg_account_no_balance),
@@ -122,7 +123,7 @@ fun AccountTypeFormScreen(
                     }
                     Column(
                         modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         LabeledCheckbox(
                             label = stringResource(R.string.msg_used_for_budget),

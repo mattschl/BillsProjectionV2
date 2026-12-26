@@ -59,6 +59,14 @@ class DateFunctionsTest {
     }
 
     @Test
+    fun getFirstOfMonthsAgo_isCorrect() {
+        assertEquals("2023-09-01", dateFunctions.getFirstOfMonthsAgo("2023-10-27", 1))
+        assertEquals("2023-07-01", dateFunctions.getFirstOfMonthsAgo("2023-10-27", 3))
+        assertEquals("2022-10-01", dateFunctions.getFirstOfMonthsAgo("2023-10-27", 12))
+        assertEquals("2023-09-01", dateFunctions.getFirstOfMonthsAgo("2023-10-27", 0))
+    }
+
+    @Test
     fun getFirstOfPreviousMonth_isCorrect() {
         assertEquals("2023-09-01", dateFunctions.getFirstOfPreviousMonth("2023-10-27"))
         assertEquals("2022-12-01", dateFunctions.getFirstOfPreviousMonth("2023-01-15"))
@@ -68,6 +76,13 @@ class DateFunctionsTest {
     fun getLastOfPreviousMonth_isCorrect() {
         assertEquals("2023-09-30", dateFunctions.getLastOfPreviousMonth("2023-10-27"))
         assertEquals("2023-02-28", dateFunctions.getLastOfPreviousMonth("2023-03-15"))
+    }
+
+    @Test
+    fun getYearsAgo_isCorrect() {
+        assertEquals("2022-10-27", dateFunctions.getYearsAgo("2023-10-27", 1))
+        assertEquals("2020-10-27", dateFunctions.getYearsAgo("2023-10-27", 3))
+        assertEquals("2022-10-27", dateFunctions.getYearsAgo("2023-10-27", 0))
     }
 
     @Test

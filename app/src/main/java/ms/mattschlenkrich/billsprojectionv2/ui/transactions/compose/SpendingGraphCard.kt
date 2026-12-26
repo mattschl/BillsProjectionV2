@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ms.mattschlenkrich.billsprojectionv2.common.AnalysisMode
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -179,13 +180,14 @@ fun SpendingGraphCard(
     val isAccountMode = mode == AnalysisMode.ACCOUNT && (accountId != -1L)
     val selectedPoint = dataPoints.getOrNull(selectedPointIndex)
 
+    val spacing = LocalDensitySpacing.current
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(vertical = spacing.cardVerticalSpacing),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        Column(modifier = Modifier.padding(spacing.large)) {
             // Header Row
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -214,7 +216,7 @@ fun SpendingGraphCard(
                 } else {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium),
                         modifier = Modifier.clickable { isExpanded = !isExpanded }
                     ) {
                         Icon(
@@ -262,7 +264,7 @@ fun SpendingGraphCard(
             }
 
             AnimatedVisibility(visible = isExpanded) {
-                Column(modifier = Modifier.padding(top = 8.dp)) {
+                Column(modifier = Modifier.padding(top = spacing.medium)) {
                     AnimatedContent(
                         targetState = isDrillDown && selectedPoint != null,
                         transitionSpec = { fadeIn() togetherWith fadeOut() },
@@ -309,12 +311,12 @@ fun SpendingGraphCard(
                                     }
                                 )
 
-                                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                                HorizontalDivider(modifier = Modifier.padding(vertical = spacing.medium))
 
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(bottom = 6.dp),
+                                        .padding(bottom = spacing.small),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -327,7 +329,7 @@ fun SpendingGraphCard(
                                 }
 
                                 Column(
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    verticalArrangement = Arrangement.spacedBy(spacing.small)
                                 ) {
                                     val haptic = LocalHapticFeedback.current
                                     selectedPoint.transactions.forEachIndexed { idx, transaction ->

@@ -37,6 +37,7 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.TransactionEntryDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectBalanceField
@@ -123,15 +124,16 @@ fun TransactionPerformScreen(
             }
         }
     ) { paddingValues ->
+        val spacing = LocalDensitySpacing.current
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .padding(horizontal = spacing.extraLarge, vertical = spacing.medium)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing.large)
         ) {
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(spacing.small))
 
             TransactionFormFields(
                 budgetRule = budgetRule,
@@ -169,9 +171,9 @@ fun TransactionPerformScreen(
             OutlinedCard(modifier = Modifier.fillMaxWidth()) {
                 if (useTwoColumns) {
                     Row(
-                        modifier = Modifier.padding(8.dp),
+                        modifier = Modifier.padding(spacing.medium),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         ProjectBalanceField(
                             value = budgetedAmount,
@@ -193,8 +195,8 @@ fun TransactionPerformScreen(
                     }
                 } else {
                     Column(
-                        modifier = Modifier.padding(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        modifier = Modifier.padding(spacing.medium),
+                        verticalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
                         ProjectBalanceField(
                             value = budgetedAmount,

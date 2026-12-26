@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 
 @Composable
 fun CalculatorScreen(
@@ -46,10 +47,11 @@ fun CalculatorScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         modifier = Modifier.fillMaxSize(),
     ) { paddingValues ->
+        val spacing = LocalDensitySpacing.current
         Column(
             modifier = Modifier
                 .padding(paddingValues)
-                .padding(16.dp)
+                .padding(spacing.extraLarge)
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -58,11 +60,11 @@ fun CalculatorScreen(
                 style = MaterialTheme.typography.displayMedium,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp),
+                    .padding(horizontal = spacing.medium),
                 color = MaterialTheme.colorScheme.onSurface
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(spacing.medium))
 
             val listState = rememberLazyListState()
             LaunchedEffect(formulaList.size) {
@@ -79,7 +81,7 @@ fun CalculatorScreen(
                         MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                         RoundedCornerShape(8.dp)
                     )
-                    .padding(8.dp),
+                    .padding(spacing.medium),
                 state = listState
             ) {
                 items(formulaList) { formula ->
@@ -92,10 +94,10 @@ fun CalculatorScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(spacing.extraLarge))
 
             Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing.medium),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 val buttonModifier = Modifier
@@ -109,7 +111,7 @@ fun CalculatorScreen(
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                 )
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing.medium)) {
                     CalcButton("7", secondaryButtonColors, buttonModifier) { onDigitClick("7") }
                     CalcButton("8", secondaryButtonColors, buttonModifier) { onDigitClick("8") }
                     CalcButton("9", secondaryButtonColors, buttonModifier) { onDigitClick("9") }
@@ -121,7 +123,7 @@ fun CalculatorScreen(
                     CalcButton("<-", primaryButtonColors, buttonModifier) { onBackspaceClick() }
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing.medium)) {
                     CalcButton("4", secondaryButtonColors, buttonModifier) { onDigitClick("4") }
                     CalcButton("5", secondaryButtonColors, buttonModifier) { onDigitClick("5") }
                     CalcButton("6", secondaryButtonColors, buttonModifier) { onDigitClick("6") }
@@ -133,7 +135,7 @@ fun CalculatorScreen(
                     CalcButton("C", primaryButtonColors, buttonModifier) { onClearClick() }
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing.medium)) {
                     CalcButton("1", secondaryButtonColors, buttonModifier) { onDigitClick("1") }
                     CalcButton("2", secondaryButtonColors, buttonModifier) { onDigitClick("2") }
                     CalcButton("3", secondaryButtonColors, buttonModifier) { onDigitClick("3") }
@@ -145,7 +147,7 @@ fun CalculatorScreen(
                     CalcButton("CA", primaryButtonColors, buttonModifier) { onClearAllClick() }
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing.medium)) {
                     CalcButton(".", secondaryButtonColors, buttonModifier) { onDigitClick(".") }
                     CalcButton("0", secondaryButtonColors, buttonModifier) { onDigitClick("0") }
                     CalcButton("+/-", secondaryButtonColors, buttonModifier) { onDigitClick("-") }
@@ -158,7 +160,7 @@ fun CalculatorScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(spacing.section))
 
             Button(
                 onClick = onTransferClick,

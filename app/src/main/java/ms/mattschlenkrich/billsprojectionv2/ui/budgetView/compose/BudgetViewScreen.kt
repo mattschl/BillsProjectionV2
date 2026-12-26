@@ -49,6 +49,7 @@ import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.BudgetListIte
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.PendingItemDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItemDetailed
@@ -231,7 +232,8 @@ fun BudgetViewScreen(
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(2.dp))
+                val spacing = LocalDensitySpacing.current
+                Spacer(modifier = Modifier.height(spacing.extraSmall))
                 Text(
                     text = pendingHeaderText,
                     modifier = Modifier
@@ -243,7 +245,7 @@ fun BudgetViewScreen(
                                 onPendingHeaderLongClick()
                             }
                         )
-                        .padding(vertical = 4.dp),
+                        .padding(vertical = spacing.small),
                     textAlign = TextAlign.Center,
                     color = if (pendingAmount < 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Bold,
@@ -254,8 +256,8 @@ fun BudgetViewScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(max = if (isShowingAllPending) 1000.dp else if (isTablet) 150.dp else 100.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalItemSpacing = 2.dp
+                    horizontalArrangement = Arrangement.spacedBy(spacing.small),
+                    verticalItemSpacing = spacing.cardVerticalSpacing
                 ) {
                     items(
                         pendingList,
@@ -294,7 +296,8 @@ fun BudgetViewScreen(
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(4.dp))
+                val spacing = LocalDensitySpacing.current
+                Spacer(modifier = Modifier.height(spacing.small))
                 Text(
                     text = scheduledHeaderText,
                     modifier = Modifier
@@ -306,7 +309,7 @@ fun BudgetViewScreen(
                                 onScheduledExpensesLongClick()
                             }
                         )
-                        .padding(vertical = 1.dp),
+                        .padding(vertical = spacing.extraSmall),
                     textAlign = TextAlign.Center,
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleLarge
@@ -317,8 +320,8 @@ fun BudgetViewScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalItemSpacing = 2.dp
+                        horizontalArrangement = Arrangement.spacedBy(spacing.small),
+                        verticalItemSpacing = spacing.cardVerticalSpacing
                     ) {
                         items(
                             budgetList,

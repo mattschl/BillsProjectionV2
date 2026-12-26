@@ -21,8 +21,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 
 @Composable
@@ -35,9 +35,10 @@ fun ResetPasswordContent(
     val emptyError = stringResource(id = R.string.msg_error_password_empty)
     val mismatchError = stringResource(id = R.string.msg_error_passwords_mismatch)
 
+    val spacing = LocalDensitySpacing.current
     Column(
         modifier = Modifier
-            .padding(32.dp)
+            .padding(spacing.section)
             .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -48,7 +49,7 @@ fun ResetPasswordContent(
             fontWeight = FontWeight.Bold
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(spacing.section))
 
         ProjectTextField(
             value = newPassword,
@@ -62,7 +63,7 @@ fun ResetPasswordContent(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(spacing.extraLarge))
 
         ProjectTextField(
             value = confirmPassword,
@@ -81,11 +82,11 @@ fun ResetPasswordContent(
                 text = error ?: "",
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(top = 4.dp)
+                modifier = Modifier.padding(top = spacing.small)
             )
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(spacing.section))
 
         Button(
             onClick = {

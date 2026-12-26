@@ -24,10 +24,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.ALL_ITEMS
 import ms.mattschlenkrich.billsprojectionv2.common.functions.SecurityUtils
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.ui.components.DropdownSelector
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
@@ -53,11 +53,12 @@ fun SettingsScreenWrapper(
 
     var showPasswordDialog by remember { mutableStateOf(false) }
     var showConfirmRemovalDialog by remember { mutableStateOf(false) }
+    val spacing = LocalDensitySpacing.current
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(spacing.extraLarge)
             .verticalScroll(rememberScrollState())
     ) {
         Text(
@@ -69,10 +70,10 @@ fun SettingsScreenWrapper(
         Text(
             text = stringResource(id = R.string.label_theme_mode),
             style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(top = 24.dp)
+            modifier = Modifier.padding(top = spacing.section)
         )
 
-        Column(modifier = Modifier.padding(top = 8.dp)) {
+        Column(modifier = Modifier.padding(top = spacing.medium)) {
             ThemeOption("system", R.string.label_system_default, state.themeMode) {
                 updateThemeMode("system", settingsManager, mainActivity)
                 state.themeMode = "system"
@@ -90,10 +91,10 @@ fun SettingsScreenWrapper(
         Text(
             text = stringResource(id = R.string.label_font_size),
             style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(top = 24.dp)
+            modifier = Modifier.padding(top = spacing.section)
         )
 
-        Column(modifier = Modifier.padding(top = 8.dp)) {
+        Column(modifier = Modifier.padding(top = spacing.medium)) {
             FontSizeOption("small", R.string.label_font_small, state.fontSize) {
                 updateFontSize("small", settingsManager, mainActivity)
                 state.fontSize = "small"
@@ -115,10 +116,10 @@ fun SettingsScreenWrapper(
         Text(
             text = stringResource(id = R.string.label_column_count),
             style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(top = 24.dp)
+            modifier = Modifier.padding(top = spacing.section)
         )
 
-        Column(modifier = Modifier.padding(top = 8.dp)) {
+        Column(modifier = Modifier.padding(top = spacing.medium)) {
             FontSizeOption("very_few", R.string.label_columns_very_few, state.columnPreference) {
                 updateColumnPreference("very_few", settingsManager)
                 state.columnPreference = "very_few"
@@ -144,28 +145,28 @@ fun SettingsScreenWrapper(
         Text(
             text = stringResource(id = R.string.label_list_item_density),
             style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(top = 24.dp)
+            modifier = Modifier.padding(top = spacing.section)
         )
 
-        Column(modifier = Modifier.padding(top = 8.dp)) {
+        Column(modifier = Modifier.padding(top = spacing.medium)) {
             FontSizeOption(
                 "very_tight",
                 R.string.label_density_very_tight,
                 state.listDensityPreference
             ) {
-                updateListDensityPreference("very_tight", settingsManager)
+                updateListDensityPreference("very_tight", settingsManager, mainActivity)
                 state.listDensityPreference = "very_tight"
             }
             FontSizeOption("tight", R.string.label_density_tight, state.listDensityPreference) {
-                updateListDensityPreference("tight", settingsManager)
+                updateListDensityPreference("tight", settingsManager, mainActivity)
                 state.listDensityPreference = "tight"
             }
             FontSizeOption("medium", R.string.label_density_medium, state.listDensityPreference) {
-                updateListDensityPreference("medium", settingsManager)
+                updateListDensityPreference("medium", settingsManager, mainActivity)
                 state.listDensityPreference = "medium"
             }
             FontSizeOption("loose", R.string.label_density_loose, state.listDensityPreference) {
-                updateListDensityPreference("loose", settingsManager)
+                updateListDensityPreference("loose", settingsManager, mainActivity)
                 state.listDensityPreference = "loose"
             }
             FontSizeOption(
@@ -173,7 +174,7 @@ fun SettingsScreenWrapper(
                 R.string.label_density_very_loose,
                 state.listDensityPreference
             ) {
-                updateListDensityPreference("very_loose", settingsManager)
+                updateListDensityPreference("very_loose", settingsManager, mainActivity)
                 state.listDensityPreference = "very_loose"
             }
         }
@@ -181,10 +182,10 @@ fun SettingsScreenWrapper(
         Text(
             text = stringResource(id = R.string.title_general),
             style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(top = 24.dp)
+            modifier = Modifier.padding(top = spacing.section)
         )
 
-        Column(modifier = Modifier.padding(top = 8.dp)) {
+        Column(modifier = Modifier.padding(top = spacing.medium)) {
             DropdownSelector(
                 label = stringResource(R.string.label_default_startup_account),
                 options = assetList,
@@ -211,7 +212,7 @@ fun SettingsScreenWrapper(
                 syncOptionsMap.entries.find { it.value == state.syncWarningDays }?.key
                     ?: if (state.syncWarningDays <= 0) "Never" else "3 Days (Default)"
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(spacing.extraLarge))
 
             DropdownSelector(
                 label = stringResource(R.string.label_sync_reminder_interval),
@@ -239,7 +240,7 @@ fun SettingsScreenWrapper(
                 budgetUpdateOptionsMap.entries.find { it.value == state.budgetUpdateWarningWeeks }?.key
                     ?: if (state.budgetUpdateWarningWeeks <= 0) "Never" else "3 Weeks (Default)"
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(spacing.extraLarge))
 
             DropdownSelector(
                 label = stringResource(R.string.label_budget_update_reminder_interval),
@@ -257,10 +258,10 @@ fun SettingsScreenWrapper(
         Text(
             text = stringResource(id = R.string.title_security),
             style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(top = 24.dp)
+            modifier = Modifier.padding(top = spacing.section)
         )
 
-        Column(modifier = Modifier.padding(top = 8.dp)) {
+        Column(modifier = Modifier.padding(top = spacing.medium)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth(),
@@ -287,14 +288,14 @@ fun SettingsScreenWrapper(
             }
 
             if (state.isPasswordSet) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(spacing.extraLarge))
                 OutlinedButton(
                     onClick = { showPasswordDialog = true },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(stringResource(R.string.title_change_password))
                 }
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(spacing.medium))
                 OutlinedButton(
                     onClick = {
                         showConfirmRemovalDialog = true
@@ -348,10 +349,12 @@ fun SettingsScreenWrapper(
 
 private fun updateListDensityPreference(
     densityPref: String,
-    settingsManager: SettingsManager
+    settingsManager: SettingsManager,
+    mainActivity: MainActivity
 ) {
     val settings = settingsManager.getSettings()
     settingsManager.saveSettings(settings.copy(listDensityPreference = densityPref))
+    mainActivity.recreate()
 }
 
 private fun updateColumnPreference(

@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.AccountChooseItemDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalVisualsFunctions
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
@@ -77,11 +78,12 @@ fun AccountChooseScreen(
             }
         }
     ) { paddingValues ->
+        val spacing = LocalDensitySpacing.current
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(8.dp)
+                .padding(spacing.medium)
         ) {
             ProjectTextField(
                 value = searchQuery,
@@ -92,7 +94,7 @@ fun AccountChooseScreen(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(spacing.medium))
 
             Box(
                 modifier = Modifier.weight(1f)
@@ -101,7 +103,7 @@ fun AccountChooseScreen(
                     Card(
                         modifier = Modifier
                             .align(Alignment.Center)
-                            .padding(32.dp),
+                            .padding(spacing.section),
                         colors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.surfaceVariant,
                             contentColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -110,7 +112,7 @@ fun AccountChooseScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.msg_no_accounts),
-                            modifier = Modifier.padding(32.dp),
+                            modifier = Modifier.padding(spacing.section),
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold
                         )
@@ -119,9 +121,9 @@ fun AccountChooseScreen(
                     LazyVerticalStaggeredGrid(
                         columns = StaggeredGridCells.Fixed(columnCount),
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = 16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalItemSpacing = 4.dp
+                        contentPadding = PaddingValues(bottom = spacing.extraLarge),
+                        horizontalArrangement = Arrangement.spacedBy(spacing.small),
+                        verticalItemSpacing = spacing.cardVerticalSpacing
                     ) {
                         items(accountsWithType) { account ->
                             AccountChooseItem(

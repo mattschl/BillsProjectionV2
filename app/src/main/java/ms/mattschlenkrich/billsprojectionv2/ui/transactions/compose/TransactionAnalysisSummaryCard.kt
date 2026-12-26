@@ -3,9 +3,7 @@ package ms.mattschlenkrich.billsprojectionv2.ui.transactions.compose
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -17,11 +15,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 
 @Composable
@@ -32,6 +30,7 @@ fun TransactionAnalysisSummaryCard(
     sumCredits: Double?,
     maxVal: Double?,
     minVal: Double?,
+    effectiveStartDate: String = "",
     effectiveEndDate: String,
     selectedSum: Double = 0.0,
     showSelectedSum: Boolean = false,
@@ -54,11 +53,16 @@ fun TransactionAnalysisSummaryCard(
             isLandscape = isLandscape
         )
     val useTwoColumns = columnCount > 1
+    val spacing = LocalDensitySpacing.current
 
-    val monthsCount = remember(transactionList, effectiveEndDate) {
+    val actualStartDate = effectiveStartDate.ifBlank {
+        transactionList.lastOrNull()?.transaction?.transDate ?: ""
+    }
+
+    val monthsCount = remember(transactionList, actualStartDate, effectiveEndDate) {
         if (transactionList.isNotEmpty()) {
             val earliestDate =
-                transactionList.lastOrNull()?.transaction?.transDate ?: effectiveEndDate
+                actualStartDate.ifBlank { effectiveEndDate }
             val latestDate =
                 transactionList.firstOrNull()?.transaction?.transDate ?: effectiveEndDate
             (df.getMonthsBetween(earliestDate, latestDate) + 1).coerceAtLeast(1)
@@ -77,30 +81,66 @@ fun TransactionAnalysisSummaryCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(vertical = spacing.cardVerticalSpacing),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Text(
-                text = stringResource(R.string.title_analysis_help),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
+        Column(modifier = Modifier.padding(spacing.large)) {
+            if (useTwoColumns) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "${stringResource(R.string.action_add)} ${transactionList.size}",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Text(
+                        text = if (actualStartDate.isNotBlank()) {
+                            "${stringResource(R.string.label_start_date)} ${
+                                df.getDisplayDate(
+                                    actualStartDate
+                                )
+                            }   ${stringResource(R.string.label_end_date)} ${
+                                df.getDisplayDate(
+                                    effectiveEndDate
+                                )
+                            }"
+                        } else {
+                            "${stringResource(R.string.label_end_date)} ${
+                                df.getDisplayDate(
+                                    effectiveEndDate
+                                )
+                            }"
+                        },
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    if (actualStartDate.isNotBlank()) {
+                        Text(
+                            text = "${stringResource(R.string.label_start_date)} ${
+                                df.getDisplayDate(
+                                    actualStartDate
+                                )
+                            }",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                    Text(
+                        text = "${stringResource(R.string.label_end_date)} ${
+                            df.getDisplayDate(
+                                effectiveEndDate
+                            )
+                        }",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
                 Text(
                     text = "${stringResource(R.string.action_add)} ${transactionList.size}",
-                    style = MaterialTheme.typography.bodySmall
-                )
-                Text(
-                    text = "${stringResource(R.string.label_end_date)} ${
-                        df.getDisplayDate(
-                            effectiveEndDate
-                        )
-                    }",
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -170,7 +210,7 @@ fun TransactionAnalysisSummaryCard(
                 } else {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                        verticalArrangement = Arrangement.spacedBy(spacing.extraSmall)
                     ) {
                         if (sumToAccount != null) {
                             Text(
@@ -258,7 +298,7 @@ fun TransactionAnalysisSummaryCard(
             }
 
             if (showSelectedSum) {
-                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                HorizontalDivider(modifier = Modifier.padding(vertical = spacing.small))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.Center

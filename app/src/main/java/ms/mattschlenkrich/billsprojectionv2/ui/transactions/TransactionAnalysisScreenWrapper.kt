@@ -54,6 +54,8 @@ fun TransactionAnalysisScreenWrapper(
     val state = rememberTransactionEditState(nf, df)
 
     var timeRange by remember { mutableStateOf(TimeRange.LAST_YEAR) }
+    var monthsBack by remember { mutableStateOf("6") }
+    var yearsBack by remember { mutableStateOf("1") }
     var isSearchEnabled by remember { mutableStateOf(value = false) }
     var searchQueryInput by remember { mutableStateOf("") }
     var searchQueryActual by remember { mutableStateOf("") }
@@ -61,7 +63,15 @@ fun TransactionAnalysisScreenWrapper(
     var endDate by remember { mutableStateOf(df.getCurrentDateAsString()) }
     var selectedItems by remember { mutableStateOf(emptySet<Long>()) }
 
-    LaunchedEffect(timeRange, isSearchEnabled, searchQueryActual, startDate, endDate) {
+    LaunchedEffect(
+        timeRange,
+        monthsBack,
+        yearsBack,
+        isSearchEnabled,
+        searchQueryActual,
+        startDate,
+        endDate
+    ) {
         selectedItems = emptySet()
     }
 
@@ -75,9 +85,12 @@ fun TransactionAnalysisScreenWrapper(
         else -> AnalysisMode.NONE
     }
 
+    val monthsBackCount = monthsBack.toIntOrNull()?.coerceAtLeast(1) ?: 1
+    val yearsBackCount = yearsBack.toIntOrNull()?.coerceAtLeast(1) ?: 1
+
     val effectiveStartDate = when (timeRange) {
-        TimeRange.LAST_MONTH -> df.getFirstOfPreviousMonth(df.getCurrentDateAsString())
-        TimeRange.LAST_YEAR -> df.getOneYearAgo(df.getCurrentDateAsString())
+        TimeRange.LAST_MONTH -> df.getFirstOfMonthsAgo(df.getCurrentDateAsString(), monthsBackCount)
+        TimeRange.LAST_YEAR -> df.getYearsAgo(df.getCurrentDateAsString(), yearsBackCount)
         TimeRange.DATE_RANGE -> startDate
         else -> ""
     }
@@ -204,6 +217,10 @@ fun TransactionAnalysisScreenWrapper(
     TransactionAnalysisScreen(
         timeRange = timeRange,
         onTimeRangeChange = { timeRange = it },
+        monthsBack = monthsBack,
+        onMonthsBackChange = { monthsBack = it },
+        yearsBack = yearsBack,
+        onYearsBackChange = { yearsBack = it },
         isSearchEnabled = isSearchEnabled,
         onSearchToggle = { isSearchEnabled = it },
         searchQueryInput = searchQueryInput,
@@ -226,6 +243,7 @@ fun TransactionAnalysisScreenWrapper(
         sumCredits = sumCredits,
         maxVal = maxVal,
         minVal = minVal,
+        effectiveStartDate = effectiveStartDate,
         effectiveEndDate = effectiveEndDate.ifBlank { df.getCurrentDateAsString() },
         onTransactionLongClick = { transactionDetailed ->
             transactionDetailed.transaction?.transId?.let { id ->

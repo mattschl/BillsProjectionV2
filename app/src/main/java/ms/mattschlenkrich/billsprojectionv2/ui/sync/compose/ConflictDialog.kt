@@ -19,8 +19,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.sync.ConflictChoice
 import ms.mattschlenkrich.billsprojectionv2.ui.sync.ConflictInfo
 
@@ -35,6 +35,7 @@ fun ConflictDialog(
         onDismissRequest = { /* Not dismissible */ },
         title = { Text("Sync Conflict") },
         text = {
+            val spacing = LocalDensitySpacing.current
             Column {
                 Text(
                     stringResource(
@@ -47,12 +48,12 @@ fun ConflictDialog(
                         info.driveTime
                     )
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(spacing.extraLarge))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .clickable { applyToAll = !applyToAll }
-                        .padding(vertical = 4.dp)
+                        .padding(vertical = spacing.small)
                 ) {
                     Checkbox(
                         checked = applyToAll,
@@ -61,7 +62,7 @@ fun ConflictDialog(
                     Text(
                         text = stringResource(R.string.action_apply_to_all_conflicts),
                         style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(start = 8.dp)
+                        modifier = Modifier.padding(start = spacing.medium)
                     )
                 }
             }

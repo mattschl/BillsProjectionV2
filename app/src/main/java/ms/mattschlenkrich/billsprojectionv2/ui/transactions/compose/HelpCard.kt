@@ -18,13 +18,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.AnalysisMode
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 
 @Composable
 fun HelpCard(mode: AnalysisMode) {
+    val spacing = LocalDensitySpacing.current
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
+            .padding(spacing.medium),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = RoundedCornerShape(10.dp),
         colors = CardDefaults.cardColors(
@@ -34,7 +36,7 @@ fun HelpCard(mode: AnalysisMode) {
     ) {
         Column(
             modifier = Modifier
-                .padding(16.dp)
+                .padding(spacing.extraLarge)
         ) {
             Text(
                 text = if (mode == AnalysisMode.NONE)
@@ -49,14 +51,14 @@ fun HelpCard(mode: AnalysisMode) {
             )
 
             if (mode == AnalysisMode.NONE) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(spacing.extraLarge))
                 Text(
                     text = stringResource(R.string.instructions_transactions_analysis_view),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Start
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(spacing.medium))
                 Text(
                     text = stringResource(R.string.msg_nothing_to_view),
                     style = MaterialTheme.typography.bodySmall,

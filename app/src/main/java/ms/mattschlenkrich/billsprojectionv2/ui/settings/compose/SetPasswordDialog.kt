@@ -18,8 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 
 @Composable
@@ -37,6 +37,7 @@ fun SetPasswordDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.action_set_password)) },
         text = {
+            val spacing = LocalDensitySpacing.current
             Column {
                 ProjectTextField(
                     value = password,
@@ -49,7 +50,7 @@ fun SetPasswordDialog(
                     visualTransformation = @Suppress("DEPRECATION") PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(spacing.medium))
                 ProjectTextField(
                     value = confirmPassword,
                     onValueChange = {
@@ -66,7 +67,7 @@ fun SetPasswordDialog(
                         text = error!!,
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(top = 4.dp)
+                        modifier = Modifier.padding(top = spacing.small)
                     )
                 }
             }

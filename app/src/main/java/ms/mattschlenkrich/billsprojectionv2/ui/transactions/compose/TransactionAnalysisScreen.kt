@@ -18,11 +18,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.common.AnalysisMode
 import ms.mattschlenkrich.billsprojectionv2.common.TimeRange
 import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.TransactionHistoryItemDefaults
 import ms.mattschlenkrich.billsprojectionv2.common.settings.ColumnSettingsHelper
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
@@ -34,6 +34,10 @@ fun TransactionAnalysisScreen(
     // Filter State
     timeRange: TimeRange,
     onTimeRangeChange: (TimeRange) -> Unit,
+    monthsBack: String = "1",
+    onMonthsBackChange: (String) -> Unit = {},
+    yearsBack: String = "1",
+    onYearsBackChange: (String) -> Unit = {},
     isSearchEnabled: Boolean,
     onSearchToggle: (Boolean) -> Unit,
     searchQueryInput: String,
@@ -56,6 +60,7 @@ fun TransactionAnalysisScreen(
     sumCredits: Double?,
     maxVal: Double?,
     minVal: Double?,
+    effectiveStartDate: String = "",
     effectiveEndDate: String,
 
     // Actions
@@ -80,6 +85,7 @@ fun TransactionAnalysisScreen(
         isLandscape = isLandscape
     )
     val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
+    val spacing = LocalDensitySpacing.current
 
     if (sheetOptions.isNotEmpty()) {
         ActionBottomSheet(
@@ -97,7 +103,7 @@ fun TransactionAnalysisScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(8.dp)
+                .padding(spacing.medium)
         ) {
             item {
                 CriteriaCard(
@@ -110,6 +116,10 @@ fun TransactionAnalysisScreen(
                     onSearchGo = onSearchGo,
                     timeRange = timeRange,
                     onTimeRangeChange = onTimeRangeChange,
+                    monthsBack = monthsBack,
+                    onMonthsBackChange = onMonthsBackChange,
+                    yearsBack = yearsBack,
+                    onYearsBackChange = onYearsBackChange,
                     startDate = startDate,
                     onStartDateChange = onStartDateChange,
                     endDate = endDate,
@@ -128,6 +138,7 @@ fun TransactionAnalysisScreen(
                     sumCredits = sumCredits,
                     maxVal = maxVal,
                     minVal = minVal,
+                    effectiveStartDate = effectiveStartDate,
                     effectiveEndDate = effectiveEndDate,
                     selectedSum = selectedSum,
                     showSelectedSum = selectedItems.isNotEmpty()
@@ -154,7 +165,7 @@ fun TransactionAnalysisScreen(
                 ) { chunk ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing.small)
                     ) {
                         for (i in 0 until columnCount) {
                             if (i < chunk.size) {

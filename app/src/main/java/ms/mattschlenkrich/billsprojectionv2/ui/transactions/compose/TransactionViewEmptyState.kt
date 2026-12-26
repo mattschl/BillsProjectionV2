@@ -15,20 +15,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 
 @Composable
 fun TransactionViewEmptyState() {
+    val spacing = LocalDensitySpacing.current
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(32.dp),
+            .padding(spacing.section),
         contentAlignment = Alignment.Center
     ) {
         Card {
             Column(
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(spacing.extraLarge),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
@@ -37,7 +38,7 @@ fun TransactionViewEmptyState() {
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(spacing.medium))
                 Text(
                     text = stringResource(R.string.instructions_transaction_view),
                     style = MaterialTheme.typography.bodyMedium,

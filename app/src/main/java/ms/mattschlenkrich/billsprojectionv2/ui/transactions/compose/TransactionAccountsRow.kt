@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 
 @Composable
@@ -30,10 +30,11 @@ fun TransactionAccountsRow(
     fromAccountLabel: String = stringResource(R.string.label_from_account_name),
     toAccountLabel: String = stringResource(R.string.label_to_account_name),
 ) {
+    val spacing = LocalDensitySpacing.current
     if (useTwoColumns) {
         Row(
             modifier = modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing.medium)
         ) {
             TransactionAccountField(
                 label = fromAccountLabel,
@@ -59,7 +60,7 @@ fun TransactionAccountsRow(
     } else {
         Column(
             modifier = modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing.large)
         ) {
             TransactionAccountField(
                 label = fromAccountLabel,

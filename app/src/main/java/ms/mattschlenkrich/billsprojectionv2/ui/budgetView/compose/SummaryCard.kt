@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.ALL_ITEMS
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
 import ms.mattschlenkrich.billsprojectionv2.ui.budgetView.BudgetViewCalculations
 import ms.mattschlenkrich.billsprojectionv2.ui.components.DropdownSelector
@@ -74,16 +75,17 @@ fun SummaryCard(
                     BudgetViewCalculations.calculateNetWorth(allAccounts)
                 }
 
+                val spacing = LocalDensitySpacing.current
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 4.dp, vertical = 2.dp),
+                        .padding(horizontal = spacing.small, vertical = spacing.extraSmall),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(
                         modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                        verticalArrangement = Arrangement.spacedBy(spacing.extraSmall)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),

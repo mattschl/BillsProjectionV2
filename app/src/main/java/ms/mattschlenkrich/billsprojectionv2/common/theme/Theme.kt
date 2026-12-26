@@ -14,6 +14,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import ms.mattschlenkrich.billsprojectionv2.common.settings.ListItemDensityHelper
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 
 private val DarkColorScheme = darkColorScheme(
@@ -125,7 +127,14 @@ fun BillsProjectionTheme(
         fontScale = currentDensity.fontScale
     )
 
-    CompositionLocalProvider(LocalDensity provides scaledDensity) {
+    val densitySpacing = remember(settings?.listDensityPreference) {
+        ListItemDensityHelper.getSpacing(settings?.listDensityPreference)
+    }
+
+    CompositionLocalProvider(
+        LocalDensity provides scaledDensity,
+        LocalDensitySpacing provides densitySpacing,
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = getTypography(1.0f),

@@ -44,6 +44,7 @@ import ms.mattschlenkrich.billsprojectionv2.common.ANSWER_OK
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_BUDGET_RULE_UPDATE
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
+import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItem
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItemDetailed
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
@@ -362,8 +363,9 @@ fun BudgetRuleUpdateScreenWrapper(
         onGotoCalculator = { gotoCalculator() },
         suggestedAmount = suggestedAmountState,
         floatingActionButton = {
+            val spacing = LocalDensitySpacing.current
             Column(
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(spacing.extraLarge)
             ) {
                 FloatingActionButton(
                     onClick = { chooseAddOptionsOrUpdateBudgetRuleToContinue() },
