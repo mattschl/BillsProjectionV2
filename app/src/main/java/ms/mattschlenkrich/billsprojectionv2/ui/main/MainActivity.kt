@@ -44,6 +44,7 @@ import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.ViewModelHelper
 import ms.mattschlenkrich.billsprojectionv2.ui.auth.LoginScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 import ms.mattschlenkrich.billsprojectionv2.ui.sync.SyncActivity
+import ms.mattschlenkrich.billsprojectionv2.ui.sync.SyncService
 import java.time.LocalDate
 
 private const val TAG = "MainActivity"
@@ -87,6 +88,8 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setTheme(R.style.Theme_BillsProjectionV2)
         super.onCreate(savedInstanceState)
+
+        handleNotificationIntent(intent)
 
         setupViewModels()
 
@@ -253,11 +256,17 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         Log.d(TAG, "onResume called")
-        if (ms.mattschlenkrich.billsprojectionv2.ui.sync.SyncStateHolder.isSyncing.value) {
-            val intent = Intent(this, SyncActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            }
-            startActivity(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleNotificationIntent(intent)
+    }
+
+    private fun handleNotificationIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(SyncService.EXTRA_CANCEL_NOTIFICATIONS, false) == true) {
+            SyncService.cancelNotifications(this)
         }
     }
 }

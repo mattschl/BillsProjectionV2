@@ -21,6 +21,7 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.functions.DateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.NumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
+import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 
 private const val TAG = "SyncService"
 private const val CHANNEL_ID = "sync_channel"
@@ -125,7 +126,7 @@ class SyncService : Service() {
                 SyncStateHolder.setDocContent(result.second)
                 if (result.first == "Success") {
                     SyncStateHolder.emitResult(SyncResult.Success("Sync completed successfully!"))
-                    showCompletionNotification("Sync Completed", "Your data has been synchronized.")
+                    showCompletionNotification("Sync Complete", "Your data has been synchronized.")
                 } else {
                     SyncStateHolder.emitResult(SyncResult.Error(result.second))
                     showCompletionNotification("Sync Warning", result.second)
@@ -178,7 +179,7 @@ class SyncService : Service() {
                 SyncStateHolder.setDocContent(result)
                 SyncStateHolder.emitResult(SyncResult.Success(result))
                 showCompletionNotification(
-                    "Upload Completed",
+                    "Upload Complete",
                     "Database backup uploaded successfully."
                 )
             } catch (e: Exception) {
@@ -228,7 +229,7 @@ class SyncService : Service() {
                 val result = manager.restoreSpecific(fileName)
                 SyncStateHolder.setDocContent(result)
                 SyncStateHolder.emitResult(SyncResult.Success(result))
-                showCompletionNotification("Restore Completed", "Data successfully restored.")
+                showCompletionNotification("Restore Complete", "Data successfully restored.")
             } catch (e: Exception) {
                 Log.e(TAG, "Restore failed in service", e)
                 val errMsg = e.message ?: "Restore failed"
@@ -256,15 +257,18 @@ class SyncService : Service() {
     }
 
     private fun buildNotification(text: String): Notification {
+        val intent = Intent(this, SyncActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
         val pendingIntent = PendingIntent.getActivity(
             this,
             0,
-            Intent(this, SyncActivity::class.java),
+            intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Bills Projection Sync")
+            .setContentTitle("Syncing Data...")
             .setContentText(text)
             .setSmallIcon(R.mipmap.ic_bills_projection_round)
             .setOngoing(true)
@@ -275,10 +279,14 @@ class SyncService : Service() {
     }
 
     private fun showCompletionNotification(title: String, text: String) {
+        val intent = Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra(EXTRA_CANCEL_NOTIFICATIONS, true)
+        }
         val pendingIntent = PendingIntent.getActivity(
             this,
-            0,
-            Intent(this, SyncActivity::class.java),
+            1,
+            intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
@@ -308,6 +316,13 @@ class SyncService : Service() {
         const val ACTION_UPLOAD = "ms.mattschlenkrich.billsprojectionv2.ACTION_UPLOAD"
         const val ACTION_RESTORE = "ms.mattschlenkrich.billsprojectionv2.ACTION_RESTORE"
         const val EXTRA_FILE_NAME = "extra_file_name"
+        const val EXTRA_CANCEL_NOTIFICATIONS = "extra_cancel_notifications"
+
+        fun cancelNotifications(context: Context) {
+            val nm = context.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+            nm.cancel(NOTIFICATION_ID)
+            nm.cancel(NOTIFICATION_ID + 1)
+        }
 
         fun startSync(context: Context) {
             val intent = Intent(context, SyncService::class.java).apply {
