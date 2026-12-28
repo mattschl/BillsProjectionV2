@@ -33,6 +33,30 @@ import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.LabeledCheckbox
 
+/**
+ * Composable screen that renders a form for creating or editing an account type.
+ *
+ * Displays input fields for account type attributes—including the account type name and options
+ * for keeping totals, asset designation, balance owing calculations, budget display, and pending
+ * transactions. Automatically adapts between single-column and multi-column layouts based on screen
+ * orientation and display settings, and includes a Floating Action Button for saving changes.
+ *
+ * @param name The current text value for the account type name.
+ * @param onNameChange Callback triggered when the account type name is edited.
+ * @param keepTotals State indicating whether running totals are maintained for this account type.
+ * @param onKeepTotalsChange Callback triggered when the keep totals option is toggled.
+ * @param isAsset State indicating whether this account type is classified as an asset.
+ * @param onIsAssetChange Callback triggered when the asset classification option is toggled.
+ * @param keepOwing State indicating whether balance owing calculations apply to this account type.
+ * @param onKeepOwingChange Callback triggered when the balance owing option is toggled.
+ * @param displayAsAsset State indicating whether this account type is displayed as an asset in budget calculations.
+ * @param onDisplayAsAssetChange Callback triggered when the budget display option is toggled.
+ * @param allowPending State indicating whether pending or postponed transactions are allowed for this account type.
+ * @param onAllowPendingChange Callback triggered when the allow pending option is toggled.
+ * @param onSaveClick Callback triggered when the save Floating Action Button is clicked.
+ * @param fabContentDescription Accessibility content description for the save Floating Action Button.
+ * @param contentSize The [ContentSize] mode used to determine multi-column form layout behavior. Defaults to [ContentSize.FORM].
+ */
 @Composable
 fun AccountTypeFormScreen(
     name: String,

@@ -21,6 +21,16 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.common.functions.VisualsFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
 
+/**
+ * Composable that displays an individual account item card within a grid or list.
+ *
+ * Configures item styling dynamically based on the account's deleted state and asset budget visibility,
+ * applies layout padding according to the user's list density preference, and includes a visual color indicator box.
+ *
+ * @param accountWithType The [AccountWithType] instance containing account data and associated type information.
+ * @param onClick Callback triggered when the account card item is selected.
+ * @param vf Instance of [VisualsFunctions] used for UI visual utilities, such as color generation.
+ */
 @Composable
 fun AccountChooseItem(
     accountWithType: AccountWithType,

@@ -29,6 +29,19 @@ import ms.mattschlenkrich.billsprojectionv2.common.columnsdefaults.AccountTypeIt
 import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountType
 
+/**
+ * Composable screen that displays a list of account types in a staggered grid.
+ *
+ * Dynamically calculates the number of grid columns based on device orientation and user column preferences.
+ * Displays an empty state card when no account types are present, and provides a Floating Action Button to add a new account type.
+ * Each item is rendered using [AccountTypeItem] with support for click, long-click, and custom info text retrieval.
+ *
+ * @param accountTypes The list of [AccountType] entries to display in the grid.
+ * @param onAddClick Callback triggered when the add Floating Action Button is clicked.
+ * @param onAccountTypeClick Callback triggered when an [AccountType] item is clicked.
+ * @param onAccountTypeLongClick Callback triggered when an [AccountType] item is long-pressed.
+ * @param getAccountTypeInfo Function providing formatted descriptive info text for a specific [AccountType].
+ */
 @Composable
 fun AccountTypeListScreen(
     accountTypes: List<AccountType>,

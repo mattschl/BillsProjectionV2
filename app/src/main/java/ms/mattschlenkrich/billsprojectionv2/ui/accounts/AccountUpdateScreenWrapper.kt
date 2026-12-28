@@ -27,6 +27,8 @@ import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.Transactions
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountUpdateViewModel
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.accounts.compose.AccountEditScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ManagedActionBottomSheet
@@ -36,6 +38,17 @@ import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
 private const val TAG = SCREEN_ACCOUNT_UPDATE
 
+/**
+ * Stateful composable wrapper screen for editing an existing [Account] and managing its transaction history.
+ *
+ * Connects [AccountEditScreen] with [MainActivity]'s ViewModels ([AccountViewModel], [AccountUpdateViewModel], etc.).
+ * Manages state initialization, live balance updates, account type picker and calculator navigation transfers, input
+ * validation via [AccountActionHelper], rename confirmation dialogs, and database updates. Also provides an interactive
+ * action bottom sheet ([ManagedActionBottomSheet]) for transaction history items to edit, complete, view rules, or delete transactions.
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels, coroutine scopes, and context/resource helpers.
+ * @param navController The [NavHostController] handling screen navigation and backstack routing.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountUpdateScreenWrapper(

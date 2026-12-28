@@ -49,22 +49,53 @@ import java.time.LocalDate
 
 private const val TAG = "MainActivity"
 
+/**
+ * Main entry point activity for Bills Projection V2.
+ *
+ * Manages core application lifecycle, ViewModel instantiation, password authentication,
+ * edge-to-edge layout, top menu bar proxying, budget prediction updates, and main UI host setup.
+ */
 class MainActivity : AppCompatActivity() {
 
+    /** ViewModel managing main UI actions and shared state. */
     lateinit var mainViewModel: MainViewModel
+
+    /** ViewModel handling account data operations. */
     lateinit var accountViewModel: AccountViewModel
+
+    /** ViewModel managing budget rules and recurring item logic. */
     lateinit var budgetRuleViewModel: BudgetRuleViewModel
+
+    /** ViewModel handling transaction records and history operations. */
     lateinit var transactionViewModel: TransactionViewModel
+
+    /** ViewModel managing individual budget items and projections. */
     lateinit var budgetItemViewModel: BudgetItemViewModel
+
+    /** ViewModel handling account balance recalculations and updates. */
     lateinit var accountUpdateViewModel: AccountUpdateViewModel
 
+    /** Reactive state holder for the top app bar state. */
     val topMenuBarState = mutableStateOf(TopBarState())
 
+    /**
+     * Interface proxy allowing screens/composables to update the top app bar properties dynamically.
+     */
     interface MenuHostProxy {
+        /** Gets or sets the current title displayed in the top bar. */
         var title: String
+
+        /**
+         * Sets the top bar title using a string resource identifier.
+         *
+         * @param titleResId String resource ID for the title.
+         */
         fun setTitle(titleResId: Int)
     }
 
+    /**
+     * Concrete implementation of [MenuHostProxy] that updates [topMenuBarState].
+     */
     inner class TopMenuBarProxy : MenuHostProxy {
         override var title: String
             get() = topMenuBarState.value.title
@@ -77,11 +108,20 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /** Lazily initialized top menu bar proxy instance. */
     val topMenuBar: MenuHostProxy by lazy { TopMenuBarProxy() }
 
+    /**
+     * Data class holding UI state for the top app bar.
+     *
+     * @property title Current title string displayed in the top bar.
+     */
     data class TopBarState(val title: String = "")
 
+    /** State indicating whether a budget update task is currently in progress. */
     var isUpdating = mutableStateOf(value = false)
+
+    /** State indicating whether the user has successfully authenticated. */
     private var isAuthenticated = mutableStateOf(value = false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -151,6 +191,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Initializes all ViewModels required by the application.
+     *
+     * @param clearExisting If `true`, resets the database instance prior to setting up ViewModels.
+     */
     fun setupViewModels(clearExisting: Boolean = false) {
         if (clearExisting) {
             BillsDatabase.resetInstance()
@@ -165,6 +210,12 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    /**
+     * Processes menu item selections and performs the corresponding navigation or action.
+     *
+     * @param actionId Resource ID of the selected menu action (e.g. `R.id.action_update_predictions`).
+     * @param navController Navigation controller used for navigating between screens.
+     */
     fun handleMenuAction(actionId: Int, navController: NavHostController) {
         when (actionId) {
             R.id.action_update_predictions -> updateBudget()
@@ -181,6 +232,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Displays a confirmation dialog before deleting future budget predictions.
+     */
     private fun chooseDeleteFuturePredictions() {
         AlertDialog.Builder(this).apply {
             setTitle(getString(R.string.title_warning_confirm_delete))
@@ -195,6 +249,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Prompts the user with a date picker dialog to select a projection end date and initiates
+     * the budget predictions update calculation.
+     */
     fun updateBudget() {
         val defaultDate = LocalDate.now().plusMonths(3)
         val picker = DatePickerDialog(
@@ -211,6 +269,11 @@ class MainActivity : AppCompatActivity() {
         picker.show()
     }
 
+    /**
+     * Performs budget predictions calculation asynchronously in the IO scope up to [stopDate].
+     *
+     * @param stopDate ISO date string (YYYY-MM-DD) indicating the end date for predictions.
+     */
     private fun performBudgetUpdate(stopDate: String) {
         isUpdating.value = true
         val updateBudgetPredictions = UpdateBudgetPredictions(this)
@@ -221,6 +284,12 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Displays an alert dialog showing update results and prompts the user to perform a Google Drive
+     * sync if a Drive account is configured.
+     *
+     * @param msg Result message to display in the dialog.
+     */
     private fun doTheUpdate(msg: String) {
         runOnUiThread {
             val settings = SettingsManager(this).getSettings()
@@ -245,6 +314,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Removes future budget predictions from the database asynchronously.
+     */
     private fun deleteFuturePredictions() {
         val updateBudgetPredictions =
             UpdateBudgetPredictions(this)
@@ -264,6 +336,11 @@ class MainActivity : AppCompatActivity() {
         handleNotificationIntent(intent)
     }
 
+    /**
+     * Processes intent extras to cancel any pending notifications managed by [SyncService].
+     *
+     * @param intent Intent passed to the activity.
+     */
     private fun handleNotificationIntent(intent: Intent?) {
         if (intent?.getBooleanExtra(SyncService.EXTRA_CANCEL_NOTIFICATIONS, false) == true) {
             SyncService.cancelNotifications(this)

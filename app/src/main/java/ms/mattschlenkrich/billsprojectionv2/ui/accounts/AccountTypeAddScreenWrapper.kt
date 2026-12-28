@@ -12,9 +12,21 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.functions.DateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.NumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountType
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.accounts.compose.AccountTypeFormScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 
+/**
+ * Stateful composable wrapper screen for creating and adding a new [AccountType].
+ *
+ * Manages reactive state for account type attributes (name, keep totals, asset classification, balance owing tracking,
+ * budget display, and pending transactions), presents the form via [AccountTypeFormScreen], and performs validation
+ * (checking for blank names and duplicate account type names) before persisting the new [AccountType] to the database
+ * using [AccountViewModel].
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels and localized resources.
+ * @param navController The [NavHostController] handling backstack navigation after saving.
+ */
 @Composable
 fun AccountTypeAddScreenWrapper(
     mainActivity: MainActivity,

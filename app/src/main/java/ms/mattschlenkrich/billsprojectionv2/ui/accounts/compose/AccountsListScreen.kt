@@ -44,6 +44,24 @@ import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 
+/**
+ * Composable screen that displays a searchable, multi-column list of accounts.
+ *
+ * Includes a search text field for filtering, dynamic staggered grid layout based on screen orientation
+ * and user preferences, an empty state card when no matching accounts exist, a Floating Action Button
+ * to add a new account, and an optional modal action bottom sheet.
+ *
+ * @param searchQuery Current search string entered to filter accounts.
+ * @param onSearchQueryChange Callback triggered when the search query text changes.
+ * @param accountsWithType List of [AccountWithType] items to display in the grid.
+ * @param onAddAccountClick Callback triggered when the Floating Action Button to add an account is clicked.
+ * @param onAccountClick Callback triggered when an account item card is clicked.
+ * @param getAccountInfoText Lambda providing formatted summary or detail text for each account item.
+ * @param showType Controls whether account type labels are displayed on item cards (defaults to `true`).
+ * @param sheetTitle Title text displayed in the action bottom sheet.
+ * @param sheetOptions List of [ActionOption] items to present in the action bottom sheet.
+ * @param onSheetDismiss Callback triggered when the action bottom sheet is dismissed.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountsListScreen(
@@ -56,7 +74,7 @@ fun AccountsListScreen(
     showType: Boolean = true,
     sheetTitle: String = "",
     sheetOptions: List<ActionOption> = emptyList(),
-    onSheetDismiss: () -> Unit = {}
+    onSheetDismiss: () -> Unit = {},
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current

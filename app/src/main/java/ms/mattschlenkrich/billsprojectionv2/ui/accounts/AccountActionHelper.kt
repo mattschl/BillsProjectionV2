@@ -6,8 +6,20 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.ANSWER_OK
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
 
+/**
+ * Helper object providing validation logic and UI dialog utility functions for account operations.
+ */
 object AccountActionHelper {
 
+    /**
+     * Validates account creation or edit fields against naming rules and mandatory properties.
+     *
+     * @param context The [Context] used to resolve localized string resources.
+     * @param name The proposed account name string.
+     * @param accountNames List of existing account names to check for duplicates.
+     * @param currentAwt The current [AccountWithType] being edited, or `null` if creating a new account.
+     * @return [ANSWER_OK] if all validation checks pass, or a localized error message string explaining the validation failure.
+     */
     fun validateAccountUpdate(
         context: Context,
         name: String,
@@ -28,6 +40,12 @@ object AccountActionHelper {
         return ANSWER_OK
     }
 
+    /**
+     * Displays an [AlertDialog] confirming whether the user wants to rename an account.
+     *
+     * @param context The [Context] used to construct and show the dialog.
+     * @param onConfirm Callback executed when the user confirms the rename action.
+     */
     fun showRenameAccountDialog(
         context: Context,
         onConfirm: () -> Unit

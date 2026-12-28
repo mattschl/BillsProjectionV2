@@ -12,9 +12,22 @@ import androidx.navigation.NavHostController
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.ANSWER_OK
 import ms.mattschlenkrich.billsprojectionv2.common.functions.DateFunctions
+import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountType
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.accounts.compose.AccountTypeFormScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 
+/**
+ * Stateful composable wrapper screen for editing and updating an existing [AccountType].
+ *
+ * Retrieves the target [AccountType] from [MainActivity]'s ViewModels, initializes reactive form state,
+ * and presents the edit form using [AccountTypeFormScreen]. On save, performs validation (checking for blank
+ * names and duplicate names), prompts with an [AlertDialog] if renaming the account type to warn about side effects,
+ * and persists the updated model using [AccountViewModel].
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels, resources, and dialog contexts.
+ * @param navController The [NavHostController] handling backstack navigation after updating.
+ */
 @Composable
 fun AccountTypeUpdateScreenWrapper(
     mainActivity: MainActivity,

@@ -43,6 +43,45 @@ import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectBalanceField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 import ms.mattschlenkrich.billsprojectionv2.ui.transactions.compose.TransactionHistoryItem
 
+/**
+ * Composable screen for editing an existing account or creating a new account.
+ *
+ * Renders a form with input fields for account details (name, handle/number, account type, balance,
+ * owing, budgeted, and credit limit), an optional action bottom sheet for selection options,
+ * dynamic multi-column adaptation based on orientation and column preferences, a Floating Action
+ * Button for saving changes, and a list of transaction history items associated with the account
+ * when editing an existing account ([accountId] != 0L).
+ *
+ * @param name Current account name entered in the form.
+ * @param onNameChange Callback triggered when the account name text changes.
+ * @param handle Current handle or account number entered in the form.
+ * @param onHandleChange Callback triggered when the handle text changes.
+ * @param accountType Selected [AccountType] object, or `null` if none is selected.
+ * @param onAccountTypeClick Callback triggered when the account type selection field is clicked.
+ * @param accountTypeDetails Descriptive text or details for the selected account type.
+ * @param balance Current balance amount as a string.
+ * @param onBalanceChange Callback triggered when the balance text changes.
+ * @param onBalanceIconClick Callback triggered when the balance field action icon is clicked.
+ * @param owing Current owing amount as a string.
+ * @param onOwingChange Callback triggered when the owing text changes.
+ * @param onOwingIconClick Callback triggered when the owing field action icon is clicked.
+ * @param budgeted Current budgeted amount as a string.
+ * @param onBudgetedChange Callback triggered when the budgeted text changes.
+ * @param onBudgetedIconClick Callback triggered when the budgeted field action icon is clicked.
+ * @param limit Credit or account limit as a string.
+ * @param onLimitChange Callback triggered when the credit limit text changes.
+ * @param accountId Unique identifier of the account being edited (0L for new accounts).
+ * @param history List of [TransactionDetailed] history items belonging to this account.
+ * @param onHistoryItemClick Callback triggered when a transaction history item is clicked.
+ * @param onSaveClick Callback triggered when the save FAB is clicked, or `null` to hide the FAB.
+ * @param sheetTitle Title text displayed in the action bottom sheet dialog.
+ * @param sheetOptions List of [ActionOption] items available in the bottom sheet dialog.
+ * @param onSheetDismiss Callback triggered when the bottom sheet dialog is dismissed.
+ * @param formContentSize [ContentSize] configuration for layout column calculation of form fields.
+ * @param historyContentSize [ContentSize] configuration for layout column calculation of transaction history items.
+ * @param widthFactor Numerical width factor calculated from [formContentSize].
+ * @param historyWidthFactor Numerical width factor calculated from [historyContentSize].
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountEditScreen(

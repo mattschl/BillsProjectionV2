@@ -22,6 +22,18 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.common.functions.VisualsFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountType
 
+/**
+ * Composable list item component that displays summary details for a single [AccountType].
+ *
+ * Renders an elevated card containing the account type's name, a decorative color box indicator,
+ * and optional descriptive info text. Adjusts card spacing and vertical padding based on user density preferences,
+ * and highlights deleted account types using error container theme colors. Supports both click and long-click gestures.
+ *
+ * @param accountType The [AccountType] model containing name, deletion status, and other properties.
+ * @param onClick Callback triggered when the item card is tapped.
+ * @param onLongClick Callback triggered when the item card is long-pressed.
+ * @param infoText Additional summary or state information string to display beneath the account type title.
+ */
 @Composable
 fun AccountTypeItem(
     accountType: AccountType,

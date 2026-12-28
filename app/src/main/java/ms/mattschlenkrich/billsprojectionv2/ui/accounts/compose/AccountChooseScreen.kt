@@ -38,6 +38,20 @@ import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithTy
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 
+/**
+ * Composable screen that displays a searchable grid of accounts.
+ *
+ * Provides a search text field to filter accounts, a staggered vertical grid layout
+ * calculated dynamically based on screen orientation and user display preferences,
+ * an empty state card when no matching accounts are found, and a floating action button
+ * to create a new account.
+ *
+ * @param searchQuery The current search string used to filter the accounts list.
+ * @param onSearchQueryChange Callback triggered when the search query text changes.
+ * @param accountsWithType List of [AccountWithType] items to be displayed in the grid.
+ * @param onAccountClick Callback triggered when an account card item is clicked.
+ * @param onAddAccountClick Callback triggered when the floating action button to add a new account is clicked.
+ */
 @Composable
 fun AccountChooseScreen(
     searchQuery: String,

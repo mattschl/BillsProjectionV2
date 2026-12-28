@@ -19,13 +19,26 @@ import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_TRANSACTION_ANALYSIS
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_TRANSACTION_PERFORM
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_TRANSACTION_SPLIT
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_TRANSACTION_UPDATE
+import ms.mattschlenkrich.billsprojectionv2.common.viewmodel.MainViewModel
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.accounts.compose.AccountChooseScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
 private const val TAG = SCREEN_ACCOUNT_CHOOSE
 
+/**
+ * Stateful composable wrapper that manages account selection for caller screens.
+ *
+ * Observes accounts (ordered budget-first) from [AccountViewModel] matching an active search query,
+ * presents them via [AccountChooseScreen], and handles account selection by dispatching the chosen
+ * [AccountWithType] to the appropriate calling feature flow (such as transaction creation/editing,
+ * budget rules, budget items, split transactions, or transaction analysis) based on calling fragment tags.
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels and state management.
+ * @param navController The [NavController] used for backstack navigation and routing to account creation.
+ */
 @Composable
 fun AccountChooseScreenWrapper(
     mainActivity: MainActivity,
@@ -88,6 +101,12 @@ fun AccountChooseScreenWrapper(
     )
 }
 
+/**
+ * Updates the split transaction model in [MainViewModel] with the selected account.
+ *
+ * @param mainActivity The [MainActivity] holding the shared [MainViewModel].
+ * @param curAccount The selected [AccountWithType] to assign as either `toAccount` or `fromAccount`.
+ */
 private fun populateSplitTransaction(mainActivity: MainActivity, curAccount: AccountWithType) {
     val mainViewModel = mainActivity.mainViewModel
     val splitTrans = mainViewModel.getSplitTransactionDetailed() ?: return
@@ -110,6 +129,12 @@ private fun populateSplitTransaction(mainActivity: MainActivity, curAccount: Acc
     mainViewModel.setSplitTransactionDetailed(splitTransactionDetailed)
 }
 
+/**
+ * Updates the detailed transaction model in [MainViewModel] with the selected account.
+ *
+ * @param mainActivity The [MainActivity] holding the shared [MainViewModel].
+ * @param curAccount The selected [AccountWithType] to assign as either `toAccount` or `fromAccount`.
+ */
 private fun populateTransactionDetailed(mainActivity: MainActivity, curAccount: AccountWithType) {
     val mainViewModel = mainActivity.mainViewModel
     val tempTrans = mainViewModel.getTransactionDetailed() ?: return
@@ -133,6 +158,12 @@ private fun populateTransactionDetailed(mainActivity: MainActivity, curAccount: 
     mainViewModel.setTransactionDetailed(transactionDetailed)
 }
 
+/**
+ * Updates the budget item detailed model in [MainViewModel] with the selected account.
+ *
+ * @param mainActivity The [MainActivity] holding the shared [MainViewModel].
+ * @param curAccount The selected [AccountWithType] to assign as either `toAccount` or `fromAccount`.
+ */
 private fun populateBudgetItemDetailed(mainActivity: MainActivity, curAccount: AccountWithType) {
     val mainViewModel = mainActivity.mainViewModel
     val tempBudgetItem = mainViewModel.getBudgetItemDetailed() ?: return
@@ -145,6 +176,12 @@ private fun populateBudgetItemDetailed(mainActivity: MainActivity, curAccount: A
     )
 }
 
+/**
+ * Updates the budget rule detailed model in [MainViewModel] with the selected account.
+ *
+ * @param mainActivity The [MainActivity] holding the shared [MainViewModel].
+ * @param curAccount The selected [AccountWithType] to assign as either `toAccount` or `fromAccount`.
+ */
 private fun populateBudgetRuleDetailed(mainActivity: MainActivity, curAccount: AccountWithType) {
     val mainViewModel = mainActivity.mainViewModel
     val tempBudgetRule = mainViewModel.getBudgetRuleDetailed() ?: return

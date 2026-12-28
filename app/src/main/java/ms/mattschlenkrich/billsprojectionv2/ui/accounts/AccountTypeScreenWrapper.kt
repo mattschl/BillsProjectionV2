@@ -11,13 +11,26 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_ACCOUNT_ADD
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_ACCOUNT_TYPES
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_ACCOUNT_UPDATE
+import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountType
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.accounts.compose.AccountTypeListScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
 private const val TAG = SCREEN_ACCOUNT_TYPES
 
+/**
+ * Stateful composable wrapper screen for viewing and selecting [AccountType] list items.
+ *
+ * Observes active account types from [AccountViewModel] (filtered by search query if applicable) and renders
+ * them using [AccountTypeListScreen]. Formats summary details for each account type item (such as balance updating,
+ * asset status, owing calculations, and pending transaction support). Handles navigation to account type creation,
+ * updating, or returning a selected account type to calling account edit/add screens.
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels and localized string resources.
+ * @param navController The [NavHostController] handling screen navigation and backstack routing.
+ */
 @Composable
 fun AccountTypesScreenWrapper(
     mainActivity: MainActivity,

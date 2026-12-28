@@ -22,13 +22,26 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.common.functions.VisualsFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.AccountWithType
 
+/**
+ * Composable component that displays a detailed account item card in a list.
+ *
+ * Configures colors based on whether the account is deleted, adjusts padding according to user
+ * list density preferences, and displays the account name, optional account type, custom account info text,
+ * and a visual color indicator box.
+ *
+ * @param accountWithType The [AccountWithType] instance containing account details and type information.
+ * @param onClick Callback triggered when the item card is selected.
+ * @param getAccountInfoText Lambda function supplying formatted secondary/summary text for the account.
+ * @param showType Controls whether to display the account type label (defaults to `true`).
+ * @param vf Instance of [VisualsFunctions] providing UI utilities like color generation.
+ */
 @Composable
 fun AccountListItem(
     accountWithType: AccountWithType,
     onClick: (AccountWithType) -> Unit,
     getAccountInfoText: (AccountWithType) -> String,
     showType: Boolean = true,
-    vf: VisualsFunctions
+    vf: VisualsFunctions,
 ) {
     val account = accountWithType.account
     val isDeleted = account.accIsDeleted

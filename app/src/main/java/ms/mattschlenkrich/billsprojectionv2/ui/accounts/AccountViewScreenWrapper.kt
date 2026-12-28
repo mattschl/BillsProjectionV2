@@ -16,6 +16,7 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_ACCOUNTS
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.accounts.compose.AccountsListScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ManagedActionBottomSheet
@@ -23,6 +24,17 @@ import ms.mattschlenkrich.billsprojectionv2.ui.components.rememberActionSheetSta
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
+/**
+ * Stateful composable wrapper screen for browsing, searching, and managing account entries.
+ *
+ * Observes the list of accounts with their types from [AccountViewModel] (matching the active search query),
+ * formats summary text (account number, balance, owing amount, budgeted amount, limit, deletion status),
+ * and renders the list using [AccountsListScreen]. When an account is clicked, presents a [ManagedActionBottomSheet]
+ * offering actions to edit the account, soft delete it, or view its transaction analysis summary.
+ *
+ * @param activity The parent [MainActivity] providing access to ViewModels and localized string resources.
+ * @param navController The [NavHostController] handling screen navigation and backstack routing.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountViewScreenWrapper(

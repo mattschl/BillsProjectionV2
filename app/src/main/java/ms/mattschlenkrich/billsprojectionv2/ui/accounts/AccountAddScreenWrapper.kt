@@ -16,6 +16,17 @@ import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
 private const val TAG = SCREEN_ACCOUNT_ADD
 
+/**
+ * Composable wrapper screen for creating and adding a new [Account].
+ *
+ * Manages the state for adding an account by interacting with [MainActivity]'s ViewModels.
+ * Restores cached account creation state (such as selected account type or values transferred from the calculator),
+ * formats account type details, handles navigation to account type selection and calculator screens, and performs
+ * validation (checking for blank names, duplicate names, and missing account types) before persisting the new account.
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels and context operations.
+ * @param navController The [NavHostController] handling screen navigation and backstack pops.
+ */
 @Composable
 fun AccountAddScreenWrapper(
     mainActivity: MainActivity,
