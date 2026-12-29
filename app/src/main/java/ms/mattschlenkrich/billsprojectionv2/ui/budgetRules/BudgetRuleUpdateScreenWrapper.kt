@@ -50,6 +50,8 @@ import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItem
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.BudgetItemViewModel
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.BudgetRuleViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.budgetRules.compose.BudgetRuleScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
@@ -61,6 +63,19 @@ import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
 private const val TAG = SCREEN_BUDGET_RULE_UPDATE
 
+/**
+ * Stateful composable wrapper screen for editing an existing [BudgetRule] and viewing its projected budget items.
+ *
+ * Connects [BudgetRuleScreen] with [MainActivity]'s ViewModels ([BudgetRuleViewModel], [BudgetItemViewModel]).
+ * Manages reactive state initialization via [rememberBudgetRuleEditState], calculates average suggested amounts,
+ * observes associated [BudgetItem] projections, renders FABs for saving changes and opening rule action options
+ * (adding transactions, creating scheduled items, and viewing analysis), validates fields (blank/duplicate name,
+ * dates, source/target accounts, amounts), warns about unsaved changes via [BudgetRuleActionHelper], displays pending
+ * budget item summaries, and handles rule deletion.
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels and coroutine scopes.
+ * @param navController The [NavController] handling screen navigation and backstack routing.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetRuleUpdateScreenWrapper(

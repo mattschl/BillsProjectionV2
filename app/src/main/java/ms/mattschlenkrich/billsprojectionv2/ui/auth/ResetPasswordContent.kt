@@ -25,6 +25,15 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 
+/**
+ * Composable component that renders the password reset interface.
+ *
+ * Provides text fields for setting a new password and confirming it. Validates that the input is not blank
+ * and that both password fields match, displaying inline error feedback if validation fails. Invokes [onPasswordSet]
+ * upon successful submission.
+ *
+ * @param onPasswordSet Callback triggered with the validated new unhashed password string when submitted.
+ */
 @Composable
 fun ResetPasswordContent(
     onPasswordSet: (String) -> Unit

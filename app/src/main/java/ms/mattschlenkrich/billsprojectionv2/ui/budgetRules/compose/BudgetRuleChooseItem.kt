@@ -23,6 +23,16 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalVisualsFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
 
+/**
+ * Composable list item component displaying a selectable card for a [BudgetRuleDetailed] entry.
+ *
+ * Used in selection dialogs and screens to choose a budget rule. Adjusts card spacing and padding
+ * based on user list density settings, applies error container colors for deleted rules, and displays
+ * the budget rule name alongside a decorative color indicator box.
+ *
+ * @param budgetRuleDetailed The [BudgetRuleDetailed] model containing rule details.
+ * @param onClick Callback triggered when the card item is tapped.
+ */
 @Composable
 fun BudgetRuleChooseItem(
     budgetRuleDetailed: BudgetRuleDetailed,

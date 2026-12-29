@@ -41,6 +41,22 @@ import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 
+/**
+ * Composable screen that displays a searchable staggered grid of budget rules with optional action bottom sheet.
+ *
+ * Provides a search field for filtering budget rules, calculates column layout counts based on device orientation
+ * and user display preferences, displays an empty state card when no matching budget rules exist, and includes a
+ * Floating Action Button for adding a new rule. Supports presenting an [ActionBottomSheet] when options are supplied.
+ *
+ * @param searchQuery The current filter string applied to the budget rules search.
+ * @param onSearchQueryChange Callback triggered when the search query text changes.
+ * @param budgetRulesDetailed The list of [BudgetRuleDetailed] entries to render in the grid.
+ * @param onAddClick Callback triggered when the add budget rule Floating Action Button is clicked.
+ * @param onItemClick Callback triggered when a budget rule item is clicked.
+ * @param sheetTitle Title text displayed in the optional action bottom sheet.
+ * @param sheetOptions List of [ActionOption] items to present in the action bottom sheet.
+ * @param onSheetDismiss Callback triggered when the action bottom sheet is dismissed.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetRulesListScreen(

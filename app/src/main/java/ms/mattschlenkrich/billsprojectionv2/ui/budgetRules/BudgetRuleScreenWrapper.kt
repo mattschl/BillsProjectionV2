@@ -21,6 +21,7 @@ import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItem
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItemDetailed
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.Transactions
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.BudgetRuleViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.budgetRules.compose.BudgetRulesListScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ManagedActionBottomSheet
@@ -28,6 +29,17 @@ import ms.mattschlenkrich.billsprojectionv2.ui.components.rememberActionSheetSta
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
+/**
+ * Stateful composable wrapper screen for browsing, searching, and managing budget rules.
+ *
+ * Observes active detailed budget rules from [BudgetRuleViewModel] (filtered by search query if present) and presents them
+ * using [BudgetRulesListScreen]. Displays an interactive action bottom sheet ([ManagedActionBottomSheet]) when a rule is clicked,
+ * providing options to view/edit the rule, create a new transaction from the rule, create a scheduled budget item from the rule,
+ * view rule analysis/history, or soft delete the rule. Also handles navigation to budget rule creation.
+ *
+ * @param activity The parent [MainActivity] providing access to ViewModels, formatting utilities, and localized resources.
+ * @param navController The [NavHostController] handling screen navigation and routing.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetRuleScreenWrapper(

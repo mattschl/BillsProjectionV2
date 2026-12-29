@@ -23,12 +23,24 @@ import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.BudgetRuleViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.budgetRules.compose.BudgetRuleScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
 private const val TAG = SCREEN_BUDGET_RULE_ADD
 
+/**
+ * Stateful composable wrapper screen for creating and adding a new [BudgetRule].
+ *
+ * Connects [BudgetRuleScreen] with [MainActivity]'s ViewModels. Manages reactive form state via [rememberBudgetRuleEditState],
+ * restores cached state when returning from account selection or calculator calculations, performs input validation (checking for
+ * blank/duplicate names, invalid dates, missing source/destination accounts, and amounts), and persists the new [BudgetRule] to the
+ * database using [BudgetRuleViewModel].
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels and coroutine scopes.
+ * @param navController The [NavController] handling screen navigation and backstack routing.
+ */
 @Composable
 fun BudgetRuleAddScreenWrapper(
     mainActivity: MainActivity,

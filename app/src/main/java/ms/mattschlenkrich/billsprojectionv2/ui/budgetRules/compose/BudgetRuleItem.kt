@@ -29,6 +29,16 @@ import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalVisualsFunctio
 import ms.mattschlenkrich.billsprojectionv2.common.projections.ProjectBudgetDates
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
 
+/**
+ * Composable list item component displaying a summary card for a [BudgetRuleDetailed] entry.
+ *
+ * Renders an elevated card containing the rule name, target/source account names, formatted dollar amount,
+ * frequency/schedule details, next scheduled projection date, and deletion status. Adjusts padding and spacing
+ * dynamically based on user density preferences and uses error container colors for deleted rules.
+ *
+ * @param budgetRuleDetailed The [BudgetRuleDetailed] model containing budget rule state and related entities.
+ * @param onClick Callback triggered when the item card is tapped.
+ */
 @Composable
 fun BudgetRuleItem(
     budgetRuleDetailed: BudgetRuleDetailed,

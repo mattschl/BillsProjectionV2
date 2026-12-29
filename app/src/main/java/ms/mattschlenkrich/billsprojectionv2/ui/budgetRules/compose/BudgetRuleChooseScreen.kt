@@ -36,6 +36,19 @@ import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 
+/**
+ * Composable screen that displays a searchable grid of budget rules for user selection.
+ *
+ * Provides a search text field to filter budget rules, dynamically calculates staggered vertical grid column counts
+ * based on screen orientation and user column display preferences, renders an empty state card when no matching budget
+ * rules are found, and includes a Floating Action Button to create a new budget rule.
+ *
+ * @param searchQuery The current text filter string applied to the budget rules search.
+ * @param onSearchQueryChange Callback triggered when the search text is edited.
+ * @param budgetRulesDetailed The list of [BudgetRuleDetailed] entries to display in the grid.
+ * @param onBudgetRuleClick Callback triggered when a budget rule item is clicked.
+ * @param onAddBudgetRule Callback triggered when the add budget rule Floating Action Button is clicked.
+ */
 @Composable
 fun BudgetRuleChooseScreen(
     searchQuery: String,

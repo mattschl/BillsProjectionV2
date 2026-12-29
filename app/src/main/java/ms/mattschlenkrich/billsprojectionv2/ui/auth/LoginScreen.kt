@@ -40,6 +40,19 @@ import ms.mattschlenkrich.billsprojectionv2.common.functions.SecurityUtils
 import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 
+/**
+ * Composable screen that presents the application authentication and login interface.
+ *
+ * Displays a centered card with app branding, a secure password input text field, error feedback,
+ * and a login submit button. Verifies user input using [SecurityUtils] against [passwordHash].
+ * After three failed login attempts, a password recovery hint is displayed. If the emergency failsafe
+ * password is entered, the screen toggles to password recovery mode ([ResetPasswordContent]) to allow
+ * setting a new password.
+ *
+ * @param passwordHash The current hashed password string to validate user input against.
+ * @param onAuthenticated Callback triggered when authentication succeeds or password reset finishes.
+ * @param onPasswordChanged Callback triggered with the new password hash when a reset occurs.
+ */
 @Composable
 fun LoginScreen(
     passwordHash: String,

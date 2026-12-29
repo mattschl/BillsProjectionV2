@@ -12,12 +12,25 @@ import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_BUDGET_ITEM_UPDATE
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_BUDGET_RULE_CHOOSE
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_TRANSACTION_ANALYSIS
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_TRANSACTION_SPLIT
+import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.BudgetRuleViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.budgetRules.compose.BudgetRuleChooseScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
 private const val TAG = SCREEN_BUDGET_RULE_CHOOSE
 
+/**
+ * Stateful composable wrapper screen for choosing a [BudgetRuleDetailed] for caller screen flows.
+ *
+ * Observes active budget rules from [BudgetRuleViewModel] (filtered by search query if applicable) and presents
+ * them using [BudgetRuleChooseScreen]. Upon budget rule selection, inspects the calling fragment stack in [MainActivity]'s ViewModels
+ * to update the caller's model (such as split transaction, budget item, transaction, or analysis state) with the chosen
+ * rule and accounts before popping the navigation backstack. Also supports navigating to create a new budget rule.
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels and state management.
+ * @param navController The [NavController] handling backstack navigation and routing.
+ */
 @Composable
 fun BudgetRuleChooseScreenWrapper(
     mainActivity: MainActivity,

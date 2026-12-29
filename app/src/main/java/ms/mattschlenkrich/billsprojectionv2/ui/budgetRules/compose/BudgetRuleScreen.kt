@@ -49,6 +49,49 @@ import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectBalanceField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectIntField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 
+/**
+ * Composable screen component for creating or editing a budget rule.
+ *
+ * Renders an adaptive input form for budget rule properties—including rule name, default amount with optional
+ * average amount hint, source/target account selections, start/end dates, frequency type, interval count, day of week,
+ * lead days, and flags for fixed amount, pay day alignment, and automatic transaction creation. Dynamically adjusts
+ * single-column versus multi-column layout based on orientation, display preferences, and screen width, and supports
+ * customizable slots for floating action buttons, bottom content, and an action bottom sheet.
+ *
+ * @param name The current text value for the budget rule name.
+ * @param onNameChange Callback triggered when the budget rule name is edited.
+ * @param amount The formatted default amount string.
+ * @param onAmountChange Callback triggered when the default amount is edited.
+ * @param isFixed State indicating whether the budget amount is fixed.
+ * @param onIsFixedChange Callback triggered when the fixed option is toggled.
+ * @param isPayDay State indicating whether the rule aligns with pay days.
+ * @param onIsPayDayChange Callback triggered when the pay day option is toggled.
+ * @param isAuto State indicating whether transactions are automatically created for this rule.
+ * @param onIsAutoChange Callback triggered when the automatic option is toggled.
+ * @param startDate The start date string (`YYYY-MM-DD`) for the budget rule schedule.
+ * @param onStartDateChange Callback triggered when the start date is edited.
+ * @param endDate The end date string (`YYYY-MM-DD`) for the budget rule schedule.
+ * @param onEndDateChange Callback triggered when the end date is edited.
+ * @param frequencyType The selected index for frequency type (referencing `R.array.frequency_types`).
+ * @param onFrequencyTypeChange Callback triggered when the frequency type is selected.
+ * @param frequencyCount The string multiplier for frequency interval count.
+ * @param onFrequencyCountChange Callback triggered when the frequency count is edited.
+ * @param dayOfWeek The selected index for day of week (referencing `R.array.days_of_week`).
+ * @param onDayOfWeekChange Callback triggered when the day of week is selected.
+ * @param leadDays The string value for lead days prior to scheduled execution.
+ * @param onLeadDaysChange Callback triggered when lead days are edited.
+ * @param toAccount The destination [Account] entity for the budget rule, or `null` if unselected.
+ * @param fromAccount The source [Account] entity for the budget rule, or `null` if unselected.
+ * @param onChooseAccount Callback triggered to pick an account, receiving `REQUEST_TO_ACCOUNT` or `REQUEST_FROM_ACCOUNT`.
+ * @param onGotoCalculator Callback triggered when tapping the amount icon to launch the calculator.
+ * @param suggestedAmount Optional calculated average amount double to display as a guidance hint.
+ * @param floatingActionButton Composable slot for rendering a Floating Action Button.
+ * @param bottomContent Optional composable slot for rendering additional content (such as transaction history) below the form.
+ * @param sheetTitle Title string for the optional action bottom sheet.
+ * @param sheetOptions List of [ActionOption] items for the action bottom sheet.
+ * @param onSheetDismiss Callback triggered when the action bottom sheet is dismissed.
+ * @param contentSize [ContentSize] preference used to determine adaptive column layout behavior.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetRuleScreen(
