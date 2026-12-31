@@ -12,12 +12,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+/**
+ * A reusable calculator button component styled with rounded corners, bold typography,
+ * and standard button elevation.
+ *
+ * @param text The text string displayed on the button face.
+ * @param colors The [ButtonColors] used for the button's background and content states.
+ * @param modifier The [Modifier] to be applied to the button.
+ * @param onClick Callback invoked when the user clicks or taps the button.
+ */
 @Composable
 fun CalcButton(
     text: String,
     colors: ButtonColors,
     modifier: Modifier,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     Button(
         onClick = onClick,

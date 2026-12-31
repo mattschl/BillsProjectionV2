@@ -26,6 +26,37 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 
+/**
+ * A custom outlined text field component accepting a [String] value.
+ *
+ * Automatically selects all text upon gaining focus, uses project styling defaults from [ProjectFieldDefaults],
+ * and renders a Material 3 [OutlinedTextFieldDefaults.DecorationBox] container.
+ *
+ * @param value The input text string to display.
+ * @param onValueChange Callback invoked when the user modifies the text value.
+ * @param modifier The [Modifier] to be applied to the text field container.
+ * @param enabled Controls whether the text field is interactive.
+ * @param readOnly Controls whether the text field is readable but non-editable.
+ * @param textStyle The [TextStyle] applied to the input text.
+ * @param label Optional text string displayed as the field label.
+ * @param placeholder Optional composable displayed when the text field is empty.
+ * @param leadingIcon Optional leading icon composable shown before the text.
+ * @param trailingIcon Optional trailing icon composable shown after the text.
+ * @param prefix Optional prefix composable shown before the input text.
+ * @param suffix Optional suffix composable shown after the input text.
+ * @param supportingText Optional supporting or error text composable displayed below the field.
+ * @param isError Indicates if the text field is in an error state.
+ * @param visualTransformation Transforms the visual representation of input text.
+ * @param keyboardOptions Keyboard options configuring layout, auto-capitalization, and input types.
+ * @param keyboardActions Keyboard actions responding to IME action keys.
+ * @param singleLine When true, restricts input to a single line.
+ * @param maxLines The maximum number of visible text lines.
+ * @param minLines The minimum number of visible text lines.
+ * @param interactionSource The [MutableInteractionSource] tracking user interaction states.
+ * @param shape The border [Shape] of the field container.
+ * @param colors The [TextFieldColors] configuring field colors across various states.
+ * @param contentPadding The inner [PaddingValues] within the field container.
+ */
 @Composable
 fun ProjectTextField(
     value: String,
@@ -138,6 +169,37 @@ fun ProjectTextField(
     )
 }
 
+/**
+ * A custom outlined text field component accepting a stateful [TextFieldValue].
+ *
+ * Automatically selects all text upon gaining focus, uses project styling defaults from [ProjectFieldDefaults],
+ * and renders a Material 3 [OutlinedTextFieldDefaults.DecorationBox] container.
+ *
+ * @param value The current stateful [TextFieldValue] representing text, cursor, and selection.
+ * @param onValueChange Callback invoked when the user modifies text or selection state.
+ * @param modifier The [Modifier] to be applied to the text field container.
+ * @param enabled Controls whether the text field is interactive.
+ * @param readOnly Controls whether the text field is readable but non-editable.
+ * @param textStyle The [TextStyle] applied to the input text.
+ * @param label Optional text string displayed as the field label.
+ * @param placeholder Optional composable displayed when the text field is empty.
+ * @param leadingIcon Optional leading icon composable shown before the text.
+ * @param trailingIcon Optional trailing icon composable shown after the text.
+ * @param prefix Optional prefix composable shown before the input text.
+ * @param suffix Optional suffix composable shown after the input text.
+ * @param supportingText Optional supporting or error text composable displayed below the field.
+ * @param isError Indicates if the text field is in an error state.
+ * @param visualTransformation Transforms the visual representation of input text.
+ * @param keyboardOptions Keyboard options configuring layout, auto-capitalization, and input types.
+ * @param keyboardActions Keyboard actions responding to IME action keys.
+ * @param singleLine When true, restricts input to a single line.
+ * @param maxLines The maximum number of visible text lines.
+ * @param minLines The minimum number of visible text lines.
+ * @param interactionSource The [MutableInteractionSource] tracking user interaction states.
+ * @param shape The border [Shape] of the field container.
+ * @param colors The [TextFieldColors] configuring field colors across various states.
+ * @param contentPadding The inner [PaddingValues] within the field container.
+ */
 @Composable
 fun ProjectTextField(
     value: TextFieldValue,

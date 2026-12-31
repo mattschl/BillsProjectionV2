@@ -14,10 +14,20 @@ import ms.mattschlenkrich.billsprojectionv2.common.functions.CalculatorLogic
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 
+/**
+ * A stateful wrapper composable that manages state and business logic for [CalculatorScreen].
+ *
+ * Handles calculator entry states, step-by-step math calculation logic via [CalculatorLogic],
+ * formula tracking history, initial transfer number retrieval from [MainActivity.mainViewModel],
+ * and navigation response upon transferring the calculation result.
+ *
+ * @param mainActivity The host [MainActivity] providing access to shared view model state.
+ * @param navController The [NavController] used to pop the backstack when transferring the result.
+ */
 @Composable
 fun CalculatorScreenWrapper(
     mainActivity: MainActivity,
-    navController: NavController
+    navController: NavController,
 ) {
     val mainViewModel = mainActivity.mainViewModel
     val nf = LocalNumberFunctions.current

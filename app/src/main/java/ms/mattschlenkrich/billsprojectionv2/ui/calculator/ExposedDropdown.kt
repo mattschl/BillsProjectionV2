@@ -13,13 +13,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 
+/**
+ * A reusable exposed dropdown menu component built on top of Material 3's [ExposedDropdownMenuBox]
+ * and [ProjectTextField].
+ *
+ * @param label The label text displayed above/inside the read-only selection field.
+ * @param options The list of options available for selection in the dropdown menu.
+ * @param selectedIndex The index of the currently selected item in [options].
+ * @param onItemSelected Callback invoked with the selected item index when an option is tapped.
+ * @param modifier The [Modifier] to be applied to the dropdown layout container.
+ */
 @Composable
 fun ExposedDropdown(
     label: String,
     options: List<String>,
     selectedIndex: Int,
     onItemSelected: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(

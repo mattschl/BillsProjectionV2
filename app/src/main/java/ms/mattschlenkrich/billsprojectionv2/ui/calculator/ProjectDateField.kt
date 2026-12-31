@@ -15,6 +15,15 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.common.functions.DateFunctions
 
+/**
+ * A custom composable date field component with auto-formatting "YYYY-MM-DD" input
+ * and a calendar icon button that triggers a native Android [DatePickerDialog].
+ *
+ * @param value The current date string value (expected in "YYYY-MM-DD" format).
+ * @param label The label text displayed above or inside the date field.
+ * @param onValueChange Callback invoked when the date value changes via direct typing or picker selection.
+ * @param modifier The [Modifier] to be applied to the field layout.
+ */
 @Composable
 fun ProjectDateField(
     value: String,
@@ -81,6 +90,12 @@ fun ProjectDateField(
     )
 }
 
+/**
+ * Formats a raw user input string into a standard "YYYY-MM-DD" date pattern as digits are entered.
+ *
+ * @param input The raw input string typed by the user.
+ * @return A formatted date string with hyphens separating year, month, and day components.
+ */
 private fun formatDateInput(input: String): String {
     val trimmed = input.trim()
     if (trimmed == "0" || trimmed == "0000-00-00") return "0"

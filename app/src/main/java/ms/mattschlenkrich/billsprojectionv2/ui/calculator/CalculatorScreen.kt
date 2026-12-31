@@ -29,6 +29,21 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 
+/**
+ * A composable screen that presents a calculator UI including a display area, calculation history,
+ * a keypad grid of standard calculator buttons, and a transfer button to send the result back.
+ *
+ * @param displayValue The current text/numerical entry displayed on the primary calculator output.
+ * @param formulaList A list of historical calculation formulas/steps displayed in a scrollable view.
+ * @param transferResult The calculated result value formatted for transfer.
+ * @param onDigitClick Callback invoked when a number, decimal point, or sign toggle button is clicked.
+ * @param onOperatorClick Callback invoked when an arithmetic operator button (+, -, X, /) is clicked.
+ * @param onEqualClick Callback invoked when the equals (=) button is clicked.
+ * @param onClearClick Callback invoked when the clear (C) button is clicked.
+ * @param onClearAllClick Callback invoked when the clear all (CA) button is clicked.
+ * @param onBackspaceClick Callback invoked when the backspace (&lt;-) button is clicked.
+ * @param onTransferClick Callback invoked when the transfer button is clicked to send the result back.
+ */
 @Composable
 fun CalculatorScreen(
     displayValue: String,
@@ -40,7 +55,7 @@ fun CalculatorScreen(
     onClearClick: () -> Unit,
     onClearAllClick: () -> Unit,
     onBackspaceClick: () -> Unit,
-    onTransferClick: () -> Unit
+    onTransferClick: () -> Unit,
 ) {
     val nf = LocalNumberFunctions.current
     Scaffold(
