@@ -38,6 +38,21 @@ import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItemDetailed
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
 
+/**
+ * A composable card component for displaying detailed information about a budget item,
+ * including date, projected amount, account transfer route, automatic/fixed status flags,
+ * and lock status indicator.
+ *
+ * Supports click, long-click, lock toggling, density-based vertical spacing, and visual styling
+ * based on credit/debit status, selection state, and cancellation/completion state.
+ *
+ * @param budgetItemDetailed The [BudgetItemDetailed] data containing the budget item entity and resolved accounts.
+ * @param isCredit True if the budget item represents a credit (income); false if it represents a debit (expense).
+ * @param onClick Callback invoked when the user clicks the budget item card.
+ * @param onLongClick Callback invoked when the user long-clicks the budget item card.
+ * @param onLockClick Optional callback invoked when the user taps the lock icon toggle.
+ * @param isSelected True if the card is currently selected, applying highlighted container colors.
+ */
 @Composable
 fun BudgetItemDisplay(
     budgetItemDetailed: BudgetItemDetailed,

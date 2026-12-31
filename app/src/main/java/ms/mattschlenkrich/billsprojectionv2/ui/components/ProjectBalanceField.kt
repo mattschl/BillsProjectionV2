@@ -21,6 +21,22 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 
+/**
+ * A customized text input field composable designed for entering financial balances or currency values.
+ *
+ * Configures centered text typography, a decimal keyboard type, an optional trailing calculator icon button,
+ * error state styling, and an optional highlighted visual mode with container background tinting.
+ *
+ * @param value The current text value of the balance field.
+ * @param onValueChange Callback invoked when the input text changes.
+ * @param label The label text displayed for the balance field.
+ * @param modifier The [Modifier] to be applied to the text field container layout.
+ * @param onIconClick Optional callback invoked when the user taps the trailing calculator icon.
+ * @param isError Indicates if the text field is in an error state.
+ * @param isHighlighted When true, applies prominent typography and a tinted primary container background.
+ * @param textColor Custom text color override for the input text.
+ * @param textStyle Custom [TextStyle] override for the input text.
+ */
 @Composable
 fun ProjectBalanceField(
     value: String,
@@ -31,7 +47,7 @@ fun ProjectBalanceField(
     isError: Boolean = false,
     isHighlighted: Boolean = false,
     textColor: Color = Color.Unspecified,
-    textStyle: TextStyle? = null
+    textStyle: TextStyle? = null,
 ) {
     val baseStyle = textStyle ?: if (isHighlighted) {
         MaterialTheme.typography.titleLarge.copy(

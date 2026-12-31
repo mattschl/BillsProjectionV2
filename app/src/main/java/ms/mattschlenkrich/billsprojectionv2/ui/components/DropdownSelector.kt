@@ -23,6 +23,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
 
+/**
+ * A compact composable dropdown selector component featuring a left-aligned label and
+ * a right-aligned clickable current selection text with a dropdown arrow icon.
+ *
+ * Tapping anywhere on the selector row expands a [DropdownMenu] displaying the available [options].
+ *
+ * @param label The label text describing the dropdown selector.
+ * @param options The list of available string options to select from.
+ * @param selectedOption The currently selected option string displayed in the selector row.
+ * @param onOptionSelected Callback invoked when an option is selected from the dropdown menu.
+ */
 @Composable
 fun DropdownSelector(
     label: String,
