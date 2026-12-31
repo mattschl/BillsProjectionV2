@@ -26,6 +26,9 @@ import ms.mattschlenkrich.billsprojectionv2.common.projections.UpdateBudgetPredi
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.Transactions
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountViewModel
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.BudgetItemViewModel
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.TransactionViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.budgetView.compose.BudgetViewScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ManagedActionBottomSheet
 import ms.mattschlenkrich.billsprojectionv2.ui.components.rememberActionSheetState
@@ -35,6 +38,17 @@ import java.time.LocalDate
 
 private const val TAG = "BudgetViewScreenWrapper"
 
+/**
+ * Stateful composable wrapper screen for the main interactive Budget View dashboard.
+ *
+ * Connects [BudgetViewScreen] with [MainActivity]'s ViewModels. Observes asset accounts, payday date options, pending
+ * transactions, and scheduled budget items from [BudgetItemViewModel], [AccountViewModel], and [TransactionViewModel].
+ * Calculates pending totals, multi-selection sums, and net worth via [BudgetViewCalculations], handles navigation to account
+ * editing, transaction performing/editing, rule editing, and item scheduling, and manages action sheet options via [BudgetViewActionHelper].
+ *
+ * @param activity The parent [MainActivity] providing access to ViewModels, coroutine scopes, and context helpers.
+ * @param navController The [NavHostController] handling screen navigation and backstack routing.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetViewScreenWrapper(

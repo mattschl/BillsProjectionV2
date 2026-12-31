@@ -101,14 +101,24 @@ fun BudgetRuleUpdateScreenWrapper(
         budgetItemViewModel.getBudgetItems(state.ruleId)
     }.observeAsState(emptyList())
 
-    LaunchedEffect(Unit) {
-        scope.launch(Dispatchers.IO) {
-            budgetNameList = budgetRuleViewModel.getBudgetRuleNameList()
+    val transferNum = mainViewModel.getTransferNum()
+    LaunchedEffect(transferNum) {
+        if (transferNum != null && transferNum != 0.0) {
+            state.amount = nf.displayDollars(transferNum)
+            mainViewModel.setTransferNum(0.0)
+        }
+    }
+
+    LaunchedEffect(detailedCached) {
+        if (budgetNameList == null) {
+            scope.launch(Dispatchers.IO) {
+                budgetNameList = budgetRuleViewModel.getBudgetRuleNameList()
+            }
         }
 
         if (detailedCached != null) {
             val rule = detailedCached.budgetRule
-            if (rule != null) {
+            if (rule != null && (!state.isInitialized || state.ruleId != rule.ruleId)) {
                 state.updateFrom(rule, mainViewModel.getTransferNum())
                 mainViewModel.setTransferNum(0.0)
 
@@ -137,21 +147,39 @@ fun BudgetRuleUpdateScreenWrapper(
 
     fun updateBudgetRule() {
         val newRule = getCurrentBudgetRuleForSaving()
+        val updateTime = df.getCurrentTimeAsString()
         budgetRuleViewModel.updateBudgetRule(newRule)
+        budgetItemViewModel.updateBudgetItemsForRule(
+            newRule.ruleId,
+            newRule.budgetRuleName,
+            newRule.budToAccountId,
+            newRule.budFromAccountId,
+            newRule.budgetAmount,
+            newRule.budFixedAmount,
+            newRule.budIsAutoPay,
+            updateTime
+        )
+        scope.launch(Dispatchers.IO) {
+            val stopDate = java.time.LocalDate.now().plusMonths(3).toString()
+            ms.mattschlenkrich.billsprojectionv2.common.projections.UpdateBudgetPredictions(
+                mainActivity
+            ).updatePredictions(stopDate)
+        }
         mainViewModel.setBudgetRuleDetailed(getBudgetRuleDetailed())
     }
 
     fun validateBudgetRule(): String {
-        if (state.name.isBlank()) {
+        val newName = state.name.trim()
+        if (newName.isBlank()) {
             return mainActivity.getString(R.string.msg_prompt_enter_name)
         }
         val detailed = mainViewModel.getBudgetRuleDetailed()
+        val originalName = detailed?.budgetRule?.budgetRuleName?.trim() ?: ""
         budgetNameList?.let { list ->
-            for (name in list) {
-                val rule = detailed?.budgetRule
-                if ((name == state.name.trim()) &&
-                    (rule != null) &&
-                    (name != rule.budgetRuleName)
+            for (existingName in list) {
+                val trimmedExisting = existingName.trim()
+                if (trimmedExisting.equals(newName, ignoreCase = true) &&
+                    !trimmedExisting.equals(originalName, ignoreCase = true)
                 ) {
                     return mainActivity.getString(R.string.msg_error_budget_rule_exists)
                 }

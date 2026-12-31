@@ -19,6 +19,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+/**
+ * Composable section header component used for expandable budget rule sections.
+ *
+ * Renders a bold title alongside an expandable indicator arrow icon, underlined by a horizontal divider.
+ * Taps on the row invoke [onToggle] to expand or collapse the section content.
+ *
+ * @param title The section header title string.
+ * @param isExpanded State indicating whether the section content is currently expanded.
+ * @param onToggle Callback triggered when the header row is tapped.
+ */
 @Composable
 fun BudgetSectionHeader(title: String, isExpanded: Boolean, onToggle: () -> Unit) {
     Row(

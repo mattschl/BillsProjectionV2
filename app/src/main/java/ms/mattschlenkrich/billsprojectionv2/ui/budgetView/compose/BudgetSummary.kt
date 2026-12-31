@@ -21,6 +21,16 @@ import ms.mattschlenkrich.billsprojectionv2.common.FREQ_WEEKLY
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleComplete
 
+/**
+ * Composable summary card component that evaluates and displays credit, debit, fixed, and net totals for a list of budget rules.
+ *
+ * Iterates through active [BudgetRuleComplete] entries, calculates monthly/annualized projections based on frequency type
+ * and section category ([type]), tabulates credit totals (to-account asset), debit totals (from-account asset), and fixed totals,
+ * and renders a summary card showing credits, debits, fixed amounts, and net surplus or deficit.
+ *
+ * @param rules The list of [BudgetRuleComplete] entries to analyze.
+ * @param type The budget summary type category string (`"monthly"`, `"occasional"`, or `"annual"`).
+ */
 @Composable
 fun BudgetSummary(
     rules: List<BudgetRuleComplete>,

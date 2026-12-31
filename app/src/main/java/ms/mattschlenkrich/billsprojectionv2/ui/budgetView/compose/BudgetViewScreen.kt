@@ -60,6 +60,46 @@ import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.ui.components.BudgetItemDisplay
 import kotlin.math.abs
 
+/**
+ * Composable screen component that displays the main interactive budget projection dashboard.
+ *
+ * Renders an account summary dashboard card ([SummaryCard]), an expandable pending transactions grid ([PendingItem]),
+ * a scheduled projections grid ([BudgetItemDisplay]), and selection state overlays. Supports asset account filtering,
+ * payday date filtering, item selection/multi-select calculations, locking/unlocking items, long-press actions,
+ * and presenting an interactive [ActionBottomSheet].
+ *
+ * @param assetList List of available asset account name strings.
+ * @param selectedAsset Name of the currently selected asset filter, or [ALL_ITEMS].
+ * @param onAssetSelected Callback triggered when a new asset filter is chosen.
+ * @param payDayList List of available payday date strings.
+ * @param selectedPayDay The currently selected payday filter date string.
+ * @param onPayDaySelected Callback triggered when a new payday filter date is chosen.
+ * @param curAsset The selected [AccountWithType] entity, or `null` if all assets are selected.
+ * @param pendingList List of pending [TransactionDetailed] entries.
+ * @param pendingAmount Total monetary sum of pending transactions.
+ * @param budgetList List of scheduled [BudgetItemDetailed] entries.
+ * @param hasAnyBudgetItems State indicating whether any scheduled budget items exist for the current view.
+ * @param onAccountClick Callback triggered when the account summary area is tapped.
+ * @param onAddClick Callback triggered when the add scheduled item Floating Action Button is clicked.
+ * @param onTransactionClick Callback triggered when a pending transaction item is clicked.
+ * @param onBudgetItemClick Callback triggered when a scheduled budget item is clicked.
+ * @param onBudgetItemLockClick Callback triggered when toggling the lock status of a budget item.
+ * @param onPendingHeaderLongClick Callback triggered when long-pressing the pending items header.
+ * @param onScheduledExpensesLongClick Callback triggered when long-pressing the scheduled expenses header.
+ * @param onPendingItemLongClick Callback triggered when long-pressing a pending transaction item.
+ * @param onBudgetItemLongClick Callback triggered when long-pressing a scheduled budget item.
+ * @param selectedItems Set of composite key strings (`"${ruleId}_${projectedDate}"`) representing selected budget items.
+ * @param selectedSum Aggregate monetary sum of selected budget items.
+ * @param selectedPendingItems Set of transaction IDs representing selected pending transactions.
+ * @param selectedPendingSum Aggregate monetary sum of selected pending transactions.
+ * @param earliestPayDay Optional date string for the earliest active payday.
+ * @param isShowingAll State indicating whether all scheduled items are expanded/visible.
+ * @param isShowingAllPending State indicating whether all pending items are expanded/visible.
+ * @param sheetTitle Title text string for the optional action bottom sheet.
+ * @param sheetOptions List of [ActionOption] items for the action bottom sheet.
+ * @param allAccounts List of all available [AccountWithType] entities.
+ * @param onSheetDismiss Callback triggered when the action bottom sheet is dismissed.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetViewScreen(
@@ -358,6 +398,14 @@ fun BudgetViewScreen(
     }
 }
 
+/**
+ * Data class holding calculated aggregate totals for budget projections.
+ *
+ * @property credits Total credit amount (incoming asset transfers).
+ * @property debits Total debit amount (outgoing asset transfers).
+ * @property fixedExpenses Total amount for fixed budget expenses.
+ * @property otherExpenses Total amount for variable or non-fixed budget expenses.
+ */
 data class BudgetTotals(
     val credits: Double,
     val debits: Double,

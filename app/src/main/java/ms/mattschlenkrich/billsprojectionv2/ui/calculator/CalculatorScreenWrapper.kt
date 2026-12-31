@@ -30,13 +30,6 @@ fun CalculatorScreenWrapper(
     var currentCounter by remember { mutableIntStateOf(0) }
     var transferResult by remember { mutableDoubleStateOf(0.0) }
 
-    LaunchedEffect(Unit) {
-        val transferNum = mainViewModel.getTransferNum()
-        if (transferNum != null && !transferNum.isNaN()) {
-            displayValue = nf.getNumberFromDouble(transferNum)
-        }
-    }
-
     fun performMath() {
         val curNumber = if (displayValue == "0" || displayValue == "-0") {
             0.0
@@ -63,6 +56,14 @@ fun CalculatorScreenWrapper(
                 CalculatorLogic.formatFormula(prev, curNumber, op, result, nf)
         }
         transferResult = resultList[currentCounter]
+    }
+
+    LaunchedEffect(Unit) {
+        val transferNum = mainViewModel.getTransferNum()
+        if (transferNum != null && !transferNum.isNaN()) {
+            displayValue = nf.getNumberFromDouble(transferNum)
+            performMath()
+        }
     }
 
     fun addDigit(digit: String) {
@@ -135,7 +136,13 @@ fun CalculatorScreenWrapper(
         onClearAllClick = { clearAll() },
         onBackspaceClick = { performBackspace() },
         onTransferClick = {
-            mainViewModel.setTransferNum(transferResult)
+            val curNum = if (displayValue == "0" || displayValue == "-0") {
+                0.0
+            } else {
+                nf.getDoubleFromDollars(displayValue)
+            }
+            val finalTransfer = if (transferResult != 0.0) transferResult else curNum
+            mainViewModel.setTransferNum(finalTransfer)
             navController.popBackStack()
         }
     )

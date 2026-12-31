@@ -18,6 +18,11 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.common.theme.BillsProjectionTheme
 
+/**
+ * Composable empty-state card component displayed when no budget items are present in the current view.
+ *
+ * Renders a card containing a centered headline message, usage instructions, and help text for first-time users.
+ */
 @Composable
 fun NoBudgetItemsCard() {
     val spacing = LocalDensitySpacing.current
@@ -48,6 +53,9 @@ fun NoBudgetItemsCard() {
     }
 }
 
+/**
+ * Compose preview for [NoBudgetItemsCard].
+ */
 @Preview(showBackground = true)
 @Composable
 fun NoBudgetItemsCardPreview() {

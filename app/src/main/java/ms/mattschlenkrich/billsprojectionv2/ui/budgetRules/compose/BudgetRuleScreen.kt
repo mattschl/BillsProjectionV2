@@ -292,142 +292,121 @@ fun BudgetRuleScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
 
-            val isStartZero = startDate.trim() == "0" || startDate.trim() == "0000-00-00"
-
-            if (useTwoColumnsForDateAndAmount || isStartZero) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(spacing.medium)
-                ) {
-                    ProjectDateField(
-                        value = startDate,
-                        onValueChange = onStartDateChange,
-                        label = stringResource(R.string.label_start_date),
-                        modifier = if (isStartZero) Modifier.fillMaxWidth() else Modifier.weight(1f)
-                    )
-
-                    if (!isStartZero) {
-                        ProjectDateField(
-                            value = endDate,
-                            onValueChange = onEndDateChange,
-                            label = stringResource(R.string.label_end_date),
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                }
-            } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing.medium)
+            ) {
                 ProjectDateField(
                     value = startDate,
                     onValueChange = onStartDateChange,
                     label = stringResource(R.string.label_start_date),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.weight(1f)
                 )
+
                 ProjectDateField(
                     value = endDate,
                     onValueChange = onEndDateChange,
                     label = stringResource(R.string.label_end_date),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.weight(1f)
                 )
             }
 
-            if (!isStartZero) {
-                if (useTwoColumns) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
-                    ) {
-                        ExposedDropdown(
-                            label = stringResource(R.string.title_budget_rules),
-                            options = frequencyTypes.toList(),
-                            selectedIndex = frequencyType,
-                            onItemSelected = onFrequencyTypeChange,
-                            modifier = Modifier.weight(1.5f)
-                        )
-
-                        ProjectIntField(
-                            value = frequencyCount,
-                            onValueChange = onFrequencyCountChange,
-                            label = stringResource(R.string.label_times),
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                } else {
+            if (useTwoColumns) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(spacing.medium)
+                ) {
                     ExposedDropdown(
                         label = stringResource(R.string.title_budget_rules),
                         options = frequencyTypes.toList(),
                         selectedIndex = frequencyType,
                         onItemSelected = onFrequencyTypeChange,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.weight(1.5f)
                     )
 
                     ProjectIntField(
                         value = frequencyCount,
                         onValueChange = onFrequencyCountChange,
                         label = stringResource(R.string.label_times),
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.weight(1f),
                     )
                 }
+            } else {
+                ExposedDropdown(
+                    label = stringResource(R.string.title_budget_rules),
+                    options = frequencyTypes.toList(),
+                    selectedIndex = frequencyType,
+                    onItemSelected = onFrequencyTypeChange,
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-                if (useTwoColumns) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
-                    ) {
-                        ExposedDropdown(
-                            label = stringResource(R.string.label_on_day),
-                            options = daysOfWeek.toList(),
-                            selectedIndex = dayOfWeek,
-                            onItemSelected = onDayOfWeekChange,
-                            modifier = Modifier.weight(1.5f)
-                        )
+                ProjectIntField(
+                    value = frequencyCount,
+                    onValueChange = onFrequencyCountChange,
+                    label = stringResource(R.string.label_times),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
 
-                        ProjectIntField(
-                            value = leadDays,
-                            onValueChange = onLeadDaysChange,
-                            label = stringResource(R.string.label_lead_days),
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                } else {
+            if (useTwoColumns) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(spacing.medium)
+                ) {
                     ExposedDropdown(
                         label = stringResource(R.string.label_on_day),
                         options = daysOfWeek.toList(),
                         selectedIndex = dayOfWeek,
                         onItemSelected = onDayOfWeekChange,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.weight(1.5f)
                     )
 
                     ProjectIntField(
                         value = leadDays,
                         onValueChange = onLeadDaysChange,
                         label = stringResource(R.string.label_lead_days),
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.weight(1f),
                     )
                 }
+            } else {
+                ExposedDropdown(
+                    label = stringResource(R.string.label_on_day),
+                    options = daysOfWeek.toList(),
+                    selectedIndex = dayOfWeek,
+                    onItemSelected = onDayOfWeekChange,
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-                FlowRow(
+                ProjectIntField(
+                    value = leadDays,
+                    onValueChange = onLeadDaysChange,
+                    label = stringResource(R.string.label_lead_days),
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalArrangement = Arrangement.spacedBy(spacing.small)
-                ) {
-                    LabeledCheckbox(
-                        label = stringResource(R.string.label_fixed),
-                        checked = isFixed,
-                        onCheckedChange = onIsFixedChange
-                    )
-                    LabeledCheckbox(
-                        label = stringResource(R.string.label_pay_day),
-                        checked = isPayDay,
-                        onCheckedChange = onIsPayDayChange
-                    )
-                    LabeledCheckbox(
-                        label = stringResource(R.string.label_automatic),
-                        checked = isAuto,
-                        onCheckedChange = onIsAutoChange
-                    )
-                }
+                )
+            }
+
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(spacing.small)
+            ) {
+                LabeledCheckbox(
+                    label = stringResource(R.string.label_fixed),
+                    checked = isFixed,
+                    onCheckedChange = onIsFixedChange
+                )
+                LabeledCheckbox(
+                    label = stringResource(R.string.label_pay_day),
+                    checked = isPayDay,
+                    onCheckedChange = onIsPayDayChange
+                )
+                LabeledCheckbox(
+                    label = stringResource(R.string.label_automatic),
+                    checked = isAuto,
+                    onCheckedChange = onIsAutoChange
+                )
             }
 
             bottomContent()

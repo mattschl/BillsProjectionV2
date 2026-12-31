@@ -52,6 +52,38 @@ import ms.mattschlenkrich.billsprojectionv2.ui.components.LabeledCheckbox
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectBalanceField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 
+/**
+ * Composable screen component for creating or editing a scheduled budget item.
+ *
+ * Renders an adaptive input form for budget item properties—including budget rule selection, description/name,
+ * projected date, projected amount (with calculator integration), source and destination account selections,
+ * payday selection dropdown, and checkboxes for fixed amount, payday item classification, automatic payment, and lock status.
+ * Automatically adapts between single-column and two-column layouts based on screen width, orientation, and user preferences.
+ *
+ * @param date The projected date string (`YYYY-MM-DD`).
+ * @param onDateChange Callback triggered when the projected date is edited.
+ * @param name The budget item description or name string.
+ * @param onNameChange Callback triggered when the description is edited.
+ * @param payDay The selected payday date string.
+ * @param onPayDayChange Callback triggered when a payday is selected from the dropdown.
+ * @param amount The formatted projected dollar amount string.
+ * @param onAmountChange Callback triggered when the projected amount is edited.
+ * @param isFixed State indicating whether the item amount is fixed.
+ * @param onIsFixedChange Callback triggered when the fixed option is toggled.
+ * @param isPayDayItem State indicating whether the item is classified as a payday item.
+ * @param onIsPayDayItemChange Callback triggered when the payday item option is toggled.
+ * @param isAuto State indicating whether automatic payment is enabled for this item.
+ * @param onIsAutoChange Callback triggered when the automatic payment option is toggled.
+ * @param isLocked State indicating whether the item is locked against automatic recalculation.
+ * @param onIsLockedChange Callback triggered when the locked option is toggled.
+ * @param budgetItemDetailed Baseline [BudgetItemDetailed] model providing associated rule and account entities.
+ * @param payDays List of available active payday date strings for the dropdown menu.
+ * @param onSaveClick Callback triggered when the save Floating Action Button is clicked.
+ * @param onChooseBudgetRule Callback triggered when tapping the budget rule selector text box.
+ * @param onChooseAccount Callback triggered when picking an account, receiving `REQUEST_TO_ACCOUNT` or `REQUEST_FROM_ACCOUNT`.
+ * @param onGotoCalculator Callback triggered when tapping the amount icon to launch the calculator.
+ * @param contentSize [ContentSize] preference used to determine adaptive column layout behavior.
+ */
 @Composable
 fun BudgetItemScreen(
     date: String,

@@ -29,6 +29,17 @@ import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunction
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalVisualsFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleComplete
 
+/**
+ * Composable list item component displaying a budget rule summary card within budget summary views.
+ *
+ * Renders an elevated card with a colored top accent bar, rule name, frequency details, and calculated average monthly/annual
+ * amounts. Colors text dynamically based on asset classification or negative values, supports fixed amount badges `"(f)"`,
+ * adapts spacing based on list density settings, and toggleably presents expanded date/average details when [showFullDetails] is true.
+ *
+ * @param curRule The [BudgetRuleComplete] model containing the budget rule, to/from accounts, and account types.
+ * @param showFullDetails Flag indicating whether to display expanded annual frequency and date details. Defaults to `false`.
+ * @param onRuleClick Callback triggered when the item card is tapped.
+ */
 @Composable
 fun BudgetListItem(
     curRule: BudgetRuleComplete,

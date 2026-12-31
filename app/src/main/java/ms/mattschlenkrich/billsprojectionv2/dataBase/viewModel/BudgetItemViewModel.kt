@@ -35,6 +35,28 @@ class BudgetItemViewModel(
         budgetItemRepository.updateBudgetItem(budgetItem.copy(biLocked = true))
     }
 
+    fun updateBudgetItemsForRule(
+        ruleId: Long,
+        budgetName: String,
+        toAccountId: Long,
+        fromAccountId: Long,
+        projectedAmount: Double,
+        isFixed: Boolean,
+        isAutomatic: Boolean,
+        updateTime: String
+    ) = viewModelScope.launch {
+        budgetItemRepository.updateBudgetItemsForRule(
+            ruleId,
+            budgetName,
+            toAccountId,
+            fromAccountId,
+            projectedAmount,
+            isFixed,
+            isAutomatic,
+            updateTime
+        )
+    }
+
     fun getPayDaysActive() = budgetItemRepository.getPayDaysActive()
 
     fun purgeOldBudgetItems(cutoffDate: String) = viewModelScope.launch {

@@ -16,12 +16,24 @@ import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItem
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItemDetailed
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.BudgetItemViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.budgetView.compose.BudgetItemScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
 private const val TAG = SCREEN_BUDGET_ITEM_UPDATE
 
+/**
+ * Stateful composable wrapper screen for editing an existing scheduled [BudgetItem].
+ *
+ * Connects [BudgetItemScreen] with [MainActivity]'s ViewModels. Initializes form fields from cached state,
+ * restores values when returning from budget rule selection ([Screen.BudgetRuleChoose]), account selection ([Screen.AccountChoose]),
+ * or calculator transfers ([Screen.Calculator]), observes active payday date options from [BudgetItemViewModel],
+ * performs field validation, and persists updated budget items using [BudgetItemViewModel].
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels and state management.
+ * @param navController The [NavController] handling screen navigation and backstack routing.
+ */
 @Composable
 fun BudgetItemUpdateScreenWrapper(
     mainActivity: MainActivity,

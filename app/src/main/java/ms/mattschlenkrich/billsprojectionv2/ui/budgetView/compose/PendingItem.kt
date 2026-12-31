@@ -29,6 +29,21 @@ import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunction
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalVisualsFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 
+/**
+ * Composable list item component displaying a summary card for a pending [TransactionDetailed] entry.
+ *
+ * Renders a card containing a decorative side color bar, formatted transaction date, amount, transaction name/note,
+ * and pending to/from account names. Dynamically colors amount text based on credit versus debit classification,
+ * highlights background when selected ([isSelected]), adapts spacing based on list density settings, and supports
+ * tap and haptic long-press gestures.
+ *
+ * @param pending The [TransactionDetailed] entry containing transaction data and account models.
+ * @param selectedAsset Name of the currently selected asset filter, or [ALL_ITEMS].
+ * @param assetList List of available asset account name strings.
+ * @param onTransactionClick Callback triggered when the item card is tapped.
+ * @param onLongClick Callback triggered when the item card is long-pressed.
+ * @param isSelected State indicating whether the pending item is currently selected.
+ */
 @Composable
 fun PendingItem(
     pending: TransactionDetailed,

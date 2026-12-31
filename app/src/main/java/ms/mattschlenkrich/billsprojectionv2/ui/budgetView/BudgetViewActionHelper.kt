@@ -20,8 +20,19 @@ import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItem
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 
+/**
+ * Helper object providing action sheet option list generators for Budget View dashboard operations.
+ */
 object BudgetViewActionHelper {
 
+    /**
+     * Generates action options for the primary add creation menu.
+     *
+     * @param activity The host [MainActivity] used to resolve string resources.
+     * @param onNewBudgetItem Callback executed when selecting to schedule a new budget item.
+     * @param onUnscheduledTransaction Callback executed when selecting to add an unscheduled transaction.
+     * @return List of [ActionOption] items for the add menu.
+     */
     fun getAddOptions(
         activity: MainActivity,
         onNewBudgetItem: () -> Unit,
@@ -39,6 +50,19 @@ object BudgetViewActionHelper {
         )
     }
 
+    /**
+     * Generates action options for interacting with a selected budget item.
+     *
+     * @param activity The host [MainActivity] used to resolve string resources.
+     * @param curBudgetDetailed The [BudgetItemDetailed] item being acted upon.
+     * @param nf The [NumberFunctions] instance used for dollar formatting.
+     * @param onPerformCustom Callback executed when selecting to perform a custom transaction.
+     * @param onPerformFull Callback executed when selecting to perform the full projected amount.
+     * @param onAdjustProjection Callback executed when selecting to adjust the projected item date/amount.
+     * @param onGoToRule Callback executed when selecting to view or edit the item's associated budget rule.
+     * @param onCancelItem Callback executed when selecting to cancel the budget item.
+     * @return List of [ActionOption] items for the budget item menu.
+     */
     fun getBudgetItemOptions(
         activity: MainActivity,
         curBudgetDetailed: BudgetItemDetailed,
@@ -83,6 +107,17 @@ object BudgetViewActionHelper {
         )
     }
 
+    /**
+     * Generates action options for locking or unlocking budget items and payday groups.
+     *
+     * @param activity The host [MainActivity] used to resolve string resources.
+     * @param budgetItemName The name string of the target budget item.
+     * @param onLockItem Callback executed when locking the specific budget item.
+     * @param onUnlockItem Callback executed when unlocking the specific budget item.
+     * @param onLockPayDay Callback executed when locking all budget items for the current payday.
+     * @param onUnlockPayDay Callback executed when unlocking all budget items for the current payday.
+     * @return List of [ActionOption] items for lock operations.
+     */
     fun getLockOptions(
         activity: MainActivity,
         budgetItemName: String,
@@ -111,6 +146,15 @@ object BudgetViewActionHelper {
         )
     }
 
+    /**
+     * Generates action options for interacting with a pending transaction.
+     *
+     * @param activity The host [MainActivity] used to resolve string resources.
+     * @param onComplete Callback executed when completing the pending transaction.
+     * @param onEdit Callback executed when opening the pending transaction for editing.
+     * @param onDelete Callback executed when deleting the pending transaction.
+     * @return List of [ActionOption] items for pending transactions.
+     */
     fun getPendingTransactionOptions(
         activity: MainActivity,
         onComplete: () -> Unit,
@@ -133,6 +177,15 @@ object BudgetViewActionHelper {
         )
     }
 
+    /**
+     * Generates action options for the scheduled expenses header long-press menu.
+     *
+     * @param activity The host [MainActivity] used to resolve string resources.
+     * @param isShowingAll State indicating whether completed/cancelled items are currently visible.
+     * @param onToggleShowAll Callback executed to toggle visibility of completed/cancelled items.
+     * @param onCancelAllRegular Callback executed to cancel all regular (non-payday) items for the payday.
+     * @return List of [ActionOption] items for the scheduled header menu.
+     */
     fun getScheduledHeaderOptions(
         activity: MainActivity,
         isShowingAll: Boolean,

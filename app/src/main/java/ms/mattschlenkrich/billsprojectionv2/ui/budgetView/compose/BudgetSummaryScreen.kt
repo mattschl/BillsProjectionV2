@@ -29,6 +29,21 @@ import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 
+/**
+ * Composable screen that displays categorized, expandable sections for monthly, occasional, and annual budget rules.
+ *
+ * Renders expandable section headers ([BudgetSectionHeader]), section financial summary cards ([BudgetSummary]), and adaptive
+ * single-column or multi-column grids of rule items ([BudgetListItem]). Supports displaying an interactive [ActionBottomSheet]
+ * when action options are provided.
+ *
+ * @param monthlyRules List of [BudgetRuleComplete] entries for regular monthly budget rules.
+ * @param occasionalRules List of [BudgetRuleComplete] entries for occasional budget rules.
+ * @param annualRules List of [BudgetRuleComplete] entries for annual budget rules.
+ * @param onRuleClick Callback triggered when a budget rule item is clicked.
+ * @param sheetTitle Title text displayed in the optional action bottom sheet.
+ * @param sheetOptions List of [ActionOption] items for the action bottom sheet.
+ * @param onSheetDismiss Callback triggered when the action bottom sheet is dismissed.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetSummaryScreen(

@@ -11,6 +11,26 @@ class BudgetItemRepository(private val db: BillsDatabase) {
     suspend fun updateBudgetItem(budgetItem: BudgetItem) =
         db.getBudgetItemDao().updateBudgetItem(budgetItem)
 
+    suspend fun updateBudgetItemsForRule(
+        ruleId: Long,
+        budgetName: String,
+        toAccountId: Long,
+        fromAccountId: Long,
+        projectedAmount: Double,
+        isFixed: Boolean,
+        isAutomatic: Boolean,
+        updateTime: String
+    ) = db.getBudgetItemDao().updateBudgetItemsForRule(
+        ruleId,
+        budgetName,
+        toAccountId,
+        fromAccountId,
+        projectedAmount,
+        isFixed,
+        isAutomatic,
+        updateTime
+    )
+
     suspend fun insertOrReplaceBudgetItem(budgetItem: BudgetItem) =
         db.getBudgetItemDao().insertOrReplaceBudgetItem(budgetItem)
 

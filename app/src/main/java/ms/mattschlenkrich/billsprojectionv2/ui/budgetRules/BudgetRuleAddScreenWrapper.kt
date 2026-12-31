@@ -55,6 +55,14 @@ fun BudgetRuleAddScreenWrapper(
 
     var budgetNameList by remember { mutableStateOf<List<String>>(emptyList()) }
 
+    val transferNum = mainViewModel.getTransferNum()
+    LaunchedEffect(transferNum) {
+        if (transferNum != null && transferNum != 0.0) {
+            state.amount = nf.displayDollars(transferNum)
+            mainViewModel.setTransferNum(0.0)
+        }
+    }
+
     LaunchedEffect(Unit) {
         scope.launch(Dispatchers.IO) {
             budgetNameList = budgetRuleViewModel.getBudgetRuleNameList()

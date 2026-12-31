@@ -63,6 +63,9 @@ class BudgetRuleEditState(
     /** Unique identifier for the budget rule entity. */
     var ruleId by mutableLongStateOf(0L)
 
+    /** Indicates whether the state has been populated from an existing rule. */
+    var isInitialized by mutableStateOf(false)
+
     /**
      * Populates form fields from an existing [BudgetRule] model, optionally applying an amount returned from the calculator.
      *
@@ -71,6 +74,7 @@ class BudgetRuleEditState(
      */
     fun updateFrom(rule: BudgetRule, transferNum: Double? = null) {
         ruleId = rule.ruleId
+        isInitialized = true
         name = rule.budgetRuleName
         amount = nf.displayDollars(
             if (transferNum != null && transferNum != 0.0) transferNum else rule.budgetAmount
@@ -98,21 +102,22 @@ class BudgetRuleEditState(
         val isStartZero =
             trimmedStart == "0" || trimmedStart == "0000-00-00" || trimmedStart.isBlank()
         val finalStart = if (isStartZero) "0" else trimmedStart
-        val finalEnd = if (isStartZero) "0" else endDate.trim()
-        val finalRuleId = if (ruleId == 0L) nf.generateId() else ruleId
+        val trimmedEnd = endDate.trim()
+        val finalEnd = if (trimmedEnd.isEmpty() || trimmedEnd == "0000-00-00") "0" else trimmedEnd
+        val finalRuleId = if (!isInitialized && ruleId == 0L) nf.generateId() else ruleId
         return BudgetRule(
             finalRuleId,
             name.trim(),
             toAccountId,
             fromAccountId,
             nf.getDoubleFromDollars(amount),
-            !isStartZero && isFixed,
-            !isStartZero && isPayDay,
-            !isStartZero && isAuto,
+            isFixed,
+            isPayDay,
+            isAuto,
             finalStart,
             finalEnd,
-            if (isStartZero) 0 else dayOfWeek,
-            if (isStartZero) 0 else frequencyType,
+            dayOfWeek,
+            frequencyType,
             (frequencyCount.toIntOrNull() ?: 1).coerceAtLeast(1),
             (leadDays.toIntOrNull() ?: 0).coerceAtLeast(0),
             false,

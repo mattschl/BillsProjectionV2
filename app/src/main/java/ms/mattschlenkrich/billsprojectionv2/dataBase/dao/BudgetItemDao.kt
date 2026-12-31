@@ -242,6 +242,30 @@ interface BudgetItemDao {
 
     @Query(
         "UPDATE $TABLE_BUDGET_ITEMS " +
+                "SET $BUDGET_ITEM_NAME = :budgetName, " +
+                "$BUDGET_ITEM_TO_ACCOUNT_ID = :toAccountId, " +
+                "$BUDGET_ITEM_FROM_ACCOUNT_ID = :fromAccountId, " +
+                "$BUDGET_ITEM_PROJECTED_AMOUNT = :projectedAmount, " +
+                "$BUDGET_ITEM_IS_FIXED = :isFixed, " +
+                "$BUDGET_ITEM_IS_AUTOMATIC = :isAutomatic, " +
+                "$BUDGET_ITEM_UPDATE_TIME = :updateTime " +
+                "WHERE $BUDGET_ITEM_RULE_ID = :ruleId " +
+                "AND $BUDGET_ITEM_IS_COMPLETED = 0 " +
+                "AND $BUDGET_ITEM_LOCKED = 0"
+    )
+    suspend fun updateBudgetItemsForRule(
+        ruleId: Long,
+        budgetName: String,
+        toAccountId: Long,
+        fromAccountId: Long,
+        projectedAmount: Double,
+        isFixed: Boolean,
+        isAutomatic: Boolean,
+        updateTime: String
+    )
+
+    @Query(
+        "UPDATE $TABLE_BUDGET_ITEMS " +
                 "SET $BUDGET_ITEM_IS_CANCELLED = 1, " +
                 "$BUDGET_ITEM_UPDATE_TIME = :updateTime " +
                 "WHERE $BUDGET_ITEM_PROJECTED_DATE = :projectedDate " +

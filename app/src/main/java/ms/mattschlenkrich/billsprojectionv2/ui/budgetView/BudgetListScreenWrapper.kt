@@ -13,6 +13,7 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_BUDGET_LIST
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRuleDetailed
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.BudgetRuleViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.budgetView.compose.BudgetSummaryScreen
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ManagedActionBottomSheet
@@ -22,6 +23,16 @@ import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
 private const val TAG = SCREEN_BUDGET_LIST
 
+/**
+ * Stateful composable wrapper screen for viewing categorized budget rule lists (Monthly, Occasional, Annual) and summary statistics.
+ *
+ * Observes categorized budget rule records from [BudgetRuleViewModel] for current date projections and presents them via [BudgetSummaryScreen].
+ * Provides an interactive action bottom sheet ([ManagedActionBottomSheet]) when a rule is clicked to view/edit the rule, soft delete it,
+ * or navigate to its analysis summary.
+ *
+ * @param mainActivity The parent [MainActivity] providing access to ViewModels and state management.
+ * @param navController The [NavHostController] handling screen navigation and routing.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetListScreenWrapper(

@@ -11,6 +11,14 @@ import androidx.compose.ui.res.stringResource
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 
+/**
+ * Composable component displaying a 2x2 summary grid of budget projection totals.
+ *
+ * Renders formatted dollar amounts for credits, debits, fixed expenses, and discretionary (other) expenses from [budgetTotals].
+ * Applies theme color highlights (e.g. error colors for debits/fixed expenses, tertiary color for discretionary expenses, and muted alpha for empty totals).
+ *
+ * @param budgetTotals The [BudgetTotals] container holding aggregate projection totals.
+ */
 @Composable
 fun TotalsSection(
     budgetTotals: BudgetTotals,

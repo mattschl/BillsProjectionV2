@@ -27,6 +27,28 @@ import ms.mattschlenkrich.billsprojectionv2.ui.budgetView.BudgetViewCalculations
 import ms.mattschlenkrich.billsprojectionv2.ui.components.DropdownSelector
 import kotlin.math.abs
 
+/**
+ * Composable dashboard header card component for budget projections.
+ *
+ * Provides asset account and payday filter dropdown selectors ([DropdownSelector]), computes net worth when all accounts
+ * are selected, displays account balances and available credit for single asset accounts, shows selection calculation overlays
+ * when items are selected ([showSelectedSum]), and displays overall credit/debit totals via [TotalsSection].
+ *
+ * @param assetList List of available asset account name strings.
+ * @param selectedAsset Name of the currently selected asset filter, or [ALL_ITEMS].
+ * @param onAssetSelected Callback triggered when a new asset filter is chosen.
+ * @param payDayList List of available payday date strings.
+ * @param selectedPayDay The currently selected payday filter date string.
+ * @param onPayDaySelected Callback triggered when a new payday date filter is chosen.
+ * @param curAsset The selected [AccountWithType] entity, or `null` if all assets are selected.
+ * @param budgetTotals The [BudgetTotals] model containing aggregate credit, debit, fixed, and variable totals.
+ * @param pendingAmount Total monetary sum of pending transactions.
+ * @param onAccountClick Callback triggered when tapping the account balance text area.
+ * @param selectedSum Aggregate monetary sum of selected items. Defaults to `0.0`.
+ * @param showSelectedSum Flag indicating whether to display the selected items sum row. Defaults to `false`.
+ * @param earliestPayDay Optional date string of the earliest active payday.
+ * @param allAccounts List of all available [AccountWithType] entities for net worth calculation.
+ */
 @Composable
 fun SummaryCard(
     assetList: List<String>,
