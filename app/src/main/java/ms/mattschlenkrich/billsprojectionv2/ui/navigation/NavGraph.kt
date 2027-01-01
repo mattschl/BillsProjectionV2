@@ -32,6 +32,17 @@ import ms.mattschlenkrich.billsprojectionv2.ui.transactions.TransactionSplitScre
 import ms.mattschlenkrich.billsprojectionv2.ui.transactions.TransactionUpdateScreenWrapper
 import ms.mattschlenkrich.billsprojectionv2.ui.transactions.TransactionViewScreenWrapper
 
+/**
+ * Top-level Jetpack Compose [NavHost] navigation graph defining all application screen routes and destinations.
+ *
+ * Configures navigation for main pager screens, account management, transaction operations,
+ * budget rules, calculator tools, settings, and help screens.
+ *
+ * @param navController The [NavHostController] governing navigation transitions.
+ * @param activity The host [MainActivity] instance passed to screen composable wrappers.
+ * @param pagerState The [PagerState] tracking the active page in [MainPagerScreen].
+ * @param modifier The [Modifier] applied to the [NavHost] layout container.
+ */
 @Composable
 fun NavGraph(
     navController: NavHostController,

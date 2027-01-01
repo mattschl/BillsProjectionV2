@@ -22,10 +22,19 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 
+/**
+ * An alert dialog composable for creating or updating the application protection password.
+ *
+ * Prompts the user to enter and confirm a new password, validates that inputs are non-empty and matching,
+ * and passes the validated password string to [onPasswordSet].
+ *
+ * @param onDismiss Callback invoked when the user cancels or dismisses the dialog.
+ * @param onPasswordSet Callback invoked with the new password string upon validation and confirmation.
+ */
 @Composable
 fun SetPasswordDialog(
     onDismiss: () -> Unit,
-    onPasswordSet: (String) -> Unit
+    onPasswordSet: (String) -> Unit,
 ) {
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }

@@ -17,6 +17,13 @@ import androidx.compose.ui.unit.dp
 import ms.mattschlenkrich.billsprojectionv2.BuildConfig
 import ms.mattschlenkrich.billsprojectionv2.R
 
+/**
+ * A scrollable help and instructions screen composable.
+ *
+ * Displays application title, version/build metadata, and detailed help sections
+ * covering key application features including general usage, budget view, transactions,
+ * accounts, analysis, budget rules, budget list summary, and cloud sync.
+ */
 @Composable
 fun HelpScreenWrapper() {
     Column(

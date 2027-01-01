@@ -22,11 +22,22 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.functions.SecurityUtils
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 
+/**
+ * An alert dialog composable that prompts the user to verify their current password
+ * before executing sensitive security or settings actions.
+ *
+ * Validates the entered password against [passwordHash] or [BuildConfig.FAILSAFE_PASSWORD]
+ * using [SecurityUtils.hashPassword].
+ *
+ * @param passwordHash The expected hashed password string to validate against.
+ * @param onDismiss Callback invoked when the user cancels or dismisses the dialog.
+ * @param onConfirmed Callback invoked when the password is successfully verified.
+ */
 @Composable
 fun ConfirmPasswordDialog(
     passwordHash: String,
     onDismiss: () -> Unit,
-    onConfirmed: () -> Unit
+    onConfirmed: () -> Unit,
 ) {
     var password by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }

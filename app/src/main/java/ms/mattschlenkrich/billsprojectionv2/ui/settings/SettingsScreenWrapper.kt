@@ -36,9 +36,18 @@ import ms.mattschlenkrich.billsprojectionv2.ui.settings.compose.FontSizeOption
 import ms.mattschlenkrich.billsprojectionv2.ui.settings.compose.SetPasswordDialog
 import ms.mattschlenkrich.billsprojectionv2.ui.settings.compose.ThemeOption
 
+/**
+ * A scrollable settings screen composable allowing users to customize app options.
+ *
+ * Provides configuration options for app theme mode, font size scale, column count preferences,
+ * list item density, default startup account filter, automated sync reminder intervals,
+ * budget update prediction reminder intervals, and password protection security options.
+ *
+ * @param mainActivity The host [MainActivity] instance.
+ */
 @Composable
 fun SettingsScreenWrapper(
-    mainActivity: MainActivity
+    mainActivity: MainActivity,
 ) {
     val settingsManager = remember { SettingsManager(mainActivity) }
     val initialSettings = remember { settingsManager.getSettings() }
@@ -347,38 +356,50 @@ fun SettingsScreenWrapper(
     }
 }
 
+/**
+ * Saves the selected list item density preference and triggers activity recreation to re-render UI.
+ */
 private fun updateListDensityPreference(
     densityPref: String,
     settingsManager: SettingsManager,
-    mainActivity: MainActivity
+    mainActivity: MainActivity,
 ) {
     val settings = settingsManager.getSettings()
     settingsManager.saveSettings(settings.copy(listDensityPreference = densityPref))
     mainActivity.recreate()
 }
 
+/**
+ * Saves the selected column count preference to application settings.
+ */
 private fun updateColumnPreference(
     columnPref: String,
-    settingsManager: SettingsManager
+    settingsManager: SettingsManager,
 ) {
     val settings = settingsManager.getSettings()
     settingsManager.saveSettings(settings.copy(columnPreference = columnPref))
 }
 
+/**
+ * Saves the selected font size scaling preference and triggers activity recreation to re-render UI.
+ */
 private fun updateFontSize(
     fontSize: String,
     settingsManager: SettingsManager,
-    mainActivity: MainActivity
+    mainActivity: MainActivity,
 ) {
     val settings = settingsManager.getSettings()
     settingsManager.saveSettings(settings.copy(fontSize = fontSize))
     mainActivity.recreate()
 }
 
+/**
+ * Saves the selected theme mode preference and triggers activity recreation to re-render UI.
+ */
 private fun updateThemeMode(
     themeMode: String,
     settingsManager: SettingsManager,
-    mainActivity: MainActivity
+    mainActivity: MainActivity,
 ) {
     val settings = settingsManager.getSettings()
     settingsManager.saveSettings(settings.copy(themeMode = themeMode))

@@ -24,6 +24,17 @@ import androidx.compose.ui.res.stringResource
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
 
+/**
+ * A top app bar composable featuring a title header, optional back navigation button,
+ * direct sync option, and a settings overflow menu with nested sub-menus for budget management,
+ * app settings, help, and privacy policy.
+ *
+ * @param title The title text string displayed in the top bar header.
+ * @param showBackButton When true, displays a back arrow navigation icon button.
+ * @param onBackClick Callback invoked when the back navigation button is clicked.
+ * @param onSyncClick Callback invoked when the Sync option is selected from the menu.
+ * @param onMenuItemClick Callback invoked with the selected menu item's action resource ID.
+ */
 @Composable
 fun MainTopBar(
     title: String,

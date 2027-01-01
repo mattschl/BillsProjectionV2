@@ -14,11 +14,19 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectFieldDefaults
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 
+/**
+ * A bottom navigation bar composable displaying primary navigation tabs for the main app views
+ * (Budget View, Transactions, Accounts, Analysis, and Budget Rules).
+ *
+ * @param pagerState The [PagerState] tracking the current active page in the main screen pager.
+ * @param currentRoute The route string of the current destination in the navigation hierarchy.
+ * @param onItemSelected Callback invoked with the index of the selected navigation tab when tapped.
+ */
 @Composable
 fun MainBottomBar(
     pagerState: PagerState,
     currentRoute: String?,
-    onItemSelected: (Int) -> Unit
+    onItemSelected: (Int) -> Unit,
 ) {
     val items = listOf(
         Triple(R.string.title_budget_view, R.drawable.ic_budget_view, Screen.BudgetView.route),
@@ -39,7 +47,7 @@ fun MainBottomBar(
                     )
                 },
                 label = { Text(stringResource(labelRes), softWrap = false) },
-                selected = (currentRoute == route) || (currentRoute == Screen.MainPager.route && pagerState.currentPage == index),
+                selected = (currentRoute == route) || (currentRoute == Screen.MainPager.route && (pagerState.currentPage == index)),
                 onClick = { onItemSelected(index) }
             )
         }

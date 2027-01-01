@@ -48,6 +48,16 @@ import ms.mattschlenkrich.billsprojectionv2.ui.sync.SyncActivity
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
+/**
+ * Main application UI container screen composable.
+ *
+ * Integrates [MainTopBar], [MainBottomBar], and [NavGraph] within a Material 3 [Scaffold].
+ * Handles top app bar title updates, navigation pager synchronizations, IME keyboard visibility,
+ * automated sync warning dialogs, budget predictions update reminders, and progress loading dialogs.
+ *
+ * @param activity The host [MainActivity] instance managing ViewModels, settings, and menu actions.
+ * @param isFirstRun True if the app is launched for the first time, directing users to the help screen.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MainScreen(

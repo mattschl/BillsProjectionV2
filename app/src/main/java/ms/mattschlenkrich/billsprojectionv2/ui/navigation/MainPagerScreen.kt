@@ -12,11 +12,23 @@ import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.transactions.TransactionAnalysisScreenWrapper
 import ms.mattschlenkrich.billsprojectionv2.ui.transactions.TransactionViewScreenWrapper
 
+/**
+ * A horizontal pager composable container enabling swipe navigation between the five primary app screens:
+ * 1. Budget View ([BudgetViewScreenWrapper])
+ * 2. Transactions ([TransactionViewScreenWrapper])
+ * 3. Accounts ([AccountViewScreenWrapper])
+ * 4. Transaction Analysis ([TransactionAnalysisScreenWrapper])
+ * 5. Budget Rules ([BudgetRuleScreenWrapper])
+ *
+ * @param activity The host [MainActivity] instance.
+ * @param navController The [NavHostControllerWrapper] managing screen navigation.
+ * @param pagerState The [PagerState] controlling horizontal swiping and active page state.
+ */
 @Composable
 fun MainPagerScreen(
     activity: MainActivity,
     navController: NavHostControllerWrapper,
-    pagerState: PagerState
+    pagerState: PagerState,
 ) {
     HorizontalPager(
         state = pagerState,
@@ -33,5 +45,9 @@ fun MainPagerScreen(
     }
 }
 
-// Helper to pass the NavHostController without conflicts in wrapper signatures
+/**
+ * A wrapper data class for [androidx.navigation.NavHostController] used to prevent parameter signature conflicts.
+ *
+ * @property controller The underlying [androidx.navigation.NavHostController].
+ */
 data class NavHostControllerWrapper(val controller: androidx.navigation.NavHostController)

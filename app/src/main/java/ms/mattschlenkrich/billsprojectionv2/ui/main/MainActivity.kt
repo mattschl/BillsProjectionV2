@@ -124,6 +124,12 @@ class MainActivity : AppCompatActivity() {
     /** State indicating whether the user has successfully authenticated. */
     private var isAuthenticated = mutableStateOf(value = false)
 
+    /**
+     * Initializes the activity, enables edge-to-edge layout, verifies password protection,
+     * configures ViewModel instances, and sets up the root Compose UI content.
+     *
+     * @param savedInstanceState Saved state bundle from a previous activity instance, if available.
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         setTheme(R.style.Theme_BillsProjectionV2)
@@ -325,11 +331,19 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Called when the activity resumes into the foreground.
+     */
     override fun onResume() {
         super.onResume()
         Log.d(TAG, "onResume called")
     }
 
+    /**
+     * Called when a new intent is delivered to this existing activity instance.
+     *
+     * @param intent The new intent delivered to the activity.
+     */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
