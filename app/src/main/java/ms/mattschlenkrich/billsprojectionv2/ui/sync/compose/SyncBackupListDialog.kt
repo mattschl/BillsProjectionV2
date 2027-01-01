@@ -31,6 +31,24 @@ import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.sync.DriveFileMeta
 import java.io.File
 
+/**
+ * An alert dialog composable that lists available local and Google Drive cloud database backup files.
+ *
+ * Supports multi-selection for batch downloading cloud backups (`isDownloadMode = true`)
+ * or single-selection for restoring local/cloud database backups (`isDownloadMode = false`),
+ * along with cloud backup deletion capabilities.
+ *
+ * @param isDownloadMode True if configuring batch backup downloads; false if selecting a backup to restore.
+ * @param localBackups List of local backup [File] instances stored on the device.
+ * @param availableBackups List of cloud backup [DriveFileMeta] metadata items from Google Drive.
+ * @param selectedBackups Set of selected backup file names when in download mode.
+ * @param onSelectedBackupsChange Callback invoked when selection set changes in download mode.
+ * @param onSelectLocalBackup Callback invoked when selecting a local backup file to restore.
+ * @param onSelectCloudBackup Callback invoked when selecting a cloud backup file name to restore.
+ * @param onDeleteBackup Callback invoked when tapping the delete button for a cloud backup.
+ * @param onDownloadConfirm Callback invoked to start downloading selected cloud backups.
+ * @param onDismiss Callback invoked when dismissing or cancelling the dialog.
+ */
 @Composable
 fun SyncBackupListDialog(
     isDownloadMode: Boolean,

@@ -17,6 +17,20 @@ import java.time.LocalDate
 
 private const val TAG = "SyncManager"
 
+/**
+ * Core manager class coordinating multi-device database synchronization, backup management,
+ * cloud restoration, database repair, and stale backup cleanup policies.
+ *
+ * @param application The [Application] context instance.
+ * @param deviceId Unique numeric ID for the current device.
+ * @param driveServiceHelper Authenticated [DriveServiceHelper] instance.
+ * @param df [DateFunctions] utility instance for date and timestamp calculations.
+ * @param nf [NumberFunctions] utility instance for ID generation and number calculations.
+ * @param onProgressUpdate Callback invoked to display sync status updates in the UI.
+ * @param onConflict Suspend callback invoked when record merge conflicts require user resolution.
+ * @param onTransactionWarning Callback invoked when new transactions are merged into the database.
+ * @param onSyncError Callback invoked when a recoverable sync error occurs.
+ */
 class SyncManager(
     private val application: Application,
     private val deviceId: Long,
@@ -32,6 +46,15 @@ class SyncManager(
 
     private val backupDir = File(application.cacheDir, "backup").apply { mkdirs() }
 
+    /**
+     * Executes the main multi-device synchronization flow.
+     *
+     * Handles lock file creation and evaluation, fetches remote backups newer than the last local sync timestamp,
+     * merges backup tables using [DatabaseSyncHelper], purges obsolete records, forces a WAL database checkpoint,
+     * uploads the merged database, cleans up stale backups, and logs sync history.
+     *
+     * @return A [Pair] containing the sync status string (e.g. "Success", "Busy", "Error") and a detailed sync report summary string.
+     */
     suspend fun performSync(): Pair<String, String> {
         var status = "Failed"
         val syncReport = StringBuilder("Sync Report:\n")
@@ -185,6 +208,11 @@ class SyncManager(
         return status to syncReport.toString()
     }
 
+    /**
+     * Fetches metadata for all database backup files currently stored in Google Drive `appDataFolder`.
+     *
+     * @return A list of [DriveFileMeta] metadata items ordered descending by file name/timestamp.
+     */
     suspend fun getAvailableBackups(): List<DriveFileMeta> {
         val allFiles = driveServiceHelper.queryFiles()
         return allFiles.files?.asSequence()
@@ -194,12 +222,23 @@ class SyncManager(
             ?.toList() ?: emptyList()
     }
 
+    /**
+     * Retrieves all cached database backup files stored in the local backup directory.
+     *
+     * @return A list of local backup [File] instances ordered descending by file name.
+     */
     fun getLocalBackups(): List<File> {
         return backupDir.listFiles()?.asSequence()?.filter {
             it.name.startsWith("bills2_") && it.name.endsWith(".db")
         }?.sortedByDescending { it.name }?.toList() ?: emptyList()
     }
 
+    /**
+     * Deletes a specified cloud backup file and its associated WAL/SHM auxiliary files from Google Drive.
+     *
+     * @param file The [DriveFileMeta] metadata of the cloud backup to delete.
+     * @return A success status message string.
+     */
     suspend fun deleteBackup(file: DriveFileMeta): String {
         onProgressUpdate("Deleting ${file.name}...")
         try {
@@ -220,6 +259,12 @@ class SyncManager(
         }
     }
 
+    /**
+     * Downloads a specified database backup file and its associated WAL/SHM files from Google Drive to the local backup directory.
+     *
+     * @param fileName Name of the backup file on Drive to download.
+     * @return A success status message string.
+     */
     suspend fun downloadBackup(fileName: String): String {
         onProgressUpdate("Downloading $fileName...")
         val allFiles = driveServiceHelper.queryFiles()
@@ -238,6 +283,12 @@ class SyncManager(
         return "Downloaded $fileName to local backup folder."
     }
 
+    /**
+     * Downloads a specific backup file from Google Drive and performs a record-level database restoration.
+     *
+     * @param fileName Name of the cloud backup file to restore.
+     * @return A success message detailing total restored record counts.
+     */
     suspend fun restoreSpecific(fileName: String): String {
         Log.d(TAG, "Starting restore of $fileName (Cloud)")
         onProgressUpdate("Downloading $fileName...")
@@ -272,11 +323,22 @@ class SyncManager(
         }
     }
 
+    /**
+     * Performs a record-level database restoration from a specified local backup [File].
+     *
+     * @param file The local backup [File] containing SQLite database records.
+     * @return A success message detailing total restored record counts.
+     */
     suspend fun restoreLocal(file: File): String {
         Log.d(TAG, "Starting record-level restore of local file: ${file.name}")
         return restoreFromFile(file, file.name)
     }
 
+    /**
+     * Repairs local SQLite database metadata (`room_master_table` identity hash, view definitions, and WAL checkpoint).
+     *
+     * @return A status message describing the repair result.
+     */
     suspend fun repairLocalDatabase(): String {
         return withContext(Dispatchers.IO) {
             try {
@@ -314,6 +376,13 @@ class SyncManager(
         }
     }
 
+    /**
+     * Internal helper that clears local database tables and copies records from a backup database file [dbFile].
+     *
+     * @param dbFile Local SQLite database file containing backup data.
+     * @param displayName Display label for the backup file.
+     * @return A status message reporting total copied records.
+     */
     private suspend fun restoreFromFile(
         dbFile: File,
         displayName: String,
@@ -399,6 +468,13 @@ class SyncManager(
         }
     }
 
+    /**
+     * Downloads and merges a single remote backup SQLite file into the local Room database using [DatabaseSyncHelper].
+     *
+     * @param file Remote Google Drive file entry to process.
+     * @param allFiles Pre-fetched [FileList] used to resolve auxiliary WAL/SHM files.
+     * @return A status message string detailing merged record counts.
+     */
     private suspend fun processBackupFile(
         file: com.google.api.services.drive.model.File,
         allFiles: FileList,
@@ -459,6 +535,11 @@ class SyncManager(
         return result
     }
 
+    /**
+     * Manually forces a full WAL checkpoint and uploads current local database state to Google Drive.
+     *
+     * @return A status message containing the created Drive backup file name.
+     */
     suspend fun manualUpload(): String {
         Log.d(TAG, "Starting manual upload of current database.")
         onProgressUpdate("Preparing database...")
@@ -486,6 +567,12 @@ class SyncManager(
         }
     }
 
+    /**
+     * Low-level helper that copies database, WAL, and SHM files to a temporary location and uploads them to Google Drive.
+     *
+     * @param timestamp File timestamp string used to format the Drive backup file name.
+     * @return The created base file name on Drive.
+     */
     private suspend fun performUpload(timestamp: String): String {
         return withContext(Dispatchers.IO) {
             val dbName = "bills2.db"
@@ -515,6 +602,13 @@ class SyncManager(
         }
     }
 
+    /**
+     * Purges stale cloud backups from Google Drive while keeping the 3 newest backups
+     * and preserving machine-specific sync history anchor points.
+     *
+     * @param fileList Pre-fetched list of files on Google Drive.
+     * @param appDb Local [BillsDatabase] reference used to query sync history.
+     */
     private suspend fun cleanupOldBackups(
         fileList: List<com.google.api.services.drive.model.File>,
         appDb: BillsDatabase,
@@ -553,6 +647,13 @@ class SyncManager(
         }
     }
 
+    /**
+     * Inserts a record into the local `SyncHistory` database table.
+     *
+     * @param time Sync execution timestamp string.
+     * @param status Sync status result string (e.g. "Success", "Error").
+     * @param records Summary log text describing processed records and events.
+     */
     private suspend fun logSyncHistory(time: String, status: String, records: String) {
         withContext(Dispatchers.IO) {
             try {

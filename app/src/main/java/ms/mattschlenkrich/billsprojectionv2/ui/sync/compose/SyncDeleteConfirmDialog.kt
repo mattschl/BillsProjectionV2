@@ -9,6 +9,15 @@ import androidx.compose.ui.res.stringResource
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.ui.sync.DriveFileMeta
 
+/**
+ * A confirmation alert dialog composable presented before deleting a backup file from Google Drive.
+ *
+ * Warns the user that deleting the backup file and associated cloud metadata is permanent and cannot be undone.
+ *
+ * @param meta The [DriveFileMeta] metadata representing the Google Drive file to delete.
+ * @param onDismiss Callback invoked when the user cancels or dismisses the dialog.
+ * @param onConfirm Callback invoked when the user confirms file deletion.
+ */
 @Composable
 fun SyncDeleteConfirmDialog(
     meta: DriveFileMeta,

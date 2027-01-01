@@ -24,10 +24,20 @@ import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.sync.ConflictChoice
 import ms.mattschlenkrich.billsprojectionv2.ui.sync.ConflictInfo
 
+/**
+ * An alert dialog composable presented during cloud database sync when a data conflict occurs
+ * between local device data and Google Drive cloud data.
+ *
+ * Displays details comparing local and cloud timestamps and device IDs, and provides controls
+ * to keep local data, overwrite with Drive data, or apply the selected decision to all remaining conflicts.
+ *
+ * @param info The [ConflictInfo] object containing conflict metadata (table, name, local/drive IDs and times).
+ * @param onChoice Callback invoked with the chosen [ConflictChoice] and a boolean indicating if `applyToAll` is checked.
+ */
 @Composable
 fun ConflictDialog(
     info: ConflictInfo,
-    onChoice: (ConflictChoice, Boolean) -> Unit
+    onChoice: (ConflictChoice, Boolean) -> Unit,
 ) {
     var applyToAll by remember { mutableStateOf(false) }
 

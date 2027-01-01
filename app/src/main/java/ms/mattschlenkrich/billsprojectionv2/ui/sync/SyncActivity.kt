@@ -53,6 +53,13 @@ import kotlin.time.Duration.Companion.milliseconds
 
 private const val TAG: String = "SyncActivity"
 
+/**
+ * Host activity for Google Drive database synchronization, backup management, and data restoration.
+ *
+ * Manages Google account sign-in options (Credential Manager and legacy account picker),
+ * OAuth permission recovery, notification permission requests, Drive service initialization,
+ * and hosts the Compose [SyncScreen] layout.
+ */
 class SyncActivity : ComponentActivity() {
 
     private val viewModel: SyncViewModel by viewModels()
@@ -69,6 +76,9 @@ class SyncActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Checks and requests notification permissions on Android 13+ (API 33).
+     */
     private fun checkNotificationPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
@@ -77,6 +87,12 @@ class SyncActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Initializes the activity, sets up Credential Manager, requests notification permissions,
+     * attempts automatic Drive service connection if an account is saved, and renders [SyncScreen].
+     *
+     * @param savedInstanceState Saved activity instance bundle, if available.
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -234,6 +250,9 @@ class SyncActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Clears the current Google Drive account settings, disconnects the ViewModel, and resets state.
+     */
     private fun disconnectAccount() {
         val settingsManager = SettingsManager(this)
         val settings = settingsManager.getSettings()
@@ -243,6 +262,13 @@ class SyncActivity : ComponentActivity() {
         Toast.makeText(this, "Disconnected from Google account", Toast.LENGTH_SHORT).show()
     }
 
+    /**
+     * Logs errors and handles user-recoverable OAuth permission requests by prompting for authorization.
+     *
+     * @param message Descriptive error message string.
+     * @param e Exception thrown during the sync operation.
+     * @param action Pending action callback to retry upon successful auth recovery.
+     */
     private fun handleError(message: String, e: Exception, action: (() -> Unit)) {
         Log.e(TAG, message, e)
         if (e is UserRecoverableAuthIOException) {
@@ -279,6 +305,9 @@ class SyncActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Initiates Google ID token sign-in using AndroidX Credential Manager.
+     */
     private fun signInWithCredentialManager() {
         lifecycleScope.launch {
             val googleIdOption = GetGoogleIdOption.Builder()
@@ -309,6 +338,9 @@ class SyncActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Launches the legacy [AccountManager] system account chooser dialog.
+     */
     private fun signInWithAccountPicker() {
         val intent = AccountManager.newChooseAccountIntent(
             null, null, arrayOf("com.google"), null, null, null, null
@@ -316,6 +348,11 @@ class SyncActivity : ComponentActivity() {
         legacySignInLauncher.launch(intent)
     }
 
+    /**
+     * Initializes the [DriveServiceHelper] with the authenticated [email] address and persists settings.
+     *
+     * @param email Google account email address.
+     */
     private fun initializeDriveService(email: String) {
         val account = Account(email, "com.google")
         try {
@@ -338,6 +375,9 @@ class SyncActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Generates a 16-byte random URL-safe base64 nonce string for Credential Manager ID token requests.
+     */
     private fun generateNonce() = Base64.encodeToString(
         ByteArray(16).apply { SecureRandom().nextBytes(this) },
         Base64.URL_SAFE

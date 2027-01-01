@@ -29,6 +29,20 @@ import kotlin.math.abs
 
 private const val TAG = "DatabaseSyncHelper"
 
+/**
+ * Helper class managing database synchronization between local Room database tables
+ * and an external SQLite backup database file (e.g. from Google Drive).
+ *
+ * Provides generic table merge logic ([syncTable]) with timestamp comparison, conflict detection,
+ * and specific table synchronizers for Account Types, Accounts, Budget Rules, Transactions, Budget Items,
+ * Sync History, and Prediction Update History.
+ *
+ * @param appDb The active local [BillsDatabase] instance.
+ * @param df [DateFunctions] utility instance for date parsing and formatting.
+ * @param onConflict Suspend callback invoked when a data conflict arises requiring user resolution.
+ * @param onSyncError Callback invoked when a recoverable error occurs during record processing.
+ * @param isRestore True if performing a complete database restore; false for incremental synchronization.
+ */
 class DatabaseSyncHelper(
     private val appDb: BillsDatabase,
     private val df: DateFunctions,
@@ -37,6 +51,13 @@ class DatabaseSyncHelper(
     private val isRestore: Boolean = false,
 ) {
 
+    /**
+     * Safely reads a string value from an SQLite [cursor] column without throwing exceptions on null or missing columns.
+     *
+     * @param cursor The active database cursor.
+     * @param columnName The name of the column to extract.
+     * @return The string value of the column, or an empty string if null or missing.
+     */
     private fun getStringSafe(cursor: android.database.Cursor, columnName: String): String {
         return try {
             val index = cursor.getColumnIndexOrThrow(columnName)
@@ -46,6 +67,29 @@ class DatabaseSyncHelper(
         }
     }
 
+    /**
+     * Generic table synchronization routine comparing external [backupDb] table records with local database state.
+     *
+     * Iterates over external cursor records, maps them to model items, compares timestamps against existing local records,
+     * resolves naming/duplicate conflicts via [onConflict], and performs inserts or updates.
+     *
+     * @param T The model item data type.
+     * @param backupDb External SQLite database container being synced from.
+     * @param tableName Name of the database table to synchronize.
+     * @param mapCursorToItem Function mapping SQLite cursor columns to model item [T].
+     * @param getExistingLocalMap Optional lambda returning a map of existing local items for bulk lookup performance.
+     * @param getItemKey Lambda extracting unique key for item matching.
+     * @param getExistingById Lambda attempting to find an existing local item by primary ID.
+     * @param getExistingByName Optional lambda attempting to find an existing local item by name.
+     * @param getUpdateTime Lambda extracting update timestamp string from item [T].
+     * @param getName Optional lambda extracting display name from item [T].
+     * @param getId Optional lambda extracting primary ID from item [T].
+     * @param insert Suspend lambda executing local database insertion.
+     * @param update Suspend lambda executing local database update.
+     * @param rename Optional suspend lambda renaming existing local items on conflict.
+     * @param copyWithName Optional lambda creating a copy of item [T] with an updated name.
+     * @return A [Pair] containing count of (inserts, updates).
+     */
     suspend fun <T> syncTable(
         backupDb: SQLiteDatabase,
         tableName: String,
@@ -139,6 +183,12 @@ class DatabaseSyncHelper(
         return Pair(inserts, updates)
     }
 
+    /**
+     * Synchronizes account types ([TABLE_ACCOUNT_TYPES]) from external database to local database.
+     *
+     * @param backupDb External backup SQLite database.
+     * @return A [Pair] containing (inserts, updates) count.
+     */
     suspend fun syncAccountTypes(backupDb: SQLiteDatabase): Pair<Int, Int> {
         return syncTable(
             backupDb = backupDb,
@@ -175,6 +225,12 @@ class DatabaseSyncHelper(
         ) { item, name -> item.copy(accountType = name) }
     }
 
+    /**
+     * Synchronizes accounts ([TABLE_ACCOUNTS]) from external database to local database.
+     *
+     * @param backupDb External backup SQLite database.
+     * @return A [Pair] containing (inserts, updates) count.
+     */
     suspend fun syncAccounts(backupDb: SQLiteDatabase): Pair<Int, Int> {
         return syncTable(
             backupDb = backupDb,
@@ -207,6 +263,12 @@ class DatabaseSyncHelper(
         ) { item, name -> item.copy(accountName = name) }
     }
 
+    /**
+     * Synchronizes budget rules ([TABLE_BUDGET_RULES]) from external database to local database.
+     *
+     * @param backupDb External backup SQLite database.
+     * @return A [Pair] containing (inserts, updates) count.
+     */
     suspend fun syncBudgetRules(backupDb: SQLiteDatabase): Pair<Int, Int> {
         return syncTable(
             backupDb = backupDb,
@@ -249,6 +311,13 @@ class DatabaseSyncHelper(
         ) { item, name -> item.copy(budgetRuleName = name) }
     }
 
+    /**
+     * Synchronizes transaction records ([TABLE_TRANSACTION]) from external database to local database.
+     * Checks for duplicate transactions occurring within a 2-day window and triggers conflict callbacks.
+     *
+     * @param backupDb External backup SQLite database.
+     * @return A [Pair] containing (inserts, updates) count.
+     */
     suspend fun syncTransactions(backupDb: SQLiteDatabase): Pair<Int, Int> {
         return syncTable(
             backupDb = backupDb,
@@ -360,6 +429,12 @@ class DatabaseSyncHelper(
         )
     }
 
+    /**
+     * Synchronizes budget item projections ([TABLE_BUDGET_ITEMS]) from external database to local database.
+     *
+     * @param backupDb External backup SQLite database.
+     * @return A [Pair] containing (inserts, updates) count.
+     */
     suspend fun syncBudgetItems(backupDb: SQLiteDatabase): Pair<Int, Int> {
         return syncTable(
             backupDb = backupDb,
@@ -400,6 +475,12 @@ class DatabaseSyncHelper(
         )
     }
 
+    /**
+     * Synchronizes sync history logs ([TABLE_SYNC_HISTORY]) from external database to local database.
+     *
+     * @param backupDb External backup SQLite database.
+     * @return A [Pair] containing (inserts, updates) count.
+     */
     suspend fun syncSyncHistory(backupDb: SQLiteDatabase): Pair<Int, Int> {
         return syncTable(
             backupDb = backupDb,
@@ -426,6 +507,12 @@ class DatabaseSyncHelper(
         )
     }
 
+    /**
+     * Synchronizes prediction update history logs ([TABLE_PREDICTION_UPDATE_HISTORY]) from external database to local database.
+     *
+     * @param backupDb External backup SQLite database.
+     * @return A [Pair] containing (inserts, updates) count.
+     */
     suspend fun syncPredictionUpdateHistory(backupDb: SQLiteDatabase): Pair<Int, Int> {
         return syncTable(
             backupDb = backupDb,

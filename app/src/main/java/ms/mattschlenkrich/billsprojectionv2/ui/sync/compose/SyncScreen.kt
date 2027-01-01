@@ -48,6 +48,27 @@ import ms.mattschlenkrich.billsprojectionv2.ui.sync.DriveFileMeta
 import ms.mattschlenkrich.billsprojectionv2.ui.sync.SyncViewModel
 import java.io.File
 
+/**
+ * Main composable screen for Google Drive database synchronization and cloud backup management.
+ *
+ * Provides controls for connecting/disconnecting Google Drive accounts, editing sync document content,
+ * executing full database syncs, downloading backups, performing cloud restorations, repairing local databases,
+ * resolving sync conflicts, and monitoring sync progress.
+ *
+ * @param viewModel The [SyncViewModel] managing sync state, conflict resolutions, and backup lists.
+ * @param onBack Callback invoked to exit the sync screen.
+ * @param onConnect Callback invoked to connect to Google Drive via Credential Manager / Google Sign-In.
+ * @param onConnectLegacy Callback invoked to connect via legacy Drive authorization flow.
+ * @param onDisconnect Callback invoked to disconnect the Google Drive account.
+ * @param onSync Callback invoked to start full database synchronization.
+ * @param onRestore Callback invoked to restore local database from a cloud backup file name.
+ * @param onRestoreLocal Callback invoked to restore local database from a local [File] backup.
+ * @param onRepairLocal Callback invoked to run local database repair operations.
+ * @param onUploadNow Callback invoked to force upload current local state to Drive.
+ * @param onDeleteBackup Callback invoked to delete a specified cloud backup from Drive.
+ * @param onDeleteOtherBackups Callback invoked to purge all other cloud backups except the specified active backup.
+ * @param onDownloadBackups Callback invoked to download a list of selected cloud backup file names locally.
+ */
 @Composable
 fun SyncScreen(
     viewModel: SyncViewModel,

@@ -22,6 +22,14 @@ import java.io.File
 
 private const val TAG = "SyncViewModel"
 
+/**
+ * ViewModel managing state and user actions for database synchronization, backup querying,
+ * local/cloud database restoration, manual state uploading, and database repair.
+ *
+ * Observes reactive state flows from [SyncStateHolder] and delegates work to [SyncService] or [SyncManager].
+ *
+ * @param application The [Application] context instance.
+ */
 class SyncViewModel(application: Application) : AndroidViewModel(application) {
 
     var driveServiceHelper by mutableStateOf<DriveServiceHelper?>(null)
@@ -84,6 +92,10 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Loads the initial document content string, including version metadata,
+     * last sync timestamp for this device, and help text instructions.
+     */
     fun loadInitialDocContent() {
         viewModelScope.launch(Dispatchers.IO) {
             val lastSyncUtc = try {
@@ -127,6 +139,12 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Handles the user's conflict choice selection from the conflict resolution dialog.
+     *
+     * @param choice The selected [ConflictChoice].
+     * @param applyToAll If true, applies [choice] to all remaining conflicts during the current sync.
+     */
     fun onConflictChoice(choice: ConflictChoice, applyToAll: Boolean) {
         if (applyToAll) {
             applyToAllChoice = choice
@@ -136,11 +154,17 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         showConflictDialog = null
     }
 
+    /**
+     * Disconnects the current Drive service helper and resets backup timestamp state.
+     */
     fun disconnect() {
         driveServiceHelper = null
         lastBackupTime = null
     }
 
+    /**
+     * Queries local database stats and Google Drive file entries, updating [docContent] with the generated report.
+     */
     fun queryDriveFiles() {
         progressMessage = "Querying local & cloud..."
         viewModelScope.launch {
@@ -215,6 +239,9 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Fetches the timestamp of the latest database backup file stored on Google Drive.
+     */
     fun fetchLastBackupTime() {
         val helper = driveServiceHelper ?: return
         viewModelScope.launch {
@@ -237,6 +264,12 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Initiates database synchronization via [SyncService] (falling back to in-process execution if needed).
+     *
+     * @param onSuccess Callback invoked when synchronization completes successfully.
+     * @param onError Callback invoked when synchronization encounters an error.
+     */
     fun sync(onSuccess: () -> Unit, onError: (String, Exception, (() -> Unit)) -> Unit) {
         progressMessage = "Synchronizing..."
         applyToAllChoice = null
@@ -302,6 +335,9 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Queries Google Drive and local backup directories for available backup files.
+     */
     fun fetchAvailableBackups() {
         val helper = driveServiceHelper ?: return
         progressMessage = "Listing backups..."
@@ -328,6 +364,13 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Restores local database records from a specified local backup [File].
+     *
+     * @param file The local backup [File] to restore.
+     * @param onSuccess Callback invoked when local restoration succeeds.
+     * @param onError Callback invoked when local restoration fails.
+     */
     fun restoreLocal(file: File, onSuccess: () -> Unit, onError: (String, Exception) -> Unit) {
         progressMessage = "Restoring from local file..."
         val helper = driveServiceHelper ?: return
@@ -359,6 +402,11 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Triggers local SQLite database metadata and structure repair.
+     *
+     * @param onSuccess Callback invoked when database repair completes successfully.
+     */
     fun repairDatabase(onSuccess: () -> Unit) {
         val helper = driveServiceHelper ?: return
         progressMessage = "Repairing..."
@@ -388,6 +436,12 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Deletes a specified cloud backup file from Google Drive.
+     *
+     * @param file The [DriveFileMeta] metadata of the cloud backup to delete.
+     * @param onError Callback invoked when file deletion fails.
+     */
     fun deleteBackup(file: DriveFileMeta, onError: (String, Exception) -> Unit) {
         val helper = driveServiceHelper ?: return
         progressMessage = "Deleting backup..."
@@ -416,6 +470,12 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Purges all cloud backups from Google Drive except those in [exceptFileNames].
+     *
+     * @param exceptFileNames List of cloud backup file names to keep.
+     * @param onError Callback invoked when purging fails.
+     */
     fun deleteOtherBackups(exceptFileNames: List<String>, onError: (String, Exception) -> Unit) {
         val helper = driveServiceHelper ?: return
         progressMessage = "Deleting other backups..."
@@ -444,6 +504,13 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Restores database records from a specified Google Drive backup file name.
+     *
+     * @param fileName Name of the cloud backup file to restore.
+     * @param onSuccess Callback invoked when restoration succeeds.
+     * @param onError Callback invoked when restoration fails.
+     */
     fun restore(fileName: String, onSuccess: () -> Unit, onError: (String, Exception) -> Unit) {
         progressMessage = "Restoring from Drive..."
         viewModelScope.launch {
@@ -497,6 +564,12 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Downloads a list of specified cloud backup file names to the local backup directory.
+     *
+     * @param fileNames List of cloud backup file names to download.
+     * @param onError Callback invoked when download fails.
+     */
     fun downloadBackups(fileNames: List<String>, onError: (String, Exception) -> Unit) {
         val helper = driveServiceHelper ?: return
         progressMessage = "Downloading backups..."
@@ -531,6 +604,12 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Forces an immediate manual upload of current local database state to Google Drive.
+     *
+     * @param onSuccess Callback invoked with the success message string upon completion.
+     * @param onError Callback invoked when manual upload fails.
+     */
     fun uploadNow(onSuccess: (String) -> Unit, onError: (String, Exception) -> Unit) {
         progressMessage = "Uploading current database..."
         viewModelScope.launch {

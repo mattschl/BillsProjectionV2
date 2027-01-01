@@ -27,6 +27,12 @@ private const val TAG = "SyncService"
 private const val CHANNEL_ID = "sync_channel"
 private const val NOTIFICATION_ID = 1001
 
+/**
+ * Android foreground service responsible for performing database synchronization,
+ * manual database state uploads, and cloud backup restorations in a background coroutine scope.
+ *
+ * Displays ongoing status notifications during execution and posts completion notifications upon completion.
+ */
 class SyncService : Service() {
 
     private val serviceJob = SupervisorJob()
@@ -312,18 +318,37 @@ class SyncService : Service() {
     }
 
     companion object {
+        /** Intent action string to initiate background synchronization. */
         const val ACTION_SYNC = "ms.mattschlenkrich.billsprojectionv2.ACTION_SYNC"
+
+        /** Intent action string to initiate background database upload. */
         const val ACTION_UPLOAD = "ms.mattschlenkrich.billsprojectionv2.ACTION_UPLOAD"
+
+        /** Intent action string to initiate background cloud backup restoration. */
         const val ACTION_RESTORE = "ms.mattschlenkrich.billsprojectionv2.ACTION_RESTORE"
+
+        /** Extra key for backup file name parameter. */
         const val EXTRA_FILE_NAME = "extra_file_name"
+
+        /** Extra key indicating that pending notifications should be cancelled. */
         const val EXTRA_CANCEL_NOTIFICATIONS = "extra_cancel_notifications"
 
+        /**
+         * Cancels ongoing and completion notifications posted by [SyncService].
+         *
+         * @param context Application context.
+         */
         fun cancelNotifications(context: Context) {
             val nm = context.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
             nm.cancel(NOTIFICATION_ID)
             nm.cancel(NOTIFICATION_ID + 1)
         }
 
+        /**
+         * Helper method to start [SyncService] in the foreground for full database synchronization.
+         *
+         * @param context Application context.
+         */
         fun startSync(context: Context) {
             val intent = Intent(context, SyncService::class.java).apply {
                 action = ACTION_SYNC
@@ -331,6 +356,11 @@ class SyncService : Service() {
             startServiceIntent(context, intent)
         }
 
+        /**
+         * Helper method to start [SyncService] in the foreground for manual database state upload.
+         *
+         * @param context Application context.
+         */
         fun startUpload(context: Context) {
             val intent = Intent(context, SyncService::class.java).apply {
                 action = ACTION_UPLOAD
@@ -338,6 +368,12 @@ class SyncService : Service() {
             startServiceIntent(context, intent)
         }
 
+        /**
+         * Helper method to start [SyncService] in the foreground for restoring a specific cloud backup.
+         *
+         * @param context Application context.
+         * @param fileName The name of the cloud backup file to restore.
+         */
         fun startRestore(context: Context, fileName: String) {
             val intent = Intent(context, SyncService::class.java).apply {
                 action = ACTION_RESTORE

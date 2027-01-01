@@ -15,6 +15,18 @@ import androidx.compose.ui.res.stringResource
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 
+/**
+ * An alert dialog composable that presents advanced database sync and recovery actions.
+ *
+ * Provides action buttons to restore from Drive backup, query Drive for downloads,
+ * force upload current local state to Drive, or repair local database structures.
+ *
+ * @param onDismiss Callback invoked when dismissing the dialog.
+ * @param onRestore Callback invoked to trigger a restore from Drive backup.
+ * @param onQueryDownload Callback invoked to query Drive and download updates.
+ * @param onUploadNow Callback invoked to force upload local state to Drive.
+ * @param onRepairLocal Callback invoked to initiate local database repair operations.
+ */
 @Composable
 fun SyncAdvancedDialog(
     onDismiss: () -> Unit,

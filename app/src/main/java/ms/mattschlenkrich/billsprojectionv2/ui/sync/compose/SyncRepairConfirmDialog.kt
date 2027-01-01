@@ -7,6 +7,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import ms.mattschlenkrich.billsprojectionv2.R
 
+/**
+ * A confirmation alert dialog composable presented before attempting to repair local database metadata.
+ *
+ * Explains that the repair process attempts to resolve metadata or sequence errors caused by manual database file replacements.
+ *
+ * @param onDismiss Callback invoked when the user cancels or dismisses the dialog.
+ * @param onConfirm Callback invoked when the user confirms local database repair execution.
+ */
 @Composable
 fun SyncRepairConfirmDialog(
     onDismiss: () -> Unit,

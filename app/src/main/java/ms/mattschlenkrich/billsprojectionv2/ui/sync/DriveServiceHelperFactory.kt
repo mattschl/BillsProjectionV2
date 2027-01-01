@@ -15,11 +15,23 @@ import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 
 private const val TAG = "DriveServiceHelperFactory"
 
+/**
+ * Factory object responsible for creating authenticated [DriveServiceHelper] instances.
+ *
+ * Configures OAuth 2.0 credentials scoped to [DriveScopes.DRIVE_APPDATA] for Google Drive integration.
+ */
 object DriveServiceHelperFactory {
     private val DRIVE_SCOPES = listOf(DriveScopes.DRIVE_APPDATA)
     private val HTTP_TRANSPORT: HttpTransport = NetHttpTransport()
     private val JSON_FACTORY: JsonFactory = GsonFactory.getDefaultInstance()
 
+    /**
+     * Constructs a [DriveServiceHelper] for the specified or saved Google account email address.
+     *
+     * @param context Application [Context] used to load settings and build Google credentials.
+     * @param email Optional Google account email address; defaults to stored `driveAccount` setting if null.
+     * @return An authenticated [DriveServiceHelper] instance, or `null` if no account email is set or initialization fails.
+     */
     fun create(context: Context, email: String? = null): DriveServiceHelper? {
         val accountEmail = email ?: SettingsManager(context).getSettings().driveAccount
         if (accountEmail.isNullOrBlank()) {

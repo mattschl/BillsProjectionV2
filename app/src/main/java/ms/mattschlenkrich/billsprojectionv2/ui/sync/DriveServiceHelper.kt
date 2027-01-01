@@ -12,17 +12,26 @@ import java.util.Collections
 import com.google.api.services.drive.model.File as DriveFile
 
 /**
- * A utility for performing read/write operations on Drive files via the REST API.
+ * A helper class managing asynchronous read/write and query operations on Google Drive files
+ * within the app-specific `appDataFolder` using the Google Drive REST API.
+ *
+ * @param mDriveService The authenticated Google Drive API [Drive] client instance.
  */
 class DriveServiceHelper(private val mDriveService: Drive) {
 
     /**
-     * Uploads a local file to Google Drive's app-specific (hidden) storage.
+     * Uploads a local file to Google Drive's app-specific (`appDataFolder`) hidden storage.
+     *
+     * @param localFile The local [File] to upload.
+     * @param mimeType The MIME content type string (e.g. "application/vnd.sqlite3" or "text/plain").
+     * @param driveFileName The destination file name on Google Drive.
+     * @return The unique string ID assigned to the created file on Google Drive.
+     * @throws IOException If the Drive API returns a null result or an upload error occurs.
      */
     suspend fun uploadFile(
         localFile: File,
         mimeType: String,
-        driveFileName: String
+        driveFileName: String,
     ): String = withContext(Dispatchers.IO) {
         val metadata = DriveFile()
             .setName(driveFileName)
@@ -40,14 +49,21 @@ class DriveServiceHelper(private val mDriveService: Drive) {
     }
 
     /**
-     * Finds a file ID in a pre-fetched [FileList].
+     * Searches for a matching file name within a pre-fetched [FileList].
+     *
+     * @param fileName The name of the file to find.
+     * @param fileList The [FileList] returned from a previous Drive query.
+     * @return The file ID if found, or `null` if no match exists in the list.
      */
     fun findFileIdInList(fileName: String, fileList: FileList): String? {
         return fileList.files?.find { it.name == fileName }?.id
     }
 
     /**
-     * Finds a file ID on Google Drive by its name.
+     * Queries Google Drive `appDataFolder` to find a file ID by file name.
+     *
+     * @param fileName The target file name to search for.
+     * @return The file ID if found on Drive, or `null` if no matching file exists.
      */
     suspend fun findFileIdByName(fileName: String): String? =
         withContext(Dispatchers.IO) {
@@ -64,8 +80,13 @@ class DriveServiceHelper(private val mDriveService: Drive) {
         }
 
     /**
-     * Downloads a file from Google Drive to a local file.
-     * Can optionally use a pre-fetched [FileList] to avoid a network lookup.
+     * Downloads a file from Google Drive to a local [targetFile].
+     * Can optionally use a pre-fetched [fileList] to avoid an extra network lookup.
+     *
+     * @param fileName The name of the file on Drive to download.
+     * @param targetFile The local destination [File] where contents will be saved.
+     * @param fileList Optional pre-fetched [FileList] to resolve the file ID locally.
+     * @throws IOException If the target file is not found on Drive or download fails.
      */
     suspend fun downloadBinaryFile(fileName: String, targetFile: File, fileList: FileList? = null) =
         withContext(Dispatchers.IO) {
@@ -81,15 +102,20 @@ class DriveServiceHelper(private val mDriveService: Drive) {
         }
 
     /**
-     * Deletes a file from Google Drive.
+     * Deletes a file from Google Drive by its file ID.
+     *
+     * @param fileId The unique ID of the file to delete.
+     * @return `null` upon successful execution.
      */
     suspend fun deleteFile(fileId: String): Void? = withContext(Dispatchers.IO) {
         mDriveService.files().delete(fileId).execute()
     }
 
     /**
-     * Returns a [FileList] containing files in the appDataFolder.
-     * Explicitly requests 'id', 'name', 'modifiedTime', and 'size' fields to ensure they are available in the result.
+     * Queries Google Drive to return a list of non-trashed files stored in `appDataFolder`.
+     * Requests `id`, `name`, `modifiedTime`, and `size` metadata fields for each entry.
+     *
+     * @return A [FileList] containing metadata for files in the appDataFolder.
      */
     suspend fun queryFiles(): FileList = withContext(Dispatchers.IO) {
         val listRequest = mDriveService.files().list()
@@ -99,5 +125,4 @@ class DriveServiceHelper(private val mDriveService: Drive) {
 
         listRequest.execute()
     }
-
 }
