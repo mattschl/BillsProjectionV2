@@ -18,6 +18,11 @@ import androidx.compose.ui.text.style.TextAlign
 import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 
+/**
+ * An empty state composable card displayed when no transaction history records exist.
+ *
+ * Displays a centered "No Transactions Found" message along with instructions on how to add transactions.
+ */
 @Composable
 fun TransactionViewEmptyState() {
     val spacing = LocalDensitySpacing.current

@@ -31,6 +31,18 @@ import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunction
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalVisualsFunctions
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 
+/**
+ * A list item card composable component displaying details for a single financial transaction.
+ *
+ * Renders transaction description name, formatted currency amount, account transfer route,
+ * display date, pending status indicators, notes, and visual color accenting.
+ * Supports density-based vertical spacing, click/long-click callbacks, and selection highlighting.
+ *
+ * @param transactionDetailed The [TransactionDetailed] model containing transaction data and resolved account references.
+ * @param onClick Callback invoked when the user clicks the item card.
+ * @param onLongClick Callback invoked when the user long-clicks the item card.
+ * @param isSelected True if the item is currently selected, applying highlighted surface styling.
+ */
 @Composable
 fun TransactionHistoryItem(
     transactionDetailed: TransactionDetailed,

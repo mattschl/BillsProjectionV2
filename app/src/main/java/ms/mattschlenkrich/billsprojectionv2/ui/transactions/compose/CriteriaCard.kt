@@ -34,6 +34,35 @@ import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectIntField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 
+/**
+ * A responsive card component displaying transaction filtering and search controls.
+ *
+ * Configures filters for budget rules, account selections, text query searches, and time ranges
+ * (All, Months back, Years back, or Custom date range). Adapts layout dynamically into single or two-column
+ * formats based on screen orientation and column preferences.
+ *
+ * @param budgetRuleName The selected budget rule filter name string.
+ * @param accountName The selected account filter name string.
+ * @param isSearchEnabled True if text search input is enabled.
+ * @param onSearchToggle Callback invoked when toggling text search on or off.
+ * @param searchQueryInput Current search query text string.
+ * @param onSearchQueryChange Callback invoked when search text changes.
+ * @param onSearchGo Callback invoked when triggering the text query search.
+ * @param timeRange The currently selected [TimeRange] filter.
+ * @param onTimeRangeChange Callback invoked when selecting a new time range filter.
+ * @param monthsBack Number of months to look back as a string.
+ * @param onMonthsBackChange Callback invoked when modifying the months-back value.
+ * @param yearsBack Number of years to look back as a string.
+ * @param onYearsBackChange Callback invoked when modifying the years-back value.
+ * @param startDate Custom start date string ("YYYY-MM-DD").
+ * @param onStartDateChange Callback invoked when modifying the custom start date.
+ * @param endDate Custom end date string ("YYYY-MM-DD").
+ * @param onEndDateChange Callback invoked when modifying the custom end date.
+ * @param onDateRangeGo Callback invoked when triggering a custom date range query.
+ * @param onBudgetRuleClick Callback invoked when tapping the budget rule selector text box.
+ * @param onAccountClick Callback invoked when tapping the account selector text box.
+ * @param contentSize The [ContentSize] preference influencing column layout calculation.
+ */
 @Composable
 fun CriteriaCard(
     budgetRuleName: String,

@@ -19,13 +19,25 @@ import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_TRANSACTION_SPLIT
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.TransactionMessageHelper
+import ms.mattschlenkrich.billsprojectionv2.common.viewmodel.MainViewModel
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountUpdateViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 import ms.mattschlenkrich.billsprojectionv2.ui.transactions.compose.TransactionSplitScreen
 
 private const val TAG = SCREEN_TRANSACTION_SPLIT
 
+/**
+ * Stateful wrapper composable for [TransactionSplitScreen] managing transaction splitting workflows.
+ *
+ * Handles state initialization from parent transaction data in [MainViewModel], validates that split amounts
+ * do not exceed original transaction amounts, displays confirmation dialogs via [TransactionMessageHelper],
+ * executes sub-transaction persistence via [AccountUpdateViewModel], and updates parent transaction amounts.
+ *
+ * @param mainActivity Host [MainActivity] providing ViewModel references and UI context.
+ * @param navController [NavHostController] governing screen navigation and backstack pops.
+ */
 @Composable
 fun TransactionSplitScreenWrapper(
     mainActivity: MainActivity,

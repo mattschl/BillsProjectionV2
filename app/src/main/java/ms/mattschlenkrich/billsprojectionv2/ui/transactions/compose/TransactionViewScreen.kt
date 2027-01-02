@@ -30,6 +30,25 @@ import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectTextField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 
+/**
+ * Main transaction history screen composable displaying a searchable list of financial transactions.
+ *
+ * Integrates search input filtering ([ProjectTextField]), selected transaction sum display header,
+ * empty state fallback ([TransactionViewEmptyState]), staggered grid transaction list ([TransactionViewList]),
+ * action bottom sheet context menu ([ActionBottomSheet]), and a FloatingActionButton to create new transactions.
+ *
+ * @param transactionList Filtered list of [TransactionDetailed] records to display.
+ * @param searchQuery Current text string entered into the search input field.
+ * @param onSearchQueryChange Callback invoked when search query text changes.
+ * @param onAddClick Callback invoked when tapping the FloatingActionButton to record a new transaction.
+ * @param onTransactionClick Callback invoked when clicking a transaction item.
+ * @param onTransactionLongClick Callback invoked when long-pressing a transaction item.
+ * @param selectedItems Set of transaction primary key IDs currently selected for batch operations.
+ * @param selectedSum Total sum of amounts across all currently selected transactions.
+ * @param sheetTitle Header title string displayed in the action bottom sheet.
+ * @param sheetOptions List of [ActionOption] items for the action bottom sheet.
+ * @param onSheetDismiss Callback invoked when dismissing the action bottom sheet.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransactionViewScreen(
@@ -43,7 +62,7 @@ fun TransactionViewScreen(
     selectedSum: Double = 0.0,
     sheetTitle: String = "",
     sheetOptions: List<ActionOption> = emptyList(),
-    onSheetDismiss: () -> Unit = {}
+    onSheetDismiss: () -> Unit = {},
 ) {
     val nf = ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions.current
     val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)

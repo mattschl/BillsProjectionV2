@@ -19,6 +19,17 @@ import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.common.settings.SettingsManager
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 
+/**
+ * A staggered grid list composable component rendering detailed transaction history items.
+ *
+ * Dynamically calculates column count using [ColumnSettingsHelper] based on device orientation and column preferences,
+ * rendering [TransactionHistoryItem] components with support for click events, long-click haptics, and multi-selection state.
+ *
+ * @param transactions List of [TransactionDetailed] models to render.
+ * @param onTransactionClick Callback invoked when tapping a transaction item.
+ * @param onTransactionLongClick Callback invoked when long-pressing a transaction item.
+ * @param selectedItems Set of transaction primary key IDs currently selected.
+ */
 @Composable
 fun TransactionViewList(
     transactions: List<TransactionDetailed>,

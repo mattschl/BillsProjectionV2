@@ -38,6 +38,41 @@ import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 
+/**
+ * A form screen composable component for splitting a transaction into sub-transactions.
+ *
+ * Configures input fields via [TransactionFormFields], displays the original transaction amount alongside
+ * the automatically calculated remainder ([originalAmount] minus [amount]), and provides a FloatingActionButton save button.
+ *
+ * @param date Current split transaction date string formatted as "YYYY-MM-DD".
+ * @param onDateChange Callback invoked when date value changes.
+ * @param budgetRule Selected [BudgetRule] model, or null if unselected.
+ * @param onChooseBudgetRule Callback invoked when tapping the budget rule selector.
+ * @param amount Split transaction amount text string.
+ * @param onAmountChange Callback invoked when split amount text value changes.
+ * @param onGotoCalculator Callback invoked when tapping the calculator icon button.
+ * @param originalAmount The original monetary amount of the transaction prior to splitting.
+ * @param toAccount Selected "To Account" model, or null if unselected.
+ * @param onChooseToAccount Callback invoked when tapping the "To Account" selector.
+ * @param toPending Pending transaction status for "To Account".
+ * @param onToPendingChange Callback invoked when toggling "To Account" pending status.
+ * @param allowToPending Controls whether pending status is allowed for "To Account".
+ * @param fromAccount Selected "From Account" model, or null if unselected.
+ * @param fromPending Pending transaction status for "From Account".
+ * @param onFromPendingChange Callback invoked when toggling "From Account" pending status.
+ * @param allowFromPending Controls whether pending status is allowed for "From Account".
+ * @param onFromAccountClick Callback invoked when tapping the "From Account" selector.
+ * @param description Split transaction description text string.
+ * @param onDescriptionChange Callback invoked when description text changes.
+ * @param note Split transaction notes text string.
+ * @param onNoteChange Callback invoked when notes text changes.
+ * @param onSaveClick Callback invoked when tapping the FloatingActionButton save button.
+ * @param descriptionError Indicates if description input is in an error state.
+ * @param amountError Indicates if split amount input is in an error state.
+ * @param toAccountError Indicates if "To Account" selection is in an error state.
+ * @param fromAccountError Indicates if "From Account" selection is in an error state.
+ * @param contentSize The [ContentSize] configuration used to calculate multi-column layout adaptivity.
+ */
 @Composable
 fun TransactionSplitScreen(
     date: String,

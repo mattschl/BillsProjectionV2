@@ -22,6 +22,7 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_TRANSACTION_HISTORY
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.TransactionMessageHelper
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.TransactionViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ManagedActionBottomSheet
 import ms.mattschlenkrich.billsprojectionv2.ui.components.rememberActionSheetState
@@ -29,6 +30,16 @@ import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 import ms.mattschlenkrich.billsprojectionv2.ui.transactions.compose.TransactionViewScreen
 
+/**
+ * Stateful wrapper composable for [TransactionViewScreen].
+ *
+ * Coordinates transaction history observation from [TransactionViewModel] (including text search filtering),
+ * multi-selection calculations, navigation to transaction creation, and contextual action sheet dialogs
+ * for editing, completing, navigating to budget rules, or deleting transactions.
+ *
+ * @param activity Host [MainActivity] providing ViewModel references and UI context.
+ * @param navController [NavHostController] governing screen navigation and routing.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransactionViewScreenWrapper(

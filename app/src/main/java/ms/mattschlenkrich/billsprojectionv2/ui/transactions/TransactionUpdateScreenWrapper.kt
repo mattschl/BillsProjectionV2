@@ -15,13 +15,25 @@ import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_TRANSACTION_UPDATE
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.TransactionMessageHelper
+import ms.mattschlenkrich.billsprojectionv2.common.viewmodel.MainViewModel
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountUpdateViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 import ms.mattschlenkrich.billsprojectionv2.ui.transactions.compose.TransactionEditScreen
 
 private const val TAG = SCREEN_TRANSACTION_UPDATE
 
+/**
+ * Stateful wrapper composable for [TransactionEditScreen] managing transaction updates and edits.
+ *
+ * Restores original transaction state ([MainViewModel.getOldTransaction]) and cached selections,
+ * performs validation checks, prompts confirmation dialogs via [TransactionMessageHelper],
+ * and persists updated transaction records via [AccountUpdateViewModel.updateTransaction].
+ *
+ * @param mainActivity Host [MainActivity] providing ViewModel references and UI context.
+ * @param navController [NavHostController] governing screen navigation and backstack pops.
+ */
 @Composable
 fun TransactionUpdateScreenWrapper(
     mainActivity: MainActivity,

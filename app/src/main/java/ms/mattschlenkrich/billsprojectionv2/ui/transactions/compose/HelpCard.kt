@@ -20,6 +20,13 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.common.AnalysisMode
 import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 
+/**
+ * A card composable displaying instructions or empty state guidance for financial transaction analysis.
+ *
+ * Displays detailed analysis instructions when [mode] is [AnalysisMode.NONE], or an empty state prompt when an active mode yields no records.
+ *
+ * @param mode The current [AnalysisMode] governing header titles and displayed help text.
+ */
 @Composable
 fun HelpCard(mode: AnalysisMode) {
     val spacing = LocalDensitySpacing.current

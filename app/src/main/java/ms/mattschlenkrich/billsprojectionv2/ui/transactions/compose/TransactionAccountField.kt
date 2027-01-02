@@ -14,6 +14,21 @@ import ms.mattschlenkrich.billsprojectionv2.R
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectTextBox
 
+/**
+ * A composite field component pairing an account selector text box with an optional "Pending" checkbox.
+ *
+ * Renders a [ProjectTextBox] for account selection and, when [allowPending] is true for the account type,
+ * provides a checkbox to toggle pending transaction status.
+ *
+ * @param label The label text displayed for the account field (e.g. "From Account").
+ * @param account The currently selected [Account] model, or null if unselected.
+ * @param isPending Indicates whether the transaction is in a pending state for this account.
+ * @param onPendingChange Callback invoked when the user toggles the pending checkbox.
+ * @param allowPending Controls whether the pending checkbox option is rendered based on account type rules.
+ * @param modifier The [Modifier] applied to the column container layout.
+ * @param onClick Optional callback invoked when tapping the account box to open an account selector dialog.
+ * @param isError Indicates if the account selection is in an error state.
+ */
 @Composable
 fun TransactionAccountField(
     label: String,

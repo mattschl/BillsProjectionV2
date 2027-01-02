@@ -28,6 +28,51 @@ import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.Transact
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionBottomSheet
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 
+/**
+ * A comprehensive financial transaction analysis screen composable.
+ *
+ * Integrates filtering criteria ([CriteriaCard]), financial summary metrics ([TransactionAnalysisSummaryCard]),
+ * interactive spending graph trends ([SpendingGraphCard]), help guidance ([HelpCard]), and a multi-column
+ * grid of detailed transaction items ([TransactionHistoryItem]).
+ *
+ * @param timeRange The active [TimeRange] filter.
+ * @param onTimeRangeChange Callback invoked when changing the time range filter.
+ * @param monthsBack Number of months to look back.
+ * @param onMonthsBackChange Callback invoked when changing months-back value.
+ * @param yearsBack Number of years to look back.
+ * @param onYearsBackChange Callback invoked when changing years-back value.
+ * @param isSearchEnabled True if text query search is enabled.
+ * @param onSearchToggle Callback invoked when toggling text query search.
+ * @param searchQueryInput Current search query text string.
+ * @param onSearchQueryChange Callback invoked when search text changes.
+ * @param onSearchGo Callback invoked when triggering text search.
+ * @param startDate Custom date range start string.
+ * @param onStartDateChange Callback invoked when changing start date.
+ * @param endDate Custom date range end string.
+ * @param onEndDateChange Callback invoked when changing end date.
+ * @param onDateRangeGo Callback invoked when triggering custom date range search.
+ * @param budgetRuleName Name of the selected budget rule filter.
+ * @param accountName Name of the selected account filter.
+ * @param accountId ID of the selected account filter, or -1 if unselected.
+ * @param mode Active [AnalysisMode] driving calculation logic.
+ * @param transactionList Filtered list of [TransactionDetailed] records.
+ * @param sumToAccount Sum of credit amounts deposited to the selected account.
+ * @param sumFromAccount Sum of debit amounts withdrawn from the selected account.
+ * @param sumCredits Net sum of credits/income.
+ * @param maxVal Maximum single transaction amount in the filtered set.
+ * @param minVal Minimum single transaction amount in the filtered set.
+ * @param effectiveStartDate Calculated start date of the filtered range.
+ * @param effectiveEndDate Calculated end date of the filtered range.
+ * @param onBudgetRuleClick Callback invoked when tapping the budget rule selector.
+ * @param onAccountClick Callback invoked when tapping the account selector.
+ * @param onTransactionClick Callback invoked when tapping a transaction item.
+ * @param onTransactionLongClick Callback invoked when long-pressing a transaction item.
+ * @param selectedItems Set of transaction IDs currently selected.
+ * @param selectedSum Total sum of currently selected transactions.
+ * @param sheetTitle Title for the action bottom sheet.
+ * @param sheetOptions List of [ActionOption] items for the bottom sheet.
+ * @param onSheetDismiss Callback invoked when dismissing the action bottom sheet.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransactionAnalysisScreen(

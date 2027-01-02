@@ -33,6 +33,44 @@ import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.account.Account
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetRule.BudgetRule
 
+/**
+ * A form screen composable component for creating or editing financial transaction records.
+ *
+ * Configures input fields for budget rules, descriptions, dates, amounts (with calculator launcher),
+ * account routing with pending status toggles, notes, transaction splitting, and a FloatingActionButton save button.
+ * Adapts field layouts dynamically based on screen orientation and column settings.
+ *
+ * @param date Current transaction date string formatted as "YYYY-MM-DD".
+ * @param onDateChange Callback invoked when the date value changes.
+ * @param description Current transaction description text string.
+ * @param onDescriptionChange Callback invoked when description text changes.
+ * @param note Current transaction notes text string.
+ * @param onNoteChange Callback invoked when notes text changes.
+ * @param amount Current transaction amount text string.
+ * @param onAmountChange Callback invoked when amount text changes.
+ * @param toAccount Currently selected "To Account" model, or null if unselected.
+ * @param fromAccount Currently selected "From Account" model, or null if unselected.
+ * @param budgetRule Currently selected [BudgetRule] model, or null if unselected.
+ * @param toPending Pending transaction status for "To Account".
+ * @param onToPendingChange Callback invoked when toggling "To Account" pending status.
+ * @param fromPending Pending transaction status for "From Account".
+ * @param onFromPendingChange Callback invoked when toggling "From Account" pending status.
+ * @param allowToPending Controls whether pending status is allowed for "To Account".
+ * @param allowFromPending Controls whether pending status is allowed for "From Account".
+ * @param onSaveClick Callback invoked when tapping the FloatingActionButton save button.
+ * @param onChooseBudgetRule Callback invoked when tapping the budget rule selector.
+ * @param onChooseFromAccount Callback invoked when tapping the "From Account" selector.
+ * @param onChooseToAccount Callback invoked when tapping the "To Account" selector.
+ * @param onSplitClick Callback invoked when tapping the split transaction button.
+ * @param onGotoCalculator Callback invoked when tapping the calculator icon button.
+ * @param isSplitEnabled Controls whether the split transaction button is enabled.
+ * @param splitButtonText Label text string for the split transaction button.
+ * @param descriptionError Indicates if description input is in an error state.
+ * @param amountError Indicates if amount input is in an error state.
+ * @param toAccountError Indicates if "To Account" selection is in an error state.
+ * @param fromAccountError Indicates if "From Account" selection is in an error state.
+ * @param contentSize The [ContentSize] configuration used to calculate multi-column layout adaptivity.
+ */
 @Composable
 fun TransactionEditScreen(
     date: String,

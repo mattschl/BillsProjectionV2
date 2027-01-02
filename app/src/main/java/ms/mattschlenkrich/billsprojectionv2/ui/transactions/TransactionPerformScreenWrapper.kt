@@ -18,16 +18,31 @@ import ms.mattschlenkrich.billsprojectionv2.common.SCREEN_TRANSACTION_PERFORM
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.TransactionMessageHelper
+import ms.mattschlenkrich.billsprojectionv2.common.viewmodel.MainViewModel
+import ms.mattschlenkrich.billsprojectionv2.dataBase.model.budgetItem.BudgetItemDetailed
+import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.AccountUpdateViewModel
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.BudgetItemViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.main.MainActivity
 import ms.mattschlenkrich.billsprojectionv2.ui.navigation.Screen
 import ms.mattschlenkrich.billsprojectionv2.ui.transactions.compose.TransactionPerformScreen
 
 private const val TAG = SCREEN_TRANSACTION_PERFORM
 
+/**
+ * Stateful wrapper composable for [TransactionPerformScreen] managing scheduled budget item execution.
+ *
+ * Populates form state from cached [BudgetItemDetailed] or [TransactionDetailed] selections in [MainViewModel],
+ * calculates remaining projected amounts, performs validation, displays confirmation dialogs via [TransactionMessageHelper],
+ * and updates database transactions ([AccountUpdateViewModel]) and budget item states ([BudgetItemViewModel]).
+ *
+ * @param mainActivity Host [MainActivity] providing ViewModel references and UI context.
+ * @param navController [NavHostController] governing screen navigation and backstack pops.
+ */
 @Composable
 fun TransactionPerformScreenWrapper(
     mainActivity: MainActivity,
-    navController: NavHostController
+    navController: NavHostController,
 ) {
     val mainViewModel = mainActivity.mainViewModel
     val accountViewModel = mainActivity.accountViewModel

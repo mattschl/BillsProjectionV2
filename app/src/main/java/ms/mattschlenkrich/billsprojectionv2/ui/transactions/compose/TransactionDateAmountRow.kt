@@ -13,6 +13,23 @@ import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.ui.calculator.ProjectDateField
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ProjectBalanceField
 
+/**
+ * A composite layout component pairing a transaction date field with an amount input field.
+ *
+ * Renders a [ProjectDateField] and a highlighted [ProjectBalanceField] (with trailing calculator launcher)
+ * side-by-side in a two-column row format when [useTwoColumnsForDateAndAmount] is true, or stacked vertically when false.
+ *
+ * @param date Current transaction date string formatted as "YYYY-MM-DD".
+ * @param onDateChange Callback invoked when the transaction date value changes.
+ * @param amount Current transaction amount text string.
+ * @param onAmountChange Callback invoked when the transaction amount text value changes.
+ * @param onGotoCalculator Callback invoked when tapping the calculator icon button to launch the calculator.
+ * @param modifier The [Modifier] applied to the outer layout.
+ * @param amountError Indicates if the amount field is in an error state.
+ * @param useTwoColumnsForDateAndAmount True for side-by-side layout; false for vertical stack layout.
+ * @param dateLabel Custom label text string for the date field.
+ * @param amountLabel Custom label text string for the amount field.
+ */
 @Composable
 fun TransactionDateAmountRow(
     date: String,

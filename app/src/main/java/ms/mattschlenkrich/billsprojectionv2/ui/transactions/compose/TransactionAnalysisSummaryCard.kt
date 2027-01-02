@@ -22,6 +22,24 @@ import ms.mattschlenkrich.billsprojectionv2.common.settings.ContentSize
 import ms.mattschlenkrich.billsprojectionv2.common.settings.LocalDensitySpacing
 import ms.mattschlenkrich.billsprojectionv2.dataBase.model.transactions.TransactionDetailed
 
+/**
+ * A card composable component presenting aggregated financial statistics for transaction analysis.
+ *
+ * Displays total transaction counts, start and end date boundaries, net totals, monthly averages,
+ * account-specific credit/debit totals, highest and lowest values, and a selected transactions sum header.
+ *
+ * @param transactionList List of [TransactionDetailed] items included in the current analysis.
+ * @param sumToAccount Sum of credit amounts deposited into the targeted account.
+ * @param sumFromAccount Sum of debit amounts withdrawn from the targeted account.
+ * @param sumCredits Net credit total across transactions.
+ * @param maxVal Highest individual transaction amount in the set.
+ * @param minVal Lowest individual transaction amount in the set.
+ * @param effectiveStartDate Formatted start date string of the analysis period.
+ * @param effectiveEndDate Formatted end date string of the analysis period.
+ * @param selectedSum Total monetary sum of currently selected transactions.
+ * @param showSelectedSum True to display the selected items sum row when multi-selection is active.
+ * @param contentSize The [ContentSize] configuration used to calculate multi-column layout adaptivity.
+ */
 @Composable
 fun TransactionAnalysisSummaryCard(
     transactionList: List<TransactionDetailed>,

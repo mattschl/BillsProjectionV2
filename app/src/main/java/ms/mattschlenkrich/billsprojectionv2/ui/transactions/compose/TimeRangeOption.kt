@@ -10,12 +10,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 
+/**
+ * A reusable row component pairing a radio button with a label for selecting time range filter options.
+ *
+ * @param text The display label string for the time range option.
+ * @param selected Whether this time range option is currently selected.
+ * @param onSelect Callback invoked when the user selects this option.
+ * @param modifier The [Modifier] to be applied to the row layout.
+ */
 @Composable
 fun TimeRangeOption(
     text: String,
     selected: Boolean,
     onSelect: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier.clickable { onSelect() },

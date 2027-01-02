@@ -56,6 +56,17 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import kotlin.math.max
 
+/**
+ * Data model representing aggregated spending statistics for a specific time period (month or week).
+ *
+ * @property periodKey Unique string identifier for the time period (e.g., "2026-03" or "2026-W10").
+ * @property displayLabel Formatted display label for the period (e.g., "Mar '26" or "15 Mar").
+ * @property totalAmount Total monetary sum of all transactions in this period.
+ * @property toAmount Sum of credit transactions deposited into the account during this period.
+ * @property fromAmount Sum of debit transactions withdrawn from the account during this period.
+ * @property count Total number of transactions in this period.
+ * @property transactions List of [TransactionDetailed] items belonging to this period.
+ */
 data class SpendingDataPoint(
     val periodKey: String,
     val displayLabel: String,
@@ -66,6 +77,22 @@ data class SpendingDataPoint(
     val transactions: List<TransactionDetailed>
 )
 
+/**
+ * A responsive interactive spending graph card composable.
+ *
+ * Visualizes transaction data using horizontal scrollable bar charts with support for:
+ * - Toggling between Monthly and Weekly aggregation modes.
+ * - Overview chart level showing period totals.
+ * - Drill-down level showing individual transaction expense bars and a detailed transaction history list.
+ *
+ * @param transactionList List of [TransactionDetailed] records to visualize.
+ * @param mode Active [AnalysisMode] contextualizing the transaction analysis view.
+ * @param modifier The [Modifier] applied to the card layout container.
+ * @param accountId Optional account ID filter for highlighting transfers to/from a specific account.
+ * @param onTransactionClick Callback invoked when tapping a transaction in the drill-down view.
+ * @param onTransactionLongClick Callback invoked when long-pressing a transaction in the drill-down view.
+ * @param selectedItems Set of transaction IDs currently selected for batch operations.
+ */
 @Composable
 fun SpendingGraphCard(
     transactionList: List<TransactionDetailed>,
@@ -379,6 +406,13 @@ fun SpendingGraphCard(
     }
 }
 
+/**
+ * A horizontally scrollable bar chart rendering aggregated period spending totals.
+ *
+ * @param dataPoints List of aggregated [SpendingDataPoint] period items.
+ * @param selectedIndex Index of the currently selected period bar.
+ * @param onSelectIndex Callback invoked when tapping a period bar to trigger drill-down.
+ */
 @Composable
 private fun OverviewChartCanvas(
     dataPoints: List<SpendingDataPoint>,
@@ -456,6 +490,13 @@ private fun OverviewChartCanvas(
     }
 }
 
+/**
+ * A horizontally scrollable bar chart rendering individual transaction expense bars for a selected period.
+ *
+ * @param transactions List of [TransactionDetailed] items within the selected period.
+ * @param selectedIndex Index of the currently selected transaction bar.
+ * @param onSelectIndex Callback invoked when tapping a transaction bar.
+ */
 @Composable
 private fun IndividualExpensesCanvas(
     transactions: List<TransactionDetailed>,
@@ -549,6 +590,12 @@ private fun IndividualExpensesCanvas(
     }
 }
 
+/**
+ * Formats monetary amounts into concise abbreviated currency strings (e.g., "$1.5k", "$2M").
+ *
+ * @param amount The double monetary value to format.
+ * @return Formatted short currency string.
+ */
 private fun formatShortCurrency(amount: Double): String {
     return when {
         amount >= 1_000_000 -> "$${"%.1f".format(amount / 1_000_000)}M"

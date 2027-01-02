@@ -27,6 +27,7 @@ import ms.mattschlenkrich.billsprojectionv2.common.TimeRange
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalDateFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.LocalNumberFunctions
 import ms.mattschlenkrich.billsprojectionv2.common.functions.TransactionMessageHelper
+import ms.mattschlenkrich.billsprojectionv2.dataBase.viewModel.TransactionViewModel
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ActionOption
 import ms.mattschlenkrich.billsprojectionv2.ui.components.ManagedActionBottomSheet
 import ms.mattschlenkrich.billsprojectionv2.ui.components.rememberActionSheetState
@@ -36,6 +37,16 @@ import ms.mattschlenkrich.billsprojectionv2.ui.transactions.compose.TransactionA
 
 private const val TAG = SCREEN_TRANSACTION_ANALYSIS
 
+/**
+ * Stateful wrapper composable for [TransactionAnalysisScreen].
+ *
+ * Coordinates analysis view state, reactive filtered queries from [TransactionViewModel]
+ * (by budget rule, account, text query, and time range), multi-selection calculations,
+ * and contextual action sheet dialogs for transaction editing, completion, navigation, and deletion.
+ *
+ * @param mainActivity Host [MainActivity] providing ViewModel references and UI context.
+ * @param navController [NavHostController] governing screen navigation and routing.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransactionAnalysisScreenWrapper(
